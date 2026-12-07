@@ -3,7 +3,7 @@
    1) capa (nao mexe)
    2) pagina de questoes do 1o trimestre, 3) do 2o, 4) do 3o (pedido 07/12/2026); falta trimestre -> principal/extraordinario
    5) Memorex
-Tarja AMOSTRA so nas familias que ja usavam (Ingles e Recomposicao); Matematica e Ed. Financeira sem tarja.
+Tarja AMOSTRA em todas as imagens 2-5 (capa sem tarja).
 Uso: python render_thumbs_seliga_questoes.py [slug ...]"""
 import os, re, sys, shutil
 import fitz
@@ -12,7 +12,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 from render_thumbs_seliga import cor_score
 from tarja_forte_cn import tarja_forte
 from cor_produto import cor_produto
-IMG = os.path.join(AQUI, 'img'); BKP = os.path.join(IMG, 'versao-anterior-miniaturas-2026-12-07b'); os.makedirs(BKP, exist_ok=True)
+IMG = os.path.join(AQUI, 'img'); BKP = os.path.join(IMG, 'versao-anterior-miniaturas-2026-12-07c'); os.makedirs(BKP, exist_ok=True)
 M = r'A:\Claude.ai\Materiais'
 S = {'6': '6-ano', '7': '7-ano', '8': '8-ano', '9': '9-ano', '1em': '1-serie-em', '2em': '2-serie-em', '3em': '3-serie-em'}
 P = {}
@@ -68,7 +68,7 @@ def gera(slug):
     if len(esc) < 3: print('POUCAS', slug, porf); return
     d0 = docs[3]; tx0 = [d0[i].get_text() or '' for i in range(len(d0))]
     memo = next((i for i in range(1, len(d0)) if 'MEMOREX' in tx0[i][:400].upper()), None)
-    tarja = slug.startswith(('ing-', 'se-liga-rec-'))
+    tarja = True  # 07/12/2026: tarja AMOSTRA em todas as imagens 2-5 (pedido do Prof. Rodrigo)
     C = cor_produto(slug) if tarja else None
     lst = [(docs[di], i) for di, i in esc] + ([(d0, memo)] if memo is not None else ([(docs[resto[0][0]], resto[0][1])] if resto else []))
     for k, (doc, i) in zip((2, 3, 4, 5), lst):
