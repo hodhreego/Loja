@@ -131,6 +131,9 @@ footer b{color:#fff}.warn{margin-top:12px;background:#a1262a;color:#fff;border-r
 .cuprow{display:flex;gap:6px}.cuprow input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:600 14px 'Source Sans 3';text-transform:uppercase}
 .cuprow .btn{padding:8px 14px}
 .cupst{font-size:12.5px;color:#14683d;margin-top:4px}.cupx{border:0;background:none;color:#a1262a;text-decoration:underline;cursor:pointer;font:inherit}
+/* e-mail de entrega */
+.emrow{margin:0 0 8px}.emrow label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:0 0 4px}.emrow input{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:600 14px 'Source Sans 3'}
+.emwarn{display:none;margin-top:5px;background:#fff1f1;border:1.5px solid #e9a3a5;border-radius:10px;padding:6px 9px;font-size:12.5px;line-height:1.3;color:#7a1d20}.emwarn.on{display:block}.emok{display:none;margin-top:4px;font-size:12.5px;color:#14683d}.emok.on{display:block}
 /* carrinho */
 .cartfab{position:fixed;right:16px;bottom:74px;z-index:41;background:var(--navy);color:#fff;border:0;border-radius:99px;padding:12px 18px;font:700 15px 'Source Sans 3';box-shadow:0 8px 22px rgba(0,0,0,.28);cursor:pointer;display:flex;gap:8px;align-items:center}
 .cartfab{background:linear-gradient(#22c55e,#15803d)!important;border:3px solid #fff!important;font-size:18px!important;padding:14px 22px!important;box-shadow:0 0 0 3px #000,0 8px 24px rgba(0,0,0,.6)!important;animation:cfp 2.2s ease-in-out infinite}
@@ -422,6 +425,7 @@ section.grupo h2{font-size:22px}
    <div class="cuprow"><input id="cupIn" type="text" placeholder="Cupom de +15%" inputmode="tel" autocomplete="off" aria-label="Cupom de desconto"><button type="button" class="btn ghost" onclick="cupAplicar()">Aplicar</button></div>
    <div id="cupSt" class="cupst"></div>
   </div>
+  <div class="emrow"><label for="emIn">Seu e-mail para a entrega</label><input id="emIn" type="email" inputmode="email" autocomplete="email" placeholder="seunome@gmail.com" oninput="emCheck()" aria-describedby="emWarn"><div id="emWarn" class="emwarn" role="alert">⚠️ A entrega é feita pelo <b>Google Drive</b>, então o e-mail precisa ser de uma <b>conta Google</b> (Gmail ou Google Workspace). Com outro e-mail (Hotmail, Yahoo...) você não vai conseguir abrir o material.</div><div id="emOk" class="emok">✓ Conta Google: o material será compartilhado nesse e-mail.</div></div>
   <div class="tot"><span>Total</span><span id="ctot">R$ 0,00</span></div>
   <button class="btn buy" onclick="cfinal()">Enviar pedido no WhatsApp</button>
   <small style="color:var(--mut);font-size:12px">O pedido vira um código (ex.: PED-261106-A7K2). O Prof. Rodrigo recebe a lista organizada e devolve o link de pagamento.</small>
@@ -757,19 +761,24 @@ function cPaint(){
     return `<div class="citem"><img src="${i.imgs[0]||''}" alt=""><div class="cn">${i.nome}<small>${i.grupoNome} · R$ ${brl(i.preco)}</small></div><div class="cq"><button onclick="rmCart('${i.slug}')" aria-label="Remover" style="width:auto;padding:0 10px;color:#b91c1c">Remover</button></div></div>`}).join("")
     :`<p style="color:var(--mut);font-size:14px">Carrinho vazio. Toque em <b>Adicionar ao carrinho</b> no material que quiser.</p>`);
 }
+const EM_KEY="loja.email.v1",EM_GOOGLE=/@(gmail|googlemail)\.com$/i,EM_FMT=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+function emVal(){const i=$("#emIn");return i?i.value.trim():""}
+function emCheck(){const v=emVal(),w=$("#emWarn"),o=$("#emOk");if(!w||!o)return;const d=(v.split("@")[1]||"").toLowerCase(),g=EM_GOOGLE.test(v),pre=!!d&&["gmail.com","googlemail.com"].some(x=>x.startsWith(d));w.classList.toggle("on",v.includes("@")&&!!d&&!g&&!pre);o.classList.toggle("on",g);try{localStorage.setItem(EM_KEY,v)}catch(e){}}
+(function(){try{const i=$("#emIn"),v=localStorage.getItem(EM_KEY);if(i&&v){i.value=v;emCheck()}}catch(e){}})();
 function cPedido(){
   const itens=CART.map(x=>{const i=cFind(x.slug);return i?{slug:i.slug,av:i.av,nome:i.nome,grupo:i.grupoNome,preco:i.preco,q:x.q}:null}).filter(Boolean);
-  return {criado:new Date().toISOString(),itens:itens,subtotal:cSubtotal(),pct:cDescPct(),desconto:cDesconto(),total:cTotal(),cupom:cupomOk()?CUPOM:""};
+  return {email:emVal(),criado:new Date().toISOString(),itens:itens,subtotal:cSubtotal(),pct:cDescPct(),desconto:cDesconto(),total:cTotal(),cupom:cupomOk()?CUPOM:""};
 }
 function cTexto(p){
   const cods=[];p.itens.forEach(i=>{for(let k=0;k<i.q;k++)cods.push(i.av)});
   const base=location.origin+location.pathname.replace(/index\.html$/,"");
   const L=p.itens.map(i=>i.av+(i.q>1?" ("+i.q+"x)":"")+" "+i.nome+" — R$ "+brl(i.preco*i.q));
   const desc=p.pct>0?("\nSubtotal: R$ "+brl(p.subtotal)+"\nDesconto ("+brl(p.pct).replace(",00","")+"%"+(p.cupom?", com cupom":"")+"): −R$ "+brl(p.desconto)):"";
-  return "O meu email é: "+"\n"+"\n"+"Tenho interesse em adquirir os itens a seguir:"+"\n"+"\n"+L.join("\n")+"\n"+desc+"\n"+"\n"+"Total: R$ "+brl(p.total)+"\n"+"\n"+"Abrir o carrinho na loja: "+base+"?c="+cods.join(",")+"\n"+"\n"+"Pix: +55 45 99969-9444 (Rodrigo Gonçalves Pereira)"+"\n"+"A entrega será feita assim que o Prof. Rodrigo estiver online.";
+  return "O meu email é: "+(p.email||"")+(p.email&&!EM_GOOGLE.test(p.email)?" (não é Gmail — confirmar se é conta Google)":"")+"\n"+"\n"+"Tenho interesse em adquirir os itens a seguir:"+"\n"+"\n"+L.join("\n")+"\n"+desc+"\n"+"\n"+"Total: R$ "+brl(p.total)+"\n"+"\n"+"Abrir o carrinho na loja: "+base+"?c="+cods.join(",")+"\n"+"\n"+"Pix: +55 45 99969-9444 (Rodrigo Gonçalves Pereira)"+"\n"+"A entrega será feita assim que o Prof. Rodrigo estiver online.";
 }
 async function cfinal(){
   if(!CART.length){toast("Carrinho vazio");return}
+  if(!EM_FMT.test(emVal())){toast("Informe seu e-mail para a entrega");const i=$("#emIn");if(i)i.focus();return}
   const p=cPedido();
   window.open("https://wa.me/"+WNUM+"?text="+encodeURIComponent(cTexto(p)),"_blank");
   toast("Pedido enviado");
