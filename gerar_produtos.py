@@ -111,7 +111,7 @@ def card_rel(x):
 
 def pagina(it, todos):
     cod = codigo(it)
-    imgs = [u.split("?")[0] for u in it["imgs"]]
+    imgs = list(it["imgs"])  # mantem ?v= para o navegador pegar a imagem nova (07/12/2026)
     capa = imgs[0] if imgs else ""
     preco = it.get("preco") or 0
     de = it.get("de") or None

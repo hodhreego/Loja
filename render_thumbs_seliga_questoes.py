@@ -3,7 +3,8 @@
    1) capa (nao mexe)
    2) pagina de questoes do 1o trimestre, 3) do 2o, 4) do 3o (pedido 07/12/2026); falta trimestre -> principal/extraordinario
    5) Memorex
-Tarja AMOSTRA em todas as imagens 2-5 (capa sem tarja).
+Tarja AMOSTRA em todas as imagens 2-5 (capa sem tarja) -> usadas na pagina do produto/zoom.
+   Copia LIMPA img/<slug>-<k>-p.jpg (sem tarja) -> usada so no card da prateleira (pedido 07/12/2026).
 Uso: python render_thumbs_seliga_questoes.py [slug ...]"""
 import os, re, sys, shutil
 import fitz
@@ -73,6 +74,7 @@ def gera(slug):
     lst = [(docs[di], i) for di, i in esc] + ([(d0, memo)] if memo is not None else ([(docs[resto[0][0]], resto[0][1])] if resto else []))
     for k, (doc, i) in zip((2, 3, 4, 5), lst):
         im = render(doc, i, 827 if tarja else 1000)
+        im.save(os.path.join(IMG, '%s-%d-p.jpg' % (slug, k)), 'JPEG', quality=84, optimize=True)  # limpa, prateleira
         if tarja: im = tarja_forte(im, cor=C[0], borda=C[1], negrito=True)
         salva(im, slug, k)
     nomes = [os.path.basename(fs[di])[:22] + ' p%d' % (i + 1) for di, i in esc]
