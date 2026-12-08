@@ -74,6 +74,10 @@ P = [
  ("caca-ef-1em", "Caça-palavras Se Liga 2026 · Educação Financeira — 1ª série EM", "reforco", "Q9N216B101", 10, "Pacote de caça-palavras (colmeia e quadrados) com as palavras-chave do ano todo e de cada trimestre (1º, 2º e 3º), com glossário e gabarito · 24 páginas · vem junto com o Se Liga 2026 · Educação Financeira — 1ª série EM (Av150)."),
  ("caca-ef-2em", "Caça-palavras Se Liga 2026 · Educação Financeira — 2ª série EM", "reforco", "D0R8G3769Y", 10, "Pacote de caça-palavras (colmeia e quadrados) com as palavras-chave do ano todo e de cada trimestre (1º, 2º e 3º), com glossário e gabarito · 24 páginas · vem junto com o Se Liga 2026 · Educação Financeira — 2ª série EM (Av151)."),
  ("caca-ef-3em", "Caça-palavras Se Liga 2026 · Educação Financeira — 3ª série EM", "reforco", "89AX8BEG0D", 10, "Pacote de caça-palavras (colmeia e quadrados) com as palavras-chave do ano todo e de cada trimestre (1º, 2º e 3º), com glossário e gabarito · 24 páginas · vem junto com o Se Liga 2026 · Educação Financeira — 3ª série EM (Av152)."),
+ ("caca-ing-6", "Caça-palavras Se Liga 2026 · Inglês — 6º ano", "reforco", "wynaexwc", 10, "Pacote de caça-palavras (colmeia e quadrados) com as palavras-chave do ano todo e de cada trimestre (1º, 2º e 3º), com glossário em português e gabarito · 24 páginas · vem junto com o Se Liga 2026 · Inglês — 6º ano (Av174)."),
+ ("caca-ing-7", "Caça-palavras Se Liga 2026 · Inglês — 7º ano", "reforco", "39VK3Q77WR", 10, "Pacote de caça-palavras (colmeia e quadrados) com as palavras-chave do ano todo e de cada trimestre (1º, 2º e 3º), com glossário em português e gabarito · 24 páginas · vem junto com o Se Liga 2026 · Inglês — 7º ano (Av179)."),
+ ("caca-ing-8", "Caça-palavras Se Liga 2026 · Inglês — 8º ano", "reforco", "atbwmskj", 10, "Pacote de caça-palavras (colmeia e quadrados) com as palavras-chave do ano todo e de cada trimestre (1º, 2º e 3º), com glossário em português e gabarito · 24 páginas · vem junto com o Se Liga 2026 · Inglês — 8º ano (Av175)."),
+ ("caca-ing-9", "Caça-palavras Se Liga 2026 · Inglês — 9º ano", "reforco", "39YN3EGPWO", 10, "Pacote de caça-palavras (colmeia e quadrados) com as palavras-chave do ano todo e de cada trimestre (1º, 2º e 3º), com glossário em português e gabarito · 24 páginas · vem junto com o Se Liga 2026 · Inglês — 9º ano (Av180)."),
  ("saeb-5", "Simulado SAEB de Matemática — 5º ano", "reforco", "8WPN14QP0P", 10, "50 questões de Matemática com gabarito e resoluções."),
  ("saeb-9", "Simulado SAEB de Matemática — 9º ano", "reforco", "69K16VV8WO", 10, "50 questões de Matemática com gabarito e resoluções."),
  ("saeb-3em", "Simulado SAEB de Matemática — 3ª série EM", "reforco", "8WPNKOEN0P", 10, "50 questões de Matemática com gabarito e resoluções."),
@@ -181,6 +185,7 @@ def cats_de(slug):
     c = list(CAT_DISC.get(slug, []))
     if slug.startswith('caca-ef-'): return ['financeira']
     if slug.startswith('caca-se-liga-'): return ['matematica']
+    if slug.startswith('caca-ing-'): return ['ingles']
     if slug.startswith('res-ef-'): return ['financeira']
     if slug.startswith('res-ing-'): return ['ingles']
     if slug.startswith('res-'): return ['matematica']

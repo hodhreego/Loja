@@ -14,7 +14,7 @@ IMG = os.path.join(AQUI, 'img')
 BASE = r'A:\Claude.ai\Materiais\Colmeias-3o-trimestre\se-liga-caca-palavras'
 def base_slug(key):
     d, s = key.split('-', 1); s = s.lower()
-    return {'MAT': 'se-liga-' + s, 'REC': 'se-liga-rec-' + s, 'EF': 'ef-' + s}[d]
+    return {'MAT': 'se-liga-' + s, 'REC': 'se-liga-rec-' + s, 'EF': 'ef-' + s, 'ING': 'ing-' + s}[d]
 def render(doc, i, larg):
     pg = doc[i]; z = larg / pg.rect.width
     pix = pg.get_pixmap(matrix=fitz.Matrix(z, z), colorspace=fitz.csRGB, alpha=False)
