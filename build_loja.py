@@ -109,6 +109,10 @@ P = [
  ("cn-caca-av170", "Caça-palavras Consciência Negra - Pacote Misto 3", "reforco", "dwumzpwu", 5, "Caça-palavras sobre a Consciência Negra, para História e educação étnico-racial · sugerido do 6º ano do Ensino Fundamental ao 3º ano do Ensino Médio · com gabarito."),
  ("cn-caca-av171", "Caça-palavras Consciência Negra - Pacote Colmeia", "reforco", "jevfoweh", 5, "Caça-palavras sobre a Consciência Negra, para História e educação étnico-racial · sugerido do 6º ano do Ensino Fundamental ao 3º ano do Ensino Médio · com gabarito."),
  ("cn-caca-av172", "Caça-palavras Consciência Negra - Pacote Triângulos", "reforco", "mumirlkk", 5, "Caça-palavras sobre a Consciência Negra, para História e educação étnico-racial · sugerido do 6º ano do Ensino Fundamental ao 3º ano do Ensino Médio · com gabarito."),
+ ("rc-natal-av182", "Christmas Match · Natal em inglês e português", "reforco", "alzb275o", 5, "Atividade de recortar e colar para o 6º ano de Inglês: 56 figuras de Natal, A4 paisagem. O aluno recorta os cartões de palavras (inglês e português, letra grande) e cola coluna com coluna ao lado de cada figura · com gabarito."),
+ ("rc-halloween-av183", "Halloween Match · Halloween em inglês e português", "reforco", "ghjekvg5", 5, "Atividade de recortar e colar para o 6º ano de Inglês: 56 figuras de Halloween, A4 paisagem. O aluno recorta os cartões de palavras (inglês e português, letra grande) e cola coluna com coluna ao lado de cada figura · com gabarito."),
+ ("rc-pascoa-av184", "Easter Match · Páscoa em inglês e português", "reforco", "aebiw2la", 5, "Atividade de recortar e colar para o 6º ano de Inglês: 56 figuras de Páscoa, A4 paisagem. O aluno recorta os cartões de palavras (inglês e português, letra grande) e cola coluna com coluna ao lado de cada figura · com gabarito."),
+ ("rc-anonovo-av185", "New Year Match · Ano Novo em inglês e português", "reforco", "b3ota3wa", 5, "Atividade de recortar e colar para o 6º ano de Inglês: 56 figuras de Ano Novo, A4 paisagem. O aluno recorta os cartões de palavras (inglês e português, letra grande) e cola coluna com coluna ao lado de cada figura · com gabarito."),
  ("cn-caca-av173", "Caça-palavras Consciência Negra - Pacote Quadrados", "reforco", "cw6srm7q", 5, "Caça-palavras sobre a Consciência Negra, para História e educação étnico-racial · sugerido do 6º ano do Ensino Fundamental ao 3º ano do Ensino Médio · com gabarito."),
 ]
 # ---- descrições melhoradas (sobrescrevem o subtítulo acima) ----
@@ -143,12 +147,13 @@ from produtos_resumos import RESUMOS   # Resumos por conteúdo: R$ 3,00, venda p
 P = P + list(RESUMOS)
 P = [(a, b, c, d, e, _desc(a, b, f)) for a, b, c, d, e, f in P]
 GRUPOS = {"pss": "PSS SEED-PR 2027", "cisop": "CISOP Cascavel 2026", "prefeitura": "Prefeitura de Cascavel 2026", "simulado": "Simulados", "reforco": "Reforço e recomposição", "outros": "Outros concursos"}
-AV = {"cn-caca-av168":168,"cn-caca-av169":169,"cn-caca-av170":170,"cn-caca-av171":171,"cn-caca-av172":172,"cn-caca-av173":173,"cn-da-africa-ao-brasil":159,"cn-portugues-autoria-negra":160,"cn-cientistas-negras":161,"cn-negros-mundo":162,"cn-direitos-civis-eua":163,"cn-apartheid":164,"cn-portugues-3ano":165,"cn-historia-3ano":166,"cn-matematica-3ano":167,"consciencia-negra":158,"cn-raizes-africanas":153,"cn-numeros-historia":154,"cn-quem-sou-eu":155,"cn-gazeta-quilombos":156,"cn-palavras-herdadas":157,"matematica":80,"conhecimentos-basicos":81,"pedagogo":82,"educacao-especial":83,"historia":84,"geografia":85,"artes":86,"lingua-inglesa":87,"educacao-fisica":88,"gestao-negocios":89,"pedagogo-abaetetuba":90,"quimica":91,"simulado-matematica":79,
+AV = {"rc-natal-av182":182,"rc-halloween-av183":183,"rc-pascoa-av184":184,"rc-anonovo-av185":185,"cn-caca-av168":168,"cn-caca-av169":169,"cn-caca-av170":170,"cn-caca-av171":171,"cn-caca-av172":172,"cn-caca-av173":173,"cn-da-africa-ao-brasil":159,"cn-portugues-autoria-negra":160,"cn-cientistas-negras":161,"cn-negros-mundo":162,"cn-direitos-civis-eua":163,"cn-apartheid":164,"cn-portugues-3ano":165,"cn-historia-3ano":166,"cn-matematica-3ano":167,"consciencia-negra":158,"cn-raizes-africanas":153,"cn-numeros-historia":154,"cn-quem-sou-eu":155,"cn-gazeta-quilombos":156,"cn-palavras-herdadas":157,"matematica":80,"conhecimentos-basicos":81,"pedagogo":82,"educacao-especial":83,"historia":84,"geografia":85,"artes":86,"lingua-inglesa":87,"educacao-fisica":88,"gestao-negocios":89,"pedagogo-abaetetuba":90,"quimica":91,"simulado-matematica":79,
  "volume-cilindro":136,"volume-cone":137,"volume-cubo":138,"volume-cubo-bloco-prisma":139,"volume-esfera":140,"volume-paralelepipedo":141,"volume-piramide":142,"volume-prisma":143,
  "se-liga-1em":122,"se-liga-2em":123,"se-liga-3em":124,"se-liga-6":125,"se-liga-7":126,"se-liga-8":127,"se-liga-9":128,
  "sei-1em":129,"sei-2em":130,"sei-3em":131,"sei-6":132,"sei-7":133,"sei-8":134,"sei-9":135,"saeb-5":112,"ef-6":146,"ef-7":147,"ef-8":148,"ef-9":149,"ef-1em":150,"se-liga-rec-6":144,"se-liga-rec-9":145,"se-liga-rec-3em":181,"ing-6":174,"ing-8":175,"ing-7":179,"ing-9":180,"ef-2em":151,"ef-3em":152,"saeb-9":113,"saeb-3em":114}
 items = []
 def tipo_de(slug):
+    if slug.startswith('rc-'): return 'recortar'
     if slug.startswith('res-'): return 'resumos'
     if '-caca-' in slug or slug.startswith('caca-'): return 'caca'
     if slug.startswith('cn-') or slug == 'consciencia-negra': return 'cn'
@@ -164,6 +169,7 @@ def tipo_de(slug):
 
 import re as _re
 CAT_DISC = {
+ 'rc-natal-av182': ['ingles'],'rc-halloween-av183': ['ingles'],'rc-pascoa-av184': ['ingles'],'rc-anonovo-av185': ['ingles'],
  'cn-caca-av168': ['historia'],'cn-caca-av169': ['historia'],'cn-caca-av170': ['historia'],'cn-caca-av171': ['historia'],'cn-caca-av172': ['historia'],'cn-caca-av173': ['historia'],
  'cn-da-africa-ao-brasil': ['historia'], 'cn-negros-mundo': ['historia'], 'cn-direitos-civis-eua': ['historia'],
  'cn-apartheid': ['historia'], 'cn-historia-3ano': ['historia'], 'cn-quem-sou-eu': ['historia'],
@@ -171,7 +177,7 @@ CAT_DISC = {
  'cn-gazeta-quilombos': ['ingles'], 'cn-cientistas-negras': ['ciencias'],
  'cn-raizes-africanas': ['matematica'], 'cn-numeros-historia': ['matematica'], 'cn-matematica-3ano': ['matematica'],
  'consciencia-negra': ['matematica'], 'album-multiplicacao': ['matematica']}
-SERIE_CN = {}
+SERIE_CN = {'rc-natal-av182': ['6'],'rc-halloween-av183': ['6'],'rc-pascoa-av184': ['6'],'rc-anonovo-av185': ['6'],}
 SUGEST = {
  'cn-da-africa-ao-brasil': ['História', 'Geografia', 'Sociologia', 'Língua Portuguesa'], 'cn-negros-mundo': ['História', 'Geografia', 'Filosofia', 'Língua Portuguesa'],
  'cn-direitos-civis-eua': ['História', 'Sociologia', 'Inglês', 'Língua Portuguesa'], 'cn-apartheid': ['História', 'Geografia', 'Sociologia', 'Língua Portuguesa'],
@@ -619,7 +625,7 @@ const MODO="__MODO__";
 const VIS=ITENS.filter(i=>MODO==="concursos"?i.grupo!=="reforco":i.grupo==="reforco");
 const WA="__WA__";
 const GR=(MODO==="concursos"?[]:[["reforco","Atividades"]]).concat([["pss","PSS SEED-PR 2027"],["cisop","CISOP Cascavel 2026"],["prefeitura","Prefeitura de Cascavel 2026"],["outros","Outros concursos"]]);
-const TIPOS=[["todos","Todas as atividades"],["se-liga","Se Liga de Matemática"],["se-liga-ef","Se Liga de Educação Financeira"],["se-liga-ing","Se Liga de Inglês"],["resumos","Resumos por conteúdo"],["sei","Semanas de Estudos"],["saeb","Simulados SAEB"],["volumes","Volumes"],["apostilas","Apostilas"]];
+const TIPOS=[["todos","Todas as atividades"],["se-liga","Se Liga de Matemática"],["se-liga-ef","Se Liga de Educação Financeira"],["se-liga-ing","Se Liga de Inglês"],["resumos","Resumos por conteúdo"],["recortar","Recortar e colar"],["sei","Semanas de Estudos"],["saeb","Simulados SAEB"],["volumes","Volumes"],["apostilas","Apostilas"]];
 const temT=(i,k)=>i.tipo===k||(i.tags||[]).includes(k);let filtro="todos",busca="",filtroTipo="todos";{const h=location.hash.slice(1);if(["pss","cisop","prefeitura","simulado","outros"].includes(h))filtro=h}
 const $=s=>document.querySelector(s);
 const brl=n=>n.toFixed(2).replace(".",",");
@@ -672,7 +678,7 @@ function renderC(){
   const q=busca.toLowerCase();let total=0;
   $("#main").innerHTML=GR.map(([g,nome])=>{
     if(filtro!=="todos"&&filtro!==g)return "";
-    const ORDEM={"se-liga":0,"se-liga-ef":1,"se-liga-ing":2,"resumos":2.5,"sei":3,"saeb":4,"volumes":5,"apostilas":6};const l=ITENS.filter(i=>(filtroTipo==="todos"||temT(i,filtroTipo))&&i.grupo===g&&(i.nome+" "+i.grupoNome).toLowerCase().includes(q)).map((x,n)=>[x,n]).sort((a,b)=>((ORDEM[a[0].tipo]??9)-(ORDEM[b[0].tipo]??9))||a[1]-b[1]).map(x=>x[0]);
+    const ORDEM={"se-liga":0,"se-liga-ef":1,"se-liga-ing":2,"resumos":2.5,"recortar":2.7,"sei":3,"saeb":4,"volumes":5,"apostilas":6};const l=ITENS.filter(i=>(filtroTipo==="todos"||temT(i,filtroTipo))&&i.grupo===g&&(i.nome+" "+i.grupoNome).toLowerCase().includes(q)).map((x,n)=>[x,n]).sort((a,b)=>((ORDEM[a[0].tipo]??9)-(ORDEM[b[0].tipo]??9))||a[1]-b[1]).map(x=>x[0]);
     total+=l.length;if(!l.length)return "";
     const NOMES={"se-liga":"Se Liga de Matemática","se-liga-ef":"Se Liga de Educação Financeira","se-liga-ing":"Se Liga de Inglês","resumos":"Resumos por conteúdo","sei":"Semanas de Estudos Intensivos","saeb":"Simulados SAEB","volumes":"Volumes","apostilas":"Apostilas"};
     const porTipo={};l.forEach(i=>{(porTipo[i.tipo]=porTipo[i.tipo]||[]).push(i)});
@@ -735,7 +741,7 @@ const ICA={todos:SVG('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="
 const CATS=[["todos","Todas as atividades"],["matematica","Matemática"],["financeira","Educação Financeira"],["historia","História"],["portugues","Língua Portuguesa"],["ingles","Inglês"],["ciencias","Ciências"],["consciencia","Dia da Consciência Negra"]];
 const SERIES=[["todas","Todas as séries"],["3","3º ano"],["5","5º ano"],["6","6º ano"],["7","7º ano"],["8","8º ano"],["9","9º ano"],["em","Ensino Médio"]];
 const COLEC=[["todos","Todas as coleções"],["se-liga","Se Liga de Matemática"],["se-liga-ef","Se Liga de Educação Financeira"],["sei","Semanas de Estudos"],["saeb","Simulados SAEB"],["volumes","Volumes"],["album","Álbuns"],["cn","Dia da Consciência Negra"],["caca","Caça-palavras"]];
-const NOMEST={"cn":"Dia da Consciência Negra","caca":"Caça-palavras","se-liga":"Se Liga de Matemática","se-liga-ef":"Se Liga de Educação Financeira","se-liga-ing":"Se Liga de Inglês","resumos":"Resumos por conteúdo","sei":"Semanas de Estudos Intensivos","saeb":"Simulados SAEB","volumes":"Volumes","album":"Álbuns de multiplicação"};
+const NOMEST={"recortar":"Recortar e colar","cn":"Dia da Consciência Negra","caca":"Caça-palavras","se-liga":"Se Liga de Matemática","se-liga-ef":"Se Liga de Educação Financeira","se-liga-ing":"Se Liga de Inglês","resumos":"Resumos por conteúdo","sei":"Semanas de Estudos Intensivos","saeb":"Simulados SAEB","volumes":"Volumes","album":"Álbuns de multiplicação"};
 const ORD={"se-liga":0,"se-liga-ef":1,"se-liga-ing":2,"resumos":2.5,"sei":3,"saeb":4,"volumes":5,"album":6,"cn":7,"caca":8};
 let filtroSerie="todas";
 function renderA(){
