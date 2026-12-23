@@ -235,6 +235,16 @@ for slug, nome, g, code, preco, sub in P:
                   "de": 15 if slug in ('saeb-5', 'saeb-9', 'saeb-3em') else None,
                   "paginas": pag.get(slug, {}).get("paginas")})
 
+# ---- outros cargos do edital 440/2026: vitrine "em breve" (capa, sumário e 2 amostras; sem venda) ----
+GRUPOS["breve440"] = "Cascavel 2027 · Em breve"
+_BREVE = os.path.join(HERE, "breve440.json")
+for x in (json.load(open(_BREVE, encoding="utf-8")) if os.path.exists(_BREVE) else []):
+    s = x["slug"]
+    items.append({"slug": s, "cimgs": None, "av": s, "nome": "Apostila · " + x["cargo"], "grupo": "breve440", "grupoNome": GRUPOS["breve440"], "link": None, "wa": False,
+                  "preco": None, "sub": "Em breve, ainda não disponível. Edital 440/2026, Prefeitura de Cascavel, banca Fafipa, prova em 28/02/2027. %s, %s, %dh semanais, vagas: %s." % (x["cargo"], x["nivel"].replace("Ensino ", "nível ").lower(), x["ch"], x["vagas"]),
+                  "imgs": ["img/%s-1.jpg?v=1" % s, "img/%s-2.jpg?v=1" % s, "img/%s-3.jpg?v=1" % s, "img/breve-legislacao-amostra.jpg?v=1"],
+                  "tipo": "breve", "cat": [], "sug": [], "serie": [], "pag": s, "de": None, "paginas": None, "breve": 1})
+
 HTML = r'''<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -637,24 +647,25 @@ const ITENS=__DATA__;
 const MODO="__MODO__";
 const VIS=ITENS.filter(i=>MODO==="concursos"?i.grupo!=="reforco":i.grupo==="reforco");
 const WA="__WA__";
-const GR=(MODO==="concursos"?[]:[["reforco","Atividades"]]).concat([["cascavel2027","Prefeitura de Cascavel 2027"],["pss","PSS SEED-PR 2027"],["cisop","CISOP Cascavel 2026"],["prefeitura","Prefeitura de Cascavel 2026"],["outros","Outros concursos"]]);
+const GR=(MODO==="concursos"?[]:[["reforco","Atividades"]]).concat([["cascavel2027","Prefeitura de Cascavel 2027"],["pss","PSS SEED-PR 2027"],["cisop","CISOP Cascavel 2026"],["prefeitura","Prefeitura de Cascavel 2026"],["outros","Outros concursos"],["breve440","Cascavel 2027 · Em breve"]]);
 const TIPOS=[["todos","Todas as atividades"],["se-liga","Se Liga de Matemática"],["se-liga-ef","Se Liga de Educação Financeira"],["se-liga-ing","Se Liga de Inglês"],["resumos","Resumos por conteúdo"],["recortar","Recortar e colar"],["sei","Semanas de Estudos"],["saeb","Simulados SAEB"],["volumes","Volumes"],["apostilas","Apostilas"]];
-const temT=(i,k)=>i.tipo===k||(i.tags||[]).includes(k);let filtro="todos",busca="",filtroTipo="todos";{const h=location.hash.slice(1);if(["cascavel2027","pss","cisop","prefeitura","simulado","outros"].includes(h))filtro=h}
+const temT=(i,k)=>i.tipo===k||(i.tags||[]).includes(k);let filtro="todos",busca="",filtroTipo="todos";{const h=location.hash.slice(1);if(["cascavel2027","breve440","pss","cisop","prefeitura","simulado","outros"].includes(h))filtro=h}
 const $=s=>document.querySelector(s);
 const brl=n=>n.toFixed(2).replace(".",",");
 function card(it){
   const soon=!it.link&&!it.wa;
-  const act=it.wa?`<button class="btn buy" onclick="wabre('${it.slug}')">Comprar no WhatsApp</button>`:soon?`<button class="btn wa" onclick="wabre('${it.slug}',5)">Avisar-me</button>`
+  const act=it.breve?`<button class="btn wa saiba" onclick="abre('${it.slug}')">Saiba mais</button><button class="btn wa" onclick="wabre('${it.slug}',6)">Avisar-me</button>`:it.wa?`<button class="btn buy" onclick="wabre('${it.slug}')">Comprar no WhatsApp</button>`:soon?`<button class="btn wa" onclick="wabre('${it.slug}',5)">Avisar-me</button>`
                  :`<a class="btn buy" target="_blank" rel="noopener" href="${it.link}">Comprar agora</a>`;
   const add=`<button class="btn add" onclick="addCart('${it.slug}')" title="Adicionar ao carrinho" aria-label="Adicionar ${it.nome} ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="20.5" r="1.6"/><circle cx="18.5" cy="20.5" r="1.6"/><path d="M2.5 3.5h2.3l2.6 11.8a1.9 1.9 0 0 0 1.9 1.5h8.7a1.9 1.9 0 0 0 1.9-1.5L21.5 7H6.2"/></svg><span>Adicionar ao carrinho</span></button>`;
   const n=it.imgs.length;
+  const carrinhoCapa=it.breve?'':null;
   const leaf=(u,k)=>`<div class="pg" style="z-index:${n-k+1}"><img class="f" decoding="async" ${k?'loading="lazy"':''} src="${u}" alt="${k?'Página '+(k+1)+' da':'Capa da'} apostila ${it.nome}"><i class="sh"></i><i class="b"></i></div>`;
   const strip=(it.cimgs||it.imgs).map((u,k)=>leaf(u,k)).join("")+`<div class="pg base" style="z-index:0"><img class="f" src="${it.imgs[0]}" alt=""></div>`;
   const dots="";
-  return `<article class="card" data-s="${it.slug}"><div class="cover${it.tipo==='saeb'?' neon':''}" data-n="${it.imgs.length}" onclick="abre('${it.slug}')"><div class="book">${strip}</div>${dots}<span class="badge ${soon?'soon':''}">${soon?'Em breve':'Disponível'}</span><div class="pills" style="--d:-${(Math.random()*9).toFixed(2)}s"><button type="button" class="peek cartpeek" onclick="event.stopPropagation();addCart('${it.slug}')" aria-label="Adicionar ao carrinho"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="20.5" r="1.6"/><circle cx="18.5" cy="20.5" r="1.6"/><path d="M2.5 3.5h2.3l2.6 11.8a1.9 1.9 0 0 0 1.9 1.5h8.7a1.9 1.9 0 0 0 1.9-1.5L21.5 7H6.2"/></svg> +</button><span class="peek"><svg class="ic16" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg> ver</span></div></div>
+  return `<article class="card" data-s="${it.slug}"><div class="cover${it.tipo==='saeb'?' neon':''}" data-n="${it.imgs.length}" onclick="abre('${it.slug}')"><div class="book">${strip}</div>${dots}<span class="badge ${soon?'soon':''}">${soon?'Em breve':'Disponível'}</span><div class="pills" style="--d:-${(Math.random()*9).toFixed(2)}s">${carrinhoCapa??`<button type="button" class="peek cartpeek" onclick="event.stopPropagation();addCart('${it.slug}')" aria-label="Adicionar ao carrinho"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="20.5" r="1.6"/><circle cx="18.5" cy="20.5" r="1.6"/><path d="M2.5 3.5h2.3l2.6 11.8a1.9 1.9 0 0 0 1.9 1.5h8.7a1.9 1.9 0 0 0 1.9-1.5L21.5 7H6.2"/></svg> +</button>`}<span class="peek"><svg class="ic16" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg> ver</span></div></div>
   <div class="info" onclick="if(!event.target.closest('a,button'))abre('${it.slug}')" onmouseenter="const cv=this.parentElement.querySelector('.cover');if(cv&&cv._reset)cv._reset()"><small>${it.grupoNome}</small><h3>${it.nome}</h3><p>${dt(it.sub)}${it.paginas?` · ${it.paginas} págs.`:''}</p>${(it.sug&&it.sug.length)?`<div class="sug"><span>Sugestão:</span>${it.sug.map(x=>`<b>${x}</b>`).join('')}</div>`:''}
-  <div class="price"><span>R$</span>${brl(it.preco)}</div>
-  <div class="actions">${add}${act}</div></div></article>`;
+  ${it.breve?'<div class="price" style="font-size:1.05rem">Em breve · ainda não disponível</div>':`<div class="price"><span>R$</span>${brl(it.preco)}</div>`}
+  <div class="actions">${it.breve?'':add}${act}</div></div></article>`;
 }
 const CERT={
  cascavel2027:{nome:"Prefeitura de Cascavel 2027",orgao:"Prefeitura Municipal de Cascavel/PR · banca: Fundação Fafipa",edital:"Edital nº 440/2026",insc:["2027-01-01","2027-01-31"],prova:"2027-02-28",
@@ -676,6 +687,7 @@ const CERT={
  outros:{nome:"Abaetetuba-PA",orgao:"Prefeitura de Abaetetuba/PA",edital:"Concurso 2026",desc:"Apostila completa para o cargo de Pedagogo no concurso da Prefeitura de Abaetetuba.",links:[],nota:"Confira o edital e as datas no site da prefeitura/banca organizadora."},
  simulado:{nome:"Simulados",orgao:"Treino com questões",desc:"Simulados para treinar no estilo da prova e conferir seu desempenho.",links:[]}
 };
+CERT.breve440=CERT.cascavel2027;
 const fmt=d=>d.split("-").reverse().join("/");
 const dt=t=>String(t).replace(/\d{2}\/\d{2}\/\d{4}|\d{2}\/\d{2}(?= a )|\b\d{2} a \d{2}\/\d{2}\/\d{4}/g,m=>`<b class="dt">${m}</b>`);
 function status(c){if(!c.insc)return "";const h=new Date().toISOString().slice(0,10);
@@ -694,10 +706,10 @@ function infoCert(){const el=$("#infoc");const c=CERT[filtro];
 function renderC(){
   const q=busca.toLowerCase();let total=0;
   $("#main").innerHTML=GR.map(([g,nome])=>{
-    if(filtro!=="todos"&&filtro!==g)return "";
-    const ORDEM={"se-liga":0,"se-liga-ef":1,"se-liga-ing":2,"resumos":2.5,"recortar":2.7,"sei":3,"saeb":4,"volumes":5,"apostilas":6};const l=ITENS.filter(i=>(filtroTipo==="todos"||temT(i,filtroTipo))&&i.grupo===g&&(i.nome+" "+i.grupoNome).toLowerCase().includes(q)).map((x,n)=>[x,n]).sort((a,b)=>((ORDEM[a[0].tipo]??9)-(ORDEM[b[0].tipo]??9))||a[1]-b[1]).map(x=>x[0]);
+    if(filtro!=="todos"&&filtro!==g&&!(filtro==="cascavel2027"&&g==="breve440"))return "";
+    const ORDEM={"se-liga":0,"se-liga-ef":1,"se-liga-ing":2,"resumos":2.5,"recortar":2.7,"sei":3,"saeb":4,"volumes":5,"apostilas":6,"breve":7};const l=ITENS.filter(i=>(filtroTipo==="todos"||temT(i,filtroTipo))&&i.grupo===g&&(i.nome+" "+i.grupoNome).toLowerCase().includes(q)).map((x,n)=>[x,n]).sort((a,b)=>((ORDEM[a[0].tipo]??9)-(ORDEM[b[0].tipo]??9))||a[1]-b[1]).map(x=>x[0]);
     total+=l.length;if(!l.length)return "";
-    const NOMES={"se-liga":"Se Liga de Matemática","se-liga-ef":"Se Liga de Educação Financeira","se-liga-ing":"Se Liga de Inglês","resumos":"Resumos por conteúdo","sei":"Semanas de Estudos Intensivos","saeb":"Simulados SAEB","volumes":"Volumes","apostilas":"Apostilas"};
+    const NOMES={"se-liga":"Se Liga de Matemática","se-liga-ef":"Se Liga de Educação Financeira","se-liga-ing":"Se Liga de Inglês","resumos":"Resumos por conteúdo","sei":"Semanas de Estudos Intensivos","saeb":"Simulados SAEB","volumes":"Volumes","apostilas":"Apostilas","breve":"Outros cargos do edital 440/2026"};
     const porTipo={};l.forEach(i=>{(porTipo[i.tipo]=porTipo[i.tipo]||[]).push(i)});
     const dentro=Object.keys(porTipo).map(tp=>`<h3 class="subtipo">${NOMES[tp]||tp} <small>${porTipo[tp].length}</small></h3><div class="grid">${porTipo[tp].map(card).join("")}</div>`).join("");
     return `<section class="grupo"><h2>${nome}</h2>${dentro}</section>`;}).join("");
@@ -723,7 +735,7 @@ function chipsC(){
     reforco:svg('<path d="M4 19V5a2 2 0 0 1 2-2h3v16H6a2 2 0 0 0-2 2Z"/><path d="M9 3h4v16H9z"/><path d="m13 5 3-1 4 15-3 1z"/>'),
     outros:svg('<circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z"/>')
   };
-  IC.cascavel2027=IC.prefeitura;
+  IC.cascavel2027=IC.breve440=IC.prefeitura;
   $("#chips").innerHTML=[["todos","Todos os certames"],...GR].map(([k,n])=>`<button class="cert ${filtro===k?'on':''}" onclick="filtro='${k}';chips();render();document.getElementById('infoc').scrollIntoView({behavior:'smooth',block:'start'})"><span class="ic">${IC[k]||IC.outros}</span><span class="ct"><b>${n}</b><small>${c(k)} ${c(k)===1?'material':'materiais'}</small></span></button>`).join("");
 }
 function tiposC(){
@@ -968,6 +980,7 @@ function cPaint(){
   const cx=document.querySelector(".cup");if(cx)cx.style.display=cSoAp()?"none":"";
   $("#ctot").innerHTML="R$ "+brl(cTotal())+(pct>0?` <small style="color:#86efac;font-weight:800">−${brl(pct).replace(",00","")}%</small>`:"");
   const ci=$("#cupIn");if(ci&&!ci._on){ci._on=1;ci.addEventListener("keydown",e=>{if(e.key==="Enter")cupAplicar()})}
+  const cb=document.querySelector(".cupbal");if(cb)cb.style.display=cupomOk()?"none":"";
   const cs=$("#cupSt");if(cs)cs.innerHTML=cupomOk()?`<svg class="ic16" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> Cupom aplicado (+${CUPOM_PCT}%) <button type="button" class="cupx" onclick="cupRemover()">remover</button>`:"";
   const linhaDesc=(pct>0?`<div style="font-size:13px;color:var(--mut);margin:0 0 4px">Subtotal R$ ${brl(sub)} · desconto de ${cPctTxt()} (−R$ ${brl(desc)})</div>`:"")+(CART.length?`<div style="font-size:13px;font-weight:700;color:#14683d;background:#eaf7f0;border-radius:8px;padding:6px 9px;margin:0 0 8px">${cDica()}</div>`:"")+cTabela();
   $("#cbody").innerHTML=linhaDesc+(CART.length?CART.map(x=>{const i=cFind(x.slug);if(!i)return"";
@@ -1109,6 +1122,7 @@ winit();
   requestAnimationFrame(tick);
 })();
 </script>
+<script src="conta.js?v=1"></script>
 </body>
 </html>'''
 def _indice_atividades():
@@ -1133,7 +1147,7 @@ def _indice_atividades():
 
 def _indice_concursos():
     r = ['    <b>Certames</b>', '    <a data-grupo="todos" onclick="setGrupo(\'todos\')">Todos os certames</a>']
-    for k, n in [("pss", "PSS SEED-PR"), ("cisop", "CISOP Cascavel"), ("cascavel2027", "Prefeitura de Cascavel 2027"), ("prefeitura", "Prefeitura de Cascavel 2026"), ("outros", "Outros concursos")]:
+    for k, n in [("pss", "PSS SEED-PR"), ("cisop", "CISOP Cascavel"), ("cascavel2027", "Prefeitura de Cascavel 2027"), ("prefeitura", "Prefeitura de Cascavel 2026"), ("outros", "Outros concursos"), ("breve440", "Cascavel 2027 · Em breve")]:
         r.append('    <a data-grupo="%s" onclick="setGrupo(\'%s\')">%s</a>' % (k, k, n))
     r.append('    <hr>\n    <a class="sec-link" style="font-size:12.5px;color:var(--mut);opacity:1" href="index.html">← Atividades para imprimir</a>')
     return "\n".join(r)

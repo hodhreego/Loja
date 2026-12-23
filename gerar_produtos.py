@@ -104,9 +104,11 @@ def card_rel(x):
             f'<a class="rel-link" href="../{cod}/">'
             f'<img src="../{capa}" alt="{x["nome"]}" loading="lazy">'
             f'<span class="rel-nome">{x["nome"]}</span></a>'
+            + (f'<div class="rel-foot"><span class="rel-preco">Em breve</span></div></div>' if x.get("breve") else "")
+            + ("" if x.get("breve") else
             f'<div class="rel-foot"><span class="rel-preco">R$ {brl(x.get("preco") or 0)}</span>'
             f'<button type="button" class="rel-add" onclick="addCart(\'{x["slug"]}\')" '
-            f'aria-label="Adicionar {x["nome"]} ao carrinho">+ <svg class="ic16" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="20.5" r="1.6"/><circle cx="18.5" cy="20.5" r="1.6"/><path d="M2.5 3.5h2.3l2.6 11.8a1.9 1.9 0 0 0 1.9 1.5h8.7a1.9 1.9 0 0 0 1.9-1.5L21.5 7H6.2"/></svg></button></div></div>')
+            f'aria-label="Adicionar {x["nome"]} ao carrinho">+ <svg class="ic16" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="20.5" r="1.6"/><circle cx="18.5" cy="20.5" r="1.6"/><path d="M2.5 3.5h2.3l2.6 11.8a1.9 1.9 0 0 0 1.9 1.5h8.7a1.9 1.9 0 0 0 1.9-1.5L21.5 7H6.2"/></svg></button></div></div>'))
 
 
 def pagina(it, todos):
@@ -184,6 +186,24 @@ def pagina(it, todos):
     }
     if link:
         ld["offers"]["url"] = link
+    # ---- ainda não disponível: sem preço, sem carrinho, sem compra ----
+    breve = bool(it.get("breve"))
+    cascavel = it.get("grupo") in ("cascavel2027", "breve440")
+    css_livro = '\n<link rel="stylesheet" href="../folhear.css?v=2">' if cascavel else ""
+    js_livro = '\n<script src="../conta.js?v=1"></script><script src="../folhear.js?v=2"></script>' if cascavel else ""
+    barra_preco = f"R$ {brl(preco)}"
+    barra_link = f'<a href="{link}" target="_blank" rel="noopener">Comprar</a>' if link else f'<a href="{whats}" target="_blank" rel="noopener">WhatsApp</a>'
+    inclui_1 = "Material em PDF, com gabarito quando aplicável"
+    if breve:
+        preco_html = '<span style="font-size:1.4rem">Em breve · ainda não disponível</span>'
+        aviso = f"https://wa.me/{WA}?text=" + quote(f"Olá, Prof. Rodrigo! Quero ser avisado(a) quando sair a {nome} (Cascavel 2027).")
+        comprar = f'<a class="btn comprar" href="{aviso}" target="_blank" rel="noopener">Avisar-me quando sair</a>'
+        pagamento = "Ainda não está à venda"
+        zap = carrinho = drive = combo_html = ""
+        barra_preco = "Em breve"
+        barra_link = f'<a href="{aviso}" target="_blank" rel="noopener">Avisar-me</a>'
+        inclui_1 = "Apostila em preparação, a partir do conteúdo programático do edital"
+        ld.pop("offers")
     ld_json = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
 
     return f"""<!DOCTYPE html>
@@ -203,10 +223,10 @@ def pagina(it, todos):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../produto.css?v=wn4">
 <script>try{{if(/[?&]embed=1/.test(location.search))document.documentElement.className="emb"}}catch(e){{}}</script>
-<base target="_top">
+<base target="_top">{css_livro}
 <script type="application/ld+json">{ld_json}</script>
 </head>
-<body>
+<body{' data-item="' + it["slug"] + '"' if cascavel else ''}>
 <header class="topo">
   <a class="voltar" href="{volta}">← Voltar para a loja</a>
   <div class="topo-dir">
@@ -246,7 +266,7 @@ def pagina(it, todos):
     <p class="seguro"><svg class="ic16" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> {pagamento} · PDF digital · entrega após a confirmação</p>
 
     <ul class="inclui">
-      <li>Material em PDF, com gabarito quando aplicável</li>
+      <li>{inclui_1}</li>
       <li>Páginas de amostra com tarja para conferir antes de comprar</li>
       <li>Suporte pelo WhatsApp com o professor</li>
     </ul>
@@ -281,8 +301,8 @@ def pagina(it, todos):
 </footer>
 
 <div class="barra">
-  <div><small>{nome}</small><b>R$ {brl(preco)}</b></div>
-  {'<a href="' + link + '" target="_blank" rel="noopener">Comprar</a>' if link else '<a href="' + whats + '" target="_blank" rel="noopener">WhatsApp</a>'}
+  <div><small>{nome}</small><b>{barra_preco}</b></div>
+  {barra_link}
 </div>
 
 <div class="lb" id="lb" onclick="if(event.target===this)lightbox(false)">
@@ -345,7 +365,7 @@ function compartilhar(){{
   if(navigator.share){{navigator.share({{title:t,url:u}}).catch(()=>{{}});return}}
   navigator.clipboard.writeText(u).then(()=>alert('Link copiado!')).catch(()=>alert(u));
 }}
-</script>
+</script>{js_livro}
 </body>
 </html>"""
 

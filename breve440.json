@@ -1,0 +1,352 @@
+[
+ {
+  "slug": "breve-medico-40h-generalista",
+  "cargo": "Médico 40h - Generalista",
+  "nivel": "Ensino Superior",
+  "ch": 40,
+  "vagas": "03 + CR",
+  "topicos": 47,
+  "areas": [
+   "Saúde Pública",
+   "Legislação Geral",
+   "Conhecimentos Específicos"
+  ]
+ },
+ {
+  "slug": "breve-enfermeiro",
+  "cargo": "Enfermeiro",
+  "nivel": "Ensino Superior",
+  "ch": 30,
+  "vagas": "02 + CR",
+  "topicos": 46,
+  "areas": [
+   "Saúde Pública",
+   "Legislação Geral",
+   "Conhecimentos Específicos"
+  ]
+ },
+ {
+  "slug": "breve-pedreiro",
+  "cargo": "Pedreiro",
+  "nivel": "Ensino Fundamental",
+  "ch": 40,
+  "vagas": "02 + CR",
+  "topicos": 56,
+  "areas": [
+   "Língua Portuguesa",
+   "Raciocínio Lógico",
+   "Legislação Geral",
+   "Conhecimentos Específicos"
+  ]
+ },
+ {
+  "slug": "breve-mecanico-de-veiculos-a-diesel",
+  "cargo": "Mecânico de Veículos à Diesel",
+  "nivel": "Ensino Fundamental",
+  "ch": 40,
+  "vagas": "01 + CR",
+  "topicos": 3,
+  "areas": [
+   "Língua Portuguesa",
+   "Raciocínio Lógico",
+   "Legislação Geral",
+   "Conhecimentos Específicos"
+  ]
+ },
+ {
+  "slug": "breve-agente-comunitario-de-saude",
+  "cargo": "Agente Comunitário de Saúde",
+  "nivel": "Ensino Médio",
+  "ch": 40,
+  "vagas": "01 (em algumas áreas) + CR",
+  "topicos": 22,
+  "areas": [
+   "Língua Portuguesa",
+   "Raciocínio Lógico",
+   "Noções de Informática",
+   "Legislação Geral",
+   "Conhecimentos Específicos"
+  ]
+ },
+ {
+  "slug": "breve-administrador-hospitalar",
+  "cargo": "Administrador Hospitalar",
+  "nivel": "Ensino Superior",
+  "ch": 40,
+  "vagas": "CR",
+  "topicos": 42,
+  "areas": [
+   "Saúde Pública",
+   "Legislação Geral",
+   "Conhecimentos Específicos"
+  ]
+ },
+ {
+  "slug": "breve-agente-de-combate-as-endemias",
+  "cargo": "Agente de Combate às Endemias",
+  "nivel": "Ensino Médio",
+  "ch": 40,
+  "vagas": "CR",
+  "topicos": 17,
+  "areas": [
+   "Língua Portuguesa",
+   "Raciocínio Lógico",
+   "Noções de Informática",
+   "Legislação Geral",
+   "Conhecimentos Específicos"
+  ]
+ },
+ {
+  "slug": "breve-agente-funerario",
+  "cargo": "Agente Funerário",
+  "nivel": "Ensino Médio",
+  "ch": 40,
+  "vagas": "CR",
+  "topicos": 22,
+  "areas": [
+   "Língua Portuguesa",
+   "Raciocínio Lógico",
+   "Noções de Informática",
+   "Legislação Geral",
+   "Conhecimentos Específicos"
+  ]
+ },
+ {
+  "slug": "breve-analista-de-laboratorio-em-analises-clinicas",
+  "cargo": "Analista de Laboratório em Análises Clínicas",
+  "nivel": "Ensino Superior",
+  "ch": 30,
+  "vagas": "CR",
+  "topicos": 30,
+  "areas": [
+   "Saúde Pública",
+   "Legislação Geral",
+   "Conhecimentos Específicos"
+  ]
+ },
+ {
+  "slug": "breve-arquiteto",
+  "cargo": "Arquiteto",
+  "nivel": "Ensino Superior",
+  "ch": 40,
+  "vagas": "CR",
+  "topicos": 38,
+  "areas": [
+   "Língua Portuguesa",
+   "Legislação Geral",
+   "Conhecimentos Específicos"
+  ]
+ },
+ {
+  "slug": "breve-auditor-fiscal-de-tributos-municipais",
+  "cargo": "Auditor Fiscal de Tributos Municipais",
+  "nivel": "Ensino Superior",
+  "ch": 40,
+  "vagas": "CR",
+  "topicos": 59,
+  "areas": [
+   "Língua Portuguesa",
+   "Legislação Geral",
+   "Conhecimentos Específicos"
+  ]
+ },
+ {
+  "slug": "breve-engenheiro-agronomo",
+  "cargo": "Engenheiro Agrônomo",
+  "nivel": "Ensino Superior",
+  "ch": 40,
+  "vagas": "CR",
+  "topicos": 20,
+  "areas": [
+   "Língua Portuguesa",
+   "Legislação Geral",
+   "Conhecimentos Específicos"
+  ]
+ },
+ {
+  "slug": "breve-engenheiro-ambiental",
+  "cargo": "Engenheiro Ambiental",
+  "nivel": "Ensino Superior",
+  "ch": 40,
+  "vagas": "CR",
+  "topicos": 31,
+  "areas": [
+   "Língua Portuguesa",
+   "Legislação Geral",
+   "Conhecimentos Específicos"
+  ]
+ },
+ {
+  "slug": "breve-engenheiro-civil",
+  "cargo": "Engenheiro Civil",
+  "nivel": "Ensino Superior",
+  "ch": 40,
+  "vagas": "CR",
+  "topicos": 32,
+  "areas": [
+   "Língua Portuguesa",
+   "Legislação Geral",
+   "Conhecimentos Específicos"
+  ]
+ },
+ {
+  "slug": "breve-engenheiro-eletricista",
+  "cargo": "Engenheiro Eletricista",
+  "nivel": "Ensino Superior",
+  "ch": 40,
+  "vagas": "CR",
+  "topicos": 51,
+  "areas": [
+   "Língua Portuguesa",
+   "Legislação Geral",
+   "Conhecimentos Específicos"
+  ]
+ },
+ {
+  "slug": "breve-medico-especialista-cardiologista",
+  "cargo": "Médico Especialista - Cardiologista",
+  "nivel": "Ensino Superior",
+  "ch": 20,
+  "vagas": "CR",
+  "topicos": 51,
+  "areas": [
+   "Saúde Pública",
+   "Legislação Geral",
+   "Conhecimentos Específicos"
+  ]
+ },
+ {
+  "slug": "breve-medico-especialista-dermatologista",
+  "cargo": "Médico Especialista - Dermatologista",
+  "nivel": "Ensino Superior",
+  "ch": 20,
+  "vagas": "CR",
+  "topicos": 14,
+  "areas": [
+   "Saúde Pública",
+   "Legislação Geral",
+   "Conhecimentos Específicos"
+  ]
+ },
+ {
+  "slug": "breve-medico-especialista-generalista",
+  "cargo": "Médico Especialista - Generalista",
+  "nivel": "Ensino Superior",
+  "ch": 20,
+  "vagas": "CR",
+  "topicos": 47,
+  "areas": [
+   "Saúde Pública",
+   "Legislação Geral",
+   "Conhecimentos Específicos"
+  ]
+ },
+ {
+  "slug": "breve-medico-especialista-infectologista",
+  "cargo": "Médico Especialista - Infectologista",
+  "nivel": "Ensino Superior",
+  "ch": 20,
+  "vagas": "CR",
+  "topicos": 46,
+  "areas": [
+   "Saúde Pública",
+   "Legislação Geral",
+   "Conhecimentos Específicos"
+  ]
+ },
+ {
+  "slug": "breve-medico-especialista-neuropediatria",
+  "cargo": "Médico Especialista - Neuropediatria",
+  "nivel": "Ensino Superior",
+  "ch": 20,
+  "vagas": "CR",
+  "topicos": 31,
+  "areas": [
+   "Saúde Pública",
+   "Legislação Geral",
+   "Conhecimentos Específicos"
+  ]
+ },
+ {
+  "slug": "breve-medico-40h-medicina-da-familia-e-comunidade",
+  "cargo": "Médico 40h - Medicina da Família e Comunidade",
+  "nivel": "Ensino Superior",
+  "ch": 40,
+  "vagas": "CR",
+  "topicos": 43,
+  "areas": [
+   "Saúde Pública",
+   "Legislação Geral",
+   "Conhecimentos Específicos"
+  ]
+ },
+ {
+  "slug": "breve-operador-de-maquinas-leves",
+  "cargo": "Operador de Máquinas Leves",
+  "nivel": "Ensino Fundamental",
+  "ch": 40,
+  "vagas": "CR",
+  "topicos": 4,
+  "areas": [
+   "Língua Portuguesa",
+   "Raciocínio Lógico",
+   "Legislação Geral",
+   "Conhecimentos Específicos"
+  ]
+ },
+ {
+  "slug": "breve-operador-de-maquinas-pesadas",
+  "cargo": "Operador de Máquinas Pesadas",
+  "nivel": "Ensino Fundamental",
+  "ch": 40,
+  "vagas": "CR",
+  "topicos": 4,
+  "areas": [
+   "Língua Portuguesa",
+   "Raciocínio Lógico",
+   "Legislação Geral",
+   "Conhecimentos Específicos"
+  ]
+ },
+ {
+  "slug": "breve-orientador-tecnico-esportivo",
+  "cargo": "Orientador Técnico Esportivo",
+  "nivel": "Ensino Superior",
+  "ch": 20,
+  "vagas": "CR",
+  "topicos": 4,
+  "areas": [
+   "Língua Portuguesa",
+   "Legislação Geral",
+   "Conhecimentos Específicos"
+  ]
+ },
+ {
+  "slug": "breve-psicologo",
+  "cargo": "Psicólogo",
+  "nivel": "Ensino Superior",
+  "ch": 30,
+  "vagas": "CR",
+  "topicos": 26,
+  "areas": [
+   "Saúde Pública",
+   "Legislação Geral",
+   "Conhecimentos Específicos"
+  ]
+ },
+ {
+  "slug": "breve-tecnico-em-farmacia",
+  "cargo": "Técnico em Farmácia",
+  "nivel": "Ensino Médio",
+  "ch": 30,
+  "vagas": "CR",
+  "topicos": 10,
+  "areas": [
+   "Língua Portuguesa",
+   "Raciocínio Lógico",
+   "Noções de Informática",
+   "Legislação Geral",
+   "Conhecimentos Específicos"
+  ]
+ }
+]
