@@ -190,7 +190,7 @@ def pagina(it, todos):
     breve = bool(it.get("breve"))
     cascavel = it.get("grupo") in ("cascavel2027", "breve440")
     css_livro = '\n<link rel="stylesheet" href="../folhear.css?v=3">' if cascavel else ""
-    js_livro = '\n<script src="../conta.js?v=1"></script><script src="../virar.js?v=2"></script><script src="../folhear.js?v=4"></script>' if cascavel else ""
+    js_livro = '\n<script src="../conta.js?v=2"></script><script src="../virar.js?v=2"></script><script src="../folhear.js?v=4"></script>' if cascavel else ""
     barra_preco = f"R$ {brl(preco)}"
     barra_link = f'<a href="{link}" target="_blank" rel="noopener">Comprar</a>' if link else f'<a href="{whats}" target="_blank" rel="noopener">WhatsApp</a>'
     inclui_1 = "Material em PDF, com gabarito quando aplicável"
@@ -204,6 +204,13 @@ def pagina(it, todos):
         barra_link = f'<a href="{aviso}" target="_blank" rel="noopener">Avisar-me</a>'
         inclui_1 = "Apostila em preparação, a partir do conteúdo programático do edital"
         ld.pop("offers")
+        if it.get("pre"):  # cargos mais pedidos: vai para o carrinho, com o aviso, sem compra
+            zap = f'<a class="btn zap" href="{aviso}" target="_blank" rel="noopener">Avisar-me quando sair</a>'
+            comprar = ('<button type="button" class="btn comprar" style="border:0;cursor:pointer;width:100%;font-family:inherit" onclick="avisoBreve()">Em breve</button>'
+                       "<script>function avisoBreve(){toast('Este item ainda não está disponível. Será disponibilizado em breve.');"
+                       "clearTimeout(toast.t);toast.t=setTimeout(()=>document.getElementById('toast').classList.remove('on'),4500)}</script>")
+            carrinho = ('<button type="button" class="btn carrinho" style="cursor:pointer;width:100%;font-family:inherit" '
+                        f'onclick="addCart(\'{it["slug"]}\',true);avisoBreve()">Adicionar ao carrinho</button>')
     ld_json = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
 
     return f"""<!DOCTYPE html>

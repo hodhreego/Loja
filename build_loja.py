@@ -238,12 +238,18 @@ for slug, nome, g, code, preco, sub in P:
 # ---- outros cargos do edital 440/2026: vitrine "em breve" (capa, sumário e 2 amostras; sem venda) ----
 GRUPOS["breve440"] = "Cascavel 2027 · Em breve"
 _BREVE = os.path.join(HERE, "breve440.json")
-for x in (json.load(open(_BREVE, encoding="utf-8")) if os.path.exists(_BREVE) else []):
+# cargos mais pedidos (mais vagas no edital): vêm primeiro, aparecem na página inicial e podem ir
+# para o carrinho com o aviso de "em breve" (nunca entram no pedido nem no pagamento)
+BREVE_DESTAQUE = ["breve-medico-40h-generalista", "breve-enfermeiro", "breve-pedreiro", "breve-agente-comunitario-de-saude"]
+_lista = json.load(open(_BREVE, encoding="utf-8")) if os.path.exists(_BREVE) else []
+_lista.sort(key=lambda x: BREVE_DESTAQUE.index(x["slug"]) if x["slug"] in BREVE_DESTAQUE else len(BREVE_DESTAQUE))
+for x in _lista:
     s = x["slug"]
     items.append({"slug": s, "cimgs": None, "av": s, "nome": "Apostila · " + x["cargo"], "grupo": "breve440", "grupoNome": GRUPOS["breve440"], "link": None, "wa": False,
                   "preco": None, "sub": "Em breve, ainda não disponível. Edital 440/2026, Prefeitura de Cascavel, banca Fafipa, prova em 28/02/2027. %s, %s, %dh semanais, vagas: %s." % (x["cargo"], x["nivel"].replace("Ensino ", "nível ").lower(), x["ch"], x["vagas"]),
                   "imgs": ["img/%s-1.jpg?v=1" % s, "img/%s-2.jpg?v=1" % s, "img/%s-3.jpg?v=1" % s, "img/breve-legislacao-amostra.jpg?v=1"],
-                  "tipo": "breve", "cat": [], "sug": [], "serie": [], "pag": s, "de": None, "paginas": None, "breve": 1})
+                  "tipo": "breve", "cat": [], "sug": [], "serie": [], "pag": s, "de": None, "paginas": None, "breve": 1,
+                  "pre": 1 if s in BREVE_DESTAQUE else 0})
 
 HTML = r'''<!DOCTYPE html>
 <html lang="pt-BR">
@@ -309,6 +315,9 @@ h1 em{color:var(--gold-light);font-style:normal}
 #q:focus{border-color:var(--navy)}
 section.grupo{margin-top:34px}
 .destaque{margin:8px 0 34px}
+.btn.wa.embreve{background:var(--gold);color:#3b2f00}
+.cbreve{font-size:13px;font-weight:800;color:#7c2d12;background:#fff1d6;border:1px solid #f59e0b;border-radius:8px;padding:8px 10px;margin:0 0 8px}
+.cbtag{color:#b45309}
 .destaque .dsub{margin:6px 0 14px;color:#eef2fa}
 .destaque .dsub .dt{color:var(--gold-light)}
 .destaque .dmais{margin-top:16px}
@@ -648,18 +657,18 @@ const $=s=>document.querySelector(s);
 const brl=n=>n.toFixed(2).replace(".",",");
 function card(it){
   const soon=!it.link&&!it.wa;
-  const act=it.breve?`<button class="btn wa saiba" onclick="abre('${it.slug}')">Saiba mais</button><button class="btn wa" onclick="wabre('${it.slug}',6)">Avisar-me</button>`:it.wa?`<button class="btn buy" onclick="wabre('${it.slug}')">Comprar no WhatsApp</button>`:soon?`<button class="btn wa" onclick="wabre('${it.slug}',5)">Avisar-me</button>`
+  const act=it.pre?`<button class="btn wa embreve" onclick="avisoBreve()">Em breve</button>`:it.breve?`<button class="btn wa saiba" onclick="abre('${it.slug}')">Saiba mais</button><button class="btn wa" onclick="wabre('${it.slug}',6)">Avisar-me</button>`:it.wa?`<button class="btn buy" onclick="wabre('${it.slug}')">Comprar no WhatsApp</button>`:soon?`<button class="btn wa" onclick="wabre('${it.slug}',5)">Avisar-me</button>`
                  :`<a class="btn buy" target="_blank" rel="noopener" href="${it.link}">Comprar agora</a>`;
   const add=`<button class="btn add" onclick="addCart('${it.slug}')" title="Adicionar ao carrinho" aria-label="Adicionar ${it.nome} ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="20.5" r="1.6"/><circle cx="18.5" cy="20.5" r="1.6"/><path d="M2.5 3.5h2.3l2.6 11.8a1.9 1.9 0 0 0 1.9 1.5h8.7a1.9 1.9 0 0 0 1.9-1.5L21.5 7H6.2"/></svg><span>Adicionar ao carrinho</span></button>`;
   const n=it.imgs.length;
-  const carrinhoCapa=it.breve?'':null;
+  const carrinhoCapa=it.breve&&!it.pre?'':null;
   const leaf=(u,k)=>`<div class="pg" style="z-index:${n-k+1}"><img class="f" decoding="async" ${k?'loading="lazy"':''} src="${u}" alt="${k?'Página '+(k+1)+' da':'Capa da'} apostila ${it.nome}"></div>`;
   const strip=(it.cimgs||it.imgs).map((u,k)=>leaf(u,k)).join("")+`<div class="pg base" style="z-index:0"><img class="f" src="${it.imgs[0]}" alt=""></div>`;
   const dots="";
   return `<article class="card" data-s="${it.slug}"><div class="cover${it.tipo==='saeb'?' neon':''}" data-n="${it.imgs.length}" onclick="abre('${it.slug}')"><div class="book">${strip}</div>${dots}<span class="badge ${soon?'soon':''}">${soon?'Em breve':'Disponível'}</span><div class="pills" style="--d:-${(Math.random()*9).toFixed(2)}s">${carrinhoCapa??`<button type="button" class="peek cartpeek" onclick="event.stopPropagation();addCart('${it.slug}')" aria-label="Adicionar ao carrinho"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="20.5" r="1.6"/><circle cx="18.5" cy="20.5" r="1.6"/><path d="M2.5 3.5h2.3l2.6 11.8a1.9 1.9 0 0 0 1.9 1.5h8.7a1.9 1.9 0 0 0 1.9-1.5L21.5 7H6.2"/></svg> +</button>`}<span class="peek"><svg class="ic16" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg> ver</span></div></div>
   <div class="info" onclick="if(!event.target.closest('a,button'))abre('${it.slug}')"><small>${it.grupoNome}</small><h3>${it.nome}</h3><p>${dt(it.sub)}${it.paginas?` · ${it.paginas} págs.`:''}</p>${(it.sug&&it.sug.length)?`<div class="sug"><span>Sugestão:</span>${it.sug.map(x=>`<b>${x}</b>`).join('')}</div>`:''}
   ${it.breve?'<div class="price" style="font-size:1.05rem">Em breve · ainda não disponível</div>':`<div class="price"><span>R$</span>${brl(it.preco)}</div>`}
-  <div class="actions">${it.breve?'':add}${act}</div></div></article>`;
+  <div class="actions">${it.breve&&!it.pre?'':add}${act}</div></div></article>`;
 }
 const CERT={
  cascavel2027:{nome:"Prefeitura de Cascavel 2027",orgao:"Prefeitura Municipal de Cascavel/PR · banca: Fundação Fafipa",edital:"Edital nº 440/2026",insc:["2027-01-01","2027-01-31"],prova:"2027-02-28",
@@ -771,9 +780,9 @@ let filtroSerie="todas";
 /* página inicial: o certame de Cascavel 440/2026 vem primeiro até o dia da prova */
 function destaque(){
   const el=$("#destaque");if(!el)return;
-  const c=CERT.cascavel2027,l=ITENS.filter(i=>i.grupo==="cascavel2027");
+  const c=CERT.cascavel2027,l=ITENS.filter(i=>i.grupo==="cascavel2027").concat(ITENS.filter(i=>i.pre));
   if(!l.length||filtro!=="todos"||filtroSerie!=="todas"||filtroTipo!=="todos"||busca||new Date().toLocaleDateString("sv-SE",{timeZone:"America/Sao_Paulo"})>c.prova){el.innerHTML="";return}
-  const n=ITENS.filter(i=>i.grupo==="breve440").length;
+  const n=ITENS.filter(i=>i.grupo==="breve440"&&!i.pre).length;
   el.innerHTML=`<section class="grupo destaque"><h2>${c.nome}</h2><p class="dsub">${dt("Edital nº 440/2026 · prova objetiva em "+fmt(c.prova))}</p><div class="grid">${l.map(card).join("")}</div>${n?`<a class="btn wa dmais" href="concursos.html#cascavel2027">Ver os outros ${n} cargos do edital (em breve)</a>`:""}</section>`;
 }
 function renderA(){
@@ -926,33 +935,37 @@ addEventListener("scroll",()=>{if(!t)t=requestAnimationFrame(up)},{passive:true}
 function cSave(){try{localStorage.setItem(CKEY,JSON.stringify(CART))}catch(e){}}
 function cFind(s){return ITENS.find(i=>i.slug===s)}
 function cCount(){return CART.reduce((s,x)=>s+x.q,0)}
-function cSubtotal(){return CART.reduce((s,x)=>{const i=cFind(x.slug);return s+(i?i.preco*x.q:0)},0)}
+/* só o que já está à venda conta para preço, desconto e pedido */
+const cVale=()=>CART.filter(x=>{const i=cFind(x.slug);return i&&!i.breve});
+const AVISO_BREVE="Este item ainda não está disponível. Será disponibilizado em breve.";
+function avisoBreve(){toast(AVISO_BREVE,4500)}
+function cSubtotal(){return cVale().reduce((s,x)=>{const i=cFind(x.slug);return s+(i?i.preco*x.q:0)},0)}
 /* Política de descontos (materiais diferentes no carrinho). Tabela progressiva até 35% (10 ou mais); o cupom soma +15% e o total nunca passa de 50%. */
 const DESC_TAB=[0,0,2,4,10,25,27,29,31,33],DESC_MAX=35,TOTAL_MAX=50,CUPOM_COD="45999699444",CUPOM_PCT=15,CUPOM_KEY="loja.cupom.v1";
 let CUPOM="";try{CUPOM=localStorage.getItem(CUPOM_KEY)||""}catch(e){}
 const cupomOk=()=>CUPOM!==""&&CUPOM===CUPOM_COD;
-function cBasePct(n){n=n===undefined?CART.length:n;return n>=10?DESC_MAX:DESC_TAB[Math.max(0,n)]||0}
+function cBasePct(n){n=n===undefined?cVale().length:n;return n>=10?DESC_MAX:DESC_TAB[Math.max(0,n)]||0}
 function cDescPct(){const s=cSubtotal();return s?Math.round(cDesconto()/s*10000)/100:0}
 /* Apostilas (concurso/PSS): 2 = 15%, 3 = 30%, 4 ou mais = 45% (teto). Carrinho só de apostilas não usa cupom. Misto: materiais seguem a tabela geral; cada apostila leva o maior entre as duas, até 45%. */
 const AP_TAB=[0,0,15,30,45],AP_MAX=45;
 const cEhAp=s=>{const i=cFind(s);return !!i&&i.grupo!=="reforco"};
-function cNAp(){return CART.filter(x=>cEhAp(x.slug)).length}
-function cSoAp(){const v=CART.filter(x=>cFind(x.slug));return v.length>0&&v.every(x=>cEhAp(x.slug))}
+function cNAp(){return cVale().filter(x=>cEhAp(x.slug)).length}
+function cSoAp(){const v=cVale();return v.length>0&&v.every(x=>cEhAp(x.slug))}
 function cApPct(n){return AP_TAB[Math.min(n,AP_TAB.length-1)]}
 function cCupAtivo(){return cupomOk()&&!cSoAp()}
-function cGeralPct(){return CART.length?Math.min(TOTAL_MAX,cBasePct()+(cCupAtivo()?CUPOM_PCT:0)):0}
+function cGeralPct(){return cVale().length?Math.min(TOTAL_MAX,cBasePct()+(cCupAtivo()?CUPOM_PCT:0)):0}
 function cItemPct(s){if(!cEhAp(s))return cGeralPct();const a=cApPct(cNAp());return cSoAp()?a:Math.min(AP_MAX,Math.max(a,cGeralPct()))}
-function cPctTxt(){const ap=new Set(),ou=new Set();CART.forEach(x=>{if(cFind(x.slug))(cEhAp(x.slug)?ap:ou).add(cItemPct(x.slug))});const todos=new Set([...ap,...ou]);if(todos.size<2)return brl([...todos][0]||0).replace(",00","")+"%";return "apostilas "+[...ap][0]+"%, outros materiais "+[...ou][0]+"%"}
-function cDica(){const n=CART.length;if(!n)return"";const na=cNAp();
+function cPctTxt(){const ap=new Set(),ou=new Set();cVale().forEach(x=>{if(cFind(x.slug))(cEhAp(x.slug)?ap:ou).add(cItemPct(x.slug))});const todos=new Set([...ap,...ou]);if(todos.size<2)return brl([...todos][0]||0).replace(",00","")+"%";return "apostilas "+[...ap][0]+"%, outros materiais "+[...ou][0]+"%"}
+function cDica(){const n=cVale().length;if(!n)return"";const na=cNAp();
 if(cSoAp()){const p=cApPct(na);if(na<2)return"Adicione mais 1 apostila e ganhe "+cApPct(2)+"% de desconto.";if(p>=AP_MAX)return"Desconto máximo das apostilas ativo: "+AP_MAX+"%!";return"Desconto de "+p+"% nas apostilas. Com mais 1 apostila sobe para "+cApPct(na+1)+"%."}
 if(na)return"Desconto ativo: "+cPctTxt()+".";
 const b=cBasePct(n);if(n>=10)return cupomOk()?"Desconto máximo ativo: 35% + 15% do cupom = 50%!":"Desconto máximo de 35% ativo! Com o cupom você chega a 50%.";return"Desconto de "+b+"% ativo. Com mais 1 material ("+(n+1)+") sobe para "+cBasePct(n+1)+(n+1>=10?"%, o máximo sem cupom.":"%.")}
 function cupAplicar(){const i=$("#cupIn");if(!i)return;const v=i.value.replace(/\D/g,"").replace(/^55(?=\d{11}$)/,"");if(v===CUPOM_COD){CUPOM=v;try{localStorage.setItem(CUPOM_KEY,v)}catch(e){}toast("Cupom aplicado: +"+CUPOM_PCT+"% de desconto")}else{toast(v?"Cupom inválido":"Digite o cupom")}cPaint()}
 function cupRemover(){CUPOM="";try{localStorage.removeItem(CUPOM_KEY)}catch(e){}cPaint()}
-function cDesconto(){return Math.round(CART.reduce((s,x)=>{const i=cFind(x.slug);return s+(i?i.preco*x.q*cItemPct(x.slug):0)},0))/100}
+function cDesconto(){return Math.round(cVale().reduce((s,x)=>{const i=cFind(x.slug);return s+(i?i.preco*x.q*cItemPct(x.slug):0)},0))/100}
 function cTotal(){return Math.round((cSubtotal()-cDesconto())*100)/100}
-function toast(t){const el=$("#toast");if(!el)return;el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),1900)}
-function addCart(s){const i=cFind(s);if(!i)return;const e=CART.find(x=>x.slug===s);if(e){toast("Este material já está no carrinho. Cada um só pode ser comprado uma vez.");ctoggle(true);return}CART.push({slug:s,q:1});cSave();cPaint();voaCart(s);toast(i.nome+" no carrinho")}
+function toast(t,ms){const el=$("#toast");if(!el)return;el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),ms||1900)}
+function addCart(s){const i=cFind(s);if(!i||(i.breve&&!i.pre))return;const e=CART.find(x=>x.slug===s);if(e){i.breve?avisoBreve():toast("Este material já está no carrinho. Cada um só pode ser comprado uma vez.");ctoggle(true);return}CART.push({slug:s,q:1});cSave();cPaint();voaCart(s);if(i.breve){ctoggle(true);avisoBreve();return}toast(i.nome+" no carrinho")}
 function voaCart(s){try{
   const fb=$("#cartfab");if(!fb)return;const reduz=matchMedia("(prefers-reduced-motion:reduce)").matches;
   const ev=window.event,alvo=ev&&ev.target&&ev.target.closest?ev.target:null,it=cFind(s);
@@ -977,7 +990,7 @@ function voaCart(s){try{
 function rmCart(s){CART=CART.filter(x=>x.slug!==s);cSave();cPaint()}
 function qtyCart(s,d){rmCart(s)}
 function ctoggle(f,pos){const p=$("#cp");if(!p)return;pos=pos||"bottom";const aberto=p.classList.contains("open"),mesma=p.classList.contains("top")===(pos==="top");const on=f===undefined?!(aberto&&mesma):f;if(on)p.classList.toggle("top",pos==="top");p.classList.toggle("open",on)}
-function cTabela(){if(cSoAp()){const na=cNAp(),ln=[1,2,3,4].map(k=>`<tr${Math.min(na,4)===k?' style="font-weight:800;color:#14683d"':''}><td>${k}${k===4?" ou mais":k===1?" apostila":" apostilas"}</td><td style="text-align:right">${cApPct(k)}%</td></tr>`).join("");return `<details style="margin:0 0 8px;font-size:13px"><summary style="cursor:pointer;font-weight:700;color:var(--navy)">Ver tabela de descontos</summary><table style="width:100%;margin-top:4px;border-collapse:collapse">${ln}</table><div style="color:var(--mut);margin-top:4px">Máximo de ${AP_MAX}% nas apostilas.</div></details>`}const l=[];for(let n=1;n<=10;n++)l.push(`<tr${CART.length>=10?(n===10?' style="font-weight:800;color:#14683d"':''):(n===CART.length?' style="font-weight:800;color:#14683d"':'')}><td>${n}${n===10?" ou mais":n===1?" material":" materiais"}</td><td style="text-align:right">${cBasePct(n)}%</td></tr>`);return `<details style="margin:0 0 8px;font-size:13px"><summary style="cursor:pointer;font-weight:700;color:var(--navy)">Ver tabela de descontos</summary><table style="width:100%;margin-top:4px;border-collapse:collapse">${l.join("")}</table><div style="color:var(--mut);margin-top:4px">Máximo de 35% pela quantidade. O cupom soma +15%, chegando a 50%.${cNAp()?" Apostilas: 2 = 15%, 3 = 30%, 4 ou mais = 45%; vale o maior desconto, até 45%.":""}</div></details>`}
+function cTabela(){if(cSoAp()){const na=cNAp(),ln=[1,2,3,4].map(k=>`<tr${Math.min(na,4)===k?' style="font-weight:800;color:#14683d"':''}><td>${k}${k===4?" ou mais":k===1?" apostila":" apostilas"}</td><td style="text-align:right">${cApPct(k)}%</td></tr>`).join("");return `<details style="margin:0 0 8px;font-size:13px"><summary style="cursor:pointer;font-weight:700;color:var(--navy)">Ver tabela de descontos</summary><table style="width:100%;margin-top:4px;border-collapse:collapse">${ln}</table><div style="color:var(--mut);margin-top:4px">Máximo de ${AP_MAX}% nas apostilas.</div></details>`}const l=[];for(let n=1;n<=10;n++)l.push(`<tr${cVale().length>=10?(n===10?' style="font-weight:800;color:#14683d"':''):(n===cVale().length?' style="font-weight:800;color:#14683d"':'')}><td>${n}${n===10?" ou mais":n===1?" material":" materiais"}</td><td style="text-align:right">${cBasePct(n)}%</td></tr>`);return `<details style="margin:0 0 8px;font-size:13px"><summary style="cursor:pointer;font-weight:700;color:var(--navy)">Ver tabela de descontos</summary><table style="width:100%;margin-top:4px;border-collapse:collapse">${l.join("")}</table><div style="color:var(--mut);margin-top:4px">Máximo de 35% pela quantidade. O cupom soma +15%, chegando a 50%.${cNAp()?" Apostilas: 2 = 15%, 3 = 30%, 4 ou mais = 45%; vale o maior desconto, até 45%.":""}</div></details>`}
 function cPaint(){
   const n=cCount();document.querySelectorAll(".cn").forEach(e=>e.textContent=n);const fb=$("#cartfab");if(fb){$("#cartn").textContent=n;fb.classList.toggle("on",n>0)}
   const pct=cDescPct(),sub=cSubtotal(),desc=cDesconto();
@@ -986,9 +999,9 @@ function cPaint(){
   const ci=$("#cupIn");if(ci&&!ci._on){ci._on=1;ci.addEventListener("keydown",e=>{if(e.key==="Enter")cupAplicar()})}
   const cb=document.querySelector(".cupbal");if(cb)cb.style.display=cupomOk()?"none":"";
   const cs=$("#cupSt");if(cs)cs.innerHTML=cupomOk()?`<svg class="ic16" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> Cupom aplicado (+${CUPOM_PCT}%) <button type="button" class="cupx" onclick="cupRemover()">remover</button>`:"";
-  const linhaDesc=(pct>0?`<div style="font-size:13px;color:var(--mut);margin:0 0 4px">Subtotal R$ ${brl(sub)} · desconto de ${cPctTxt()} (−R$ ${brl(desc)})</div>`:"")+(CART.length?`<div style="font-size:13px;font-weight:700;color:#14683d;background:#eaf7f0;border-radius:8px;padding:6px 9px;margin:0 0 8px">${cDica()}</div>`:"")+cTabela();
+  const linhaDesc=(pct>0?`<div style="font-size:13px;color:var(--mut);margin:0 0 4px">Subtotal R$ ${brl(sub)} · desconto de ${cPctTxt()} (−R$ ${brl(desc)})</div>`:"")+(CART.length>cVale().length?`<div class="cbreve" role="status">${AVISO_BREVE} Ele não entra no total nem no pedido.</div>`:"")+(cVale().length?`<div style="font-size:13px;font-weight:700;color:#14683d;background:#eaf7f0;border-radius:8px;padding:6px 9px;margin:0 0 8px">${cDica()}</div>`:"")+cTabela();
   $("#cbody").innerHTML=linhaDesc+(CART.length?CART.map(x=>{const i=cFind(x.slug);if(!i)return"";
-    return `<div class="citem"><img src="${i.imgs[0]||''}" alt=""><div class="cn">${i.nome}<small>${i.grupoNome} · R$ ${brl(i.preco)}</small></div><div class="cq"><button onclick="rmCart('${i.slug}')" aria-label="Remover" style="width:auto;padding:0 10px;color:#b91c1c">Remover</button></div></div>`}).join("")
+    return `<div class="citem"><img src="${i.imgs[0]||''}" alt=""><div class="cn">${i.nome}<small>${i.breve?'<b class="cbtag">Em breve · ainda não disponível</b>':i.grupoNome+" · R$ "+brl(i.preco)}</small></div><div class="cq"><button onclick="rmCart('${i.slug}')" aria-label="Remover" style="width:auto;padding:0 10px;color:#b91c1c">Remover</button></div></div>`}).join("")
     :`<p style="color:var(--mut);font-size:14px">Carrinho vazio. Toque em <b>Adicionar ao carrinho</b> no material que quiser.</p>`);
 }
 const EM_KEY="loja.email.v1",EM_DOMS=["gmail.com","googlemail.com","escola.pv.gov.br"],EM_GOOGLE=/@(gmail\.com|googlemail\.com|escola\.pv\.gov\.br)$/i,EM_FMT=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -996,7 +1009,7 @@ function emVal(){const i=$("#emIn");return i?i.value.trim():""}
 function emCheck(){const v=emVal(),w=$("#emWarn"),o=$("#emOk");if(!w||!o)return;const d=(v.split("@")[1]||"").toLowerCase(),g=EM_GOOGLE.test(v),pre=!!d&&EM_DOMS.some(x=>x.startsWith(d));w.classList.toggle("on",v.includes("@")&&!!d&&!g&&!pre);o.classList.toggle("on",g);try{localStorage.setItem(EM_KEY,v)}catch(e){}}
 (function(){try{const i=$("#emIn"),v=localStorage.getItem(EM_KEY);if(i&&v){i.value=v;emCheck()}}catch(e){}})();
 function cPedido(){
-  const itens=CART.map(x=>{const i=cFind(x.slug);return i?{slug:i.slug,av:i.av,nome:i.nome,grupo:i.grupoNome,preco:i.preco,q:x.q}:null}).filter(Boolean);
+  const itens=cVale().map(x=>{const i=cFind(x.slug);return i?{slug:i.slug,av:i.av,nome:i.nome,grupo:i.grupoNome,preco:i.preco,q:x.q}:null}).filter(Boolean);
   return {email:emVal(),criado:new Date().toISOString(),itens:itens,subtotal:cSubtotal(),pct:cDescPct(),desconto:cDesconto(),total:cTotal(),pctTxt:cPctTxt(),cupom:cCupAtivo()?CUPOM:""};
 }
 function cTexto(p){
@@ -1008,6 +1021,7 @@ function cTexto(p){
 }
 async function cfinal(){
   if(!CART.length){toast("Carrinho vazio");return}
+  if(!cVale().length){avisoBreve();return}
   if(!EM_FMT.test(emVal())){toast("Informe seu e-mail para a entrega");const i=$("#emIn");if(i)i.focus();return}
   const p=cPedido();
   window.open("https://wa.me/"+WNUM+"?text="+encodeURIComponent(cTexto(p)),"_blank");
@@ -1022,6 +1036,7 @@ function cDoLink(){
 }
 cPaint();
 cDoLink();
+addEventListener("storage",e=>{if(e.key!==CKEY)return;CART=cLoad().filter((x,k,a)=>a.findIndex(y=>y.slug===x.slug)===k).map(x=>({slug:x.slug,q:1}));cPaint()});
 function tornaArrastavel(el){
   if(!el)return;
   const h=el.querySelector("header");if(!h)return;
@@ -1126,7 +1141,7 @@ winit();
   requestAnimationFrame(tick);
 })();
 </script>
-<script src="conta.js?v=1"></script>
+<script src="conta.js?v=2"></script>
 </body>
 </html>'''
 def _indice_atividades():

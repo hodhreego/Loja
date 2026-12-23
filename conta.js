@@ -15,7 +15,7 @@
   if(item){
     conta(item,"abrir");
     document.addEventListener("click",function(e){
-      if(e.target.closest(".btn.comprar,.barra a"))conta(item,"comprar");
+      if(e.target.closest(".btn.comprar,.btn.carrinho,.barra a"))conta(item,"comprar");
     },true);
     return;
   }
