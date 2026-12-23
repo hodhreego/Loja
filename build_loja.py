@@ -28,8 +28,8 @@ P = [
  ("cisop-monitor-biblioteca", "Monitor de Biblioteca", "prefeitura", "njnvex3v", 20, "Prefeitura de Cascavel 2026 · teste seletivo · banca Fafipa · prova 29/11/2026."),
  ("cisop-professor-ed-infantil", "Professor de Educação Infantil", "prefeitura", "enxexhh2", 20, "Prefeitura de Cascavel 2026 · teste seletivo · banca Fafipa · prova 29/11/2026."),
  ("cisop-professor-temporario", "Professor Temporário", "prefeitura", "55drvhe3", 20, "Prefeitura de Cascavel 2026 · teste seletivo · banca Fafipa · prova 29/11/2026."),
- ("concurso-professor-anos-iniciais-2027", "Apostila + Simulados Professor Anos Iniciais", "cascavel2027", None, 30, "Concurso público da Prefeitura de Cascavel, edital 440/2026, banca Fafipa, prova em 28/02/2027. Apostila no edital, com resumos e questões com gabarito comentado; redação com modelos e folhas; uma apostila por disciplina (Português, Matemática, História, Geografia e Ciências); simulados com gabarito. PDF colorido, com versões em alto contraste e preto e branco. 144 páginas."),
- ("concurso-professor-ed-infantil-2027", "Apostila + Simulados Professor de Educação Infantil", "cascavel2027", None, 30, "Concurso público da Prefeitura de Cascavel, edital 440/2026, banca Fafipa, prova em 28/02/2027. Apostila no edital, com resumos e questões com gabarito comentado, incluindo higiene, primeiros socorros e cuidados infantis; redação com modelos e folhas; uma apostila por disciplina (Português, Matemática, História, Geografia e Ciências); simulados com gabarito. PDF colorido, com versões em alto contraste e preto e branco. 144 páginas."),
+ ("concurso-professor-anos-iniciais-2027", "Apostila + Simulados Professor Anos Iniciais", "cascavel2027", "hxhc3oll", 20, "Concurso público da Prefeitura de Cascavel, edital 440/2026, banca Fafipa, prova em 28/02/2027. Apostila no edital, com resumos e questões com gabarito comentado; redação com modelos e folhas; uma apostila por disciplina (Português, Matemática, História, Geografia e Ciências); simulados com gabarito. PDF colorido, com versões em alto contraste e preto e branco. 144 páginas."),
+ ("concurso-professor-ed-infantil-2027", "Apostila + Simulados Professor de Educação Infantil", "cascavel2027", "ui6lyxnx", 20, "Concurso público da Prefeitura de Cascavel, edital 440/2026, banca Fafipa, prova em 28/02/2027. Apostila no edital, com resumos e questões com gabarito comentado, incluindo higiene, primeiros socorros e cuidados infantis; redação com modelos e folhas; uma apostila por disciplina (Português, Matemática, História, Geografia e Ciências); simulados com gabarito. PDF colorido, com versões em alto contraste e preto e branco. 144 páginas."),
  ("volume-cone", "Matemática · Volume do Cone · 9º ano", "reforco", "39YN13DQWO", 5, "Atividade de volume com figuras, fórmulas e gabarito. A4 pronto para imprimir."),
  ("volume-cubo", "Matemática · Volume do Cubo · 9º ano", "reforco", "E9OG7NO5WB", 5, "Atividade de volume com figuras, fórmulas e gabarito. A4 pronto para imprimir."),
  ("volume-paralelepipedo", "Matemática · Volume do Paralelepípedo · 9º ano", "reforco", "R9JXP1J80X", 5, "Atividade de volume com figuras, fórmulas e gabarito. A4 pronto para imprimir."),
@@ -221,6 +221,8 @@ for slug, nome, g, code, preco, sub in P:
         imgs = [i + '?v=24' for i in imgs]
     elif tipo_de(slug) in ('sei', 'saeb') or slug == 'volume-cubo-bloco-prisma':   # capas restauradas do catalogo WhatsApp (06/11/2026)
         imgs = [(i + '?v=21') if (tipo_de(slug) in ('sei','saeb') or i.endswith('-1.jpg')) else i for i in imgs]
+    elif slug.startswith('concurso-'):
+        imgs = [i + '?v=7' for i in imgs]
     elif slug.startswith('cn-'):   # tarja forte nas miniaturas 2-5, capa limpa (13/11/2026)
         imgs = [i + '?v=9' for i in imgs]
     else:   # previas novas em alta resolucao com faixa AMOSTRA (08/11/2026)
