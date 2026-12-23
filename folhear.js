@@ -2,43 +2,29 @@
 (function(){
   if(typeof IMGS==="undefined"||!IMGS.length)return;
   var item=document.body.getAttribute("data-item")||"";
-  IMGS.forEach(function(u){var i=new Image();i.src=u});
 
-  // A folha gira em 3D presa na lombada. A transparência vai só nas faces: opacidade
-  // no elemento que gira achata o 3D no navegador.
+  // A folha vira presa na lombada, curvando como papel (ver virar.js).
+  function carregada(src){var i=new Image();i.src=src;return i}
+  var cache={};IMGS.forEach(function(u){cache[u]=carregada(u)});
   function virar(livro,src,dir){
     var img=livro.querySelector(":scope>img");
     if(livro._fim)livro._fim();
     var velho=img.getAttribute("src");
     if(velho===src)return;
-    if(!dir||!img.animate){img.src=src;return}
-    var f=folha(dir>0?velho:src);
+    var folhaImg=cache[dir>0?velho:src];
+    if(!dir||!window.virarFolha||!folhaImg||!folhaImg.naturalWidth){img.src=src;return}
     if(dir>0)img.src=src;
-    livro.appendChild(f);
-    var a="rotateY(0deg)",b="rotateY(-180deg)",op={duration:1200,easing:"cubic-bezier(.45,.1,.35,1)",fill:"both"};
-    var an=f.animate(dir>0?[{transform:a},{transform:b}]:[{transform:b},{transform:a}],op);
-    f.querySelectorAll(":scope>div").forEach(function(face){
-      face.animate(dir>0?[{opacity:1},{opacity:1,offset:.75},{opacity:0}]:[{opacity:0},{opacity:1,offset:.25},{opacity:1}],op);
-    });
-    f.querySelectorAll("i").forEach(function(s){s.animate([{opacity:0},{opacity:.7,offset:.5},{opacity:0}],op)});
-    livro._fim=function(){an.onfinish=null;an.cancel();img.src=src;f.remove();livro._fim=null};
-    an.onfinish=livro._fim;
-  }
-  function folha(frente){
-    var f=document.createElement("div");f.className="folha";
-    f.innerHTML='<div class="frente"><img alt=""><i></i></div><div class="verso"><i></i></div>';
-    f.querySelector("img").src=frente;
-    return f;
+    var v=virarFolha(livro,{img:folhaImg,dir:dir,dur:1300,posY:.5,z:3,sobraE:.9,sobraD:.03,aoFim:function(){img.src=src;livro._fim=null}});
+    livro._fim=function(){v.parar();img.src=src;livro._fim=null};
   }
   // Ao abrir, a folha levanta um pouco e volta: mostra que dá para virar.
   function espiar(livro,proxima){
     var img=livro.querySelector(":scope>img");
-    if(livro._fim||!img.animate||!proxima)return;
-    var atualSrc=img.getAttribute("src"),f=folha(atualSrc);
-    img.src=proxima;livro.appendChild(f);
-    var an=f.animate([{transform:"rotateY(0deg)"},{transform:"rotateY(-48deg)",offset:.5},{transform:"rotateY(0deg)"}],{duration:1500,easing:"ease-in-out",fill:"both"});
-    livro._fim=function(){an.onfinish=null;an.cancel();img.src=atualSrc;f.remove();livro._fim=null};
-    an.onfinish=livro._fim;
+    var atualSrc=img.getAttribute("src"),folhaImg=cache[atualSrc];
+    if(livro._fim||!window.virarFolha||!proxima||!folhaImg||!folhaImg.naturalWidth)return;
+    img.src=proxima;
+    var v=virarFolha(livro,{img:folhaImg,espiar:true,dur:1600,posY:.5,z:3,sobraE:.9,sobraD:.03,aoFim:function(){img.src=atualSrc;livro._fim=null}});
+    livro._fim=function(){v.parar();img.src=atualSrc;livro._fim=null};
   }
 
   function montar(livro,img){

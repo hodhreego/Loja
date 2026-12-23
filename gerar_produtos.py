@@ -189,8 +189,8 @@ def pagina(it, todos):
     # ---- ainda não disponível: sem preço, sem carrinho, sem compra ----
     breve = bool(it.get("breve"))
     cascavel = it.get("grupo") in ("cascavel2027", "breve440")
-    css_livro = '\n<link rel="stylesheet" href="../folhear.css?v=2">' if cascavel else ""
-    js_livro = '\n<script src="../conta.js?v=1"></script><script src="../folhear.js?v=2"></script>' if cascavel else ""
+    css_livro = '\n<link rel="stylesheet" href="../folhear.css?v=3">' if cascavel else ""
+    js_livro = '\n<script src="../conta.js?v=1"></script><script src="../virar.js?v=1"></script><script src="../folhear.js?v=3"></script>' if cascavel else ""
     barra_preco = f"R$ {brl(preco)}"
     barra_link = f'<a href="{link}" target="_blank" rel="noopener">Comprar</a>' if link else f'<a href="{whats}" target="_blank" rel="noopener">WhatsApp</a>'
     inclui_1 = "Material em PDF, com gabarito quando aplicável"

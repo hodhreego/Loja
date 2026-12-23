@@ -484,27 +484,15 @@ footer b{color:#fff}.warn{margin-top:12px;background:#a1262a;color:#fff;border-r
 .fact.hot span{font-size:1.3em}
 .fact.hot{border-color:#f0b4b4;background:#fff5f5}
 .note{font-size:13px;color:var(--mut);margin-top:10px}
-/* miniaturas: virada de página como papel de verdade (frente, verso, sombra e dobra) */
-.cover{perspective:1300px}
-.book{position:absolute;inset:0;z-index:0;transform-style:preserve-3d}
-.pg{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;background:#fff}
-.pg>.f,.pg>.b{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.pg>.f{object-fit:cover;object-position:top}
-.pg>.b{transform:rotateY(180deg);background:linear-gradient(90deg,#d9d2c2,#f6f1e6 18%,#fbf8f0)}
-.pg .sh{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.05) 70%)}
-.pg>.f::after{content:none}
-.pg.flip{will-change:transform;animation:turn .9s cubic-bezier(.4,0,.25,1) forwards}
-.pg.flip .f+.sh{animation:shf .9s linear forwards}
-.rol .pg.flip,.rol .pg.flip .f+.sh{animation-play-state:paused}
-@keyframes turn{0%{transform:rotateY(0)}100%{transform:rotateY(-180deg)}}
-@keyframes shf{0%{opacity:0}50%{opacity:.55}100%{opacity:.7}}
-.book.nt .pg{animation:none!important}
+/* miniaturas: páginas empilhadas; a folha que vira é desenhada por virar.js */
+.book{position:absolute;inset:0;z-index:0}
+.pg{position:absolute;inset:0;background:#fff}
+.pg>.f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
 .book:after{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent);z-index:99;pointer-events:none}
 .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;gap:5px;justify-content:center;pointer-events:none;z-index:2}
 .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);transition:.3s}.dots i.on{background:var(--gold);width:16px;border-radius:4px}
 .cover:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 70%,rgba(15,37,71,.35));pointer-events:none}
 .badge,.peek{z-index:2}
-@media(prefers-reduced-motion:reduce){.pg.flip{animation:none;transform:rotateY(-180deg)}}
 @media(max-width:720px){.certs{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;gap:8px}.cert{flex:none}.cert{min-width:0;max-width:none;min-height:42px;padding:8px 14px;border-radius:99px}.cert .ic,.cert small{display:none}.cert b{font-size:14px;white-space:nowrap}.box{grid-template-columns:1fr}.stage img.big{max-height:52vh}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.info h3{font-size:15px}.price{font-size:20px}.row{flex-direction:column;align-items:stretch;gap:6px}.row .btn{text-align:center}.info{padding:12px}#q{width:100%}.fab{padding:11px 16px}}
 
 /* ---- redesign: topo compacto, catálogo logo na primeira tela, visual mais sóbrio ---- */
@@ -645,6 +633,7 @@ __INDICE__
   <div class="box"><div class="stage"><img class="big" id="big" alt=""><div class="thumbs" id="th"></div><div class="lab" id="lab"></div></div>
   <div class="side" id="side"></div></div></div>
 
+<script src="virar.js?v=1"></script>
 <script>
 const QC=(function(){try{return new URLSearchParams(location.search).get("c")}catch(e){return null}})();
 const ITENS=__DATA__;
@@ -663,11 +652,11 @@ function card(it){
   const add=`<button class="btn add" onclick="addCart('${it.slug}')" title="Adicionar ao carrinho" aria-label="Adicionar ${it.nome} ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="20.5" r="1.6"/><circle cx="18.5" cy="20.5" r="1.6"/><path d="M2.5 3.5h2.3l2.6 11.8a1.9 1.9 0 0 0 1.9 1.5h8.7a1.9 1.9 0 0 0 1.9-1.5L21.5 7H6.2"/></svg><span>Adicionar ao carrinho</span></button>`;
   const n=it.imgs.length;
   const carrinhoCapa=it.breve?'':null;
-  const leaf=(u,k)=>`<div class="pg" style="z-index:${n-k+1}"><img class="f" decoding="async" ${k?'loading="lazy"':''} src="${u}" alt="${k?'Página '+(k+1)+' da':'Capa da'} apostila ${it.nome}"><i class="sh"></i><i class="b"></i></div>`;
+  const leaf=(u,k)=>`<div class="pg" style="z-index:${n-k+1}"><img class="f" decoding="async" ${k?'loading="lazy"':''} src="${u}" alt="${k?'Página '+(k+1)+' da':'Capa da'} apostila ${it.nome}"></div>`;
   const strip=(it.cimgs||it.imgs).map((u,k)=>leaf(u,k)).join("")+`<div class="pg base" style="z-index:0"><img class="f" src="${it.imgs[0]}" alt=""></div>`;
   const dots="";
   return `<article class="card" data-s="${it.slug}"><div class="cover${it.tipo==='saeb'?' neon':''}" data-n="${it.imgs.length}" onclick="abre('${it.slug}')"><div class="book">${strip}</div>${dots}<span class="badge ${soon?'soon':''}">${soon?'Em breve':'Disponível'}</span><div class="pills" style="--d:-${(Math.random()*9).toFixed(2)}s">${carrinhoCapa??`<button type="button" class="peek cartpeek" onclick="event.stopPropagation();addCart('${it.slug}')" aria-label="Adicionar ao carrinho"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="20.5" r="1.6"/><circle cx="18.5" cy="20.5" r="1.6"/><path d="M2.5 3.5h2.3l2.6 11.8a1.9 1.9 0 0 0 1.9 1.5h8.7a1.9 1.9 0 0 0 1.9-1.5L21.5 7H6.2"/></svg> +</button>`}<span class="peek"><svg class="ic16" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg> ver</span></div></div>
-  <div class="info" onclick="if(!event.target.closest('a,button'))abre('${it.slug}')" onmouseenter="const cv=this.parentElement.querySelector('.cover');if(cv&&cv._reset)cv._reset()"><small>${it.grupoNome}</small><h3>${it.nome}</h3><p>${dt(it.sub)}${it.paginas?` · ${it.paginas} págs.`:''}</p>${(it.sug&&it.sug.length)?`<div class="sug"><span>Sugestão:</span>${it.sug.map(x=>`<b>${x}</b>`).join('')}</div>`:''}
+  <div class="info" onclick="if(!event.target.closest('a,button'))abre('${it.slug}')"><small>${it.grupoNome}</small><h3>${it.nome}</h3><p>${dt(it.sub)}${it.paginas?` · ${it.paginas} págs.`:''}</p>${(it.sug&&it.sug.length)?`<div class="sug"><span>Sugestão:</span>${it.sug.map(x=>`<b>${x}</b>`).join('')}</div>`:''}
   ${it.breve?'<div class="price" style="font-size:1.05rem">Em breve · ainda não disponível</div>':`<div class="price"><span>R$</span>${brl(it.preco)}</div>`}
   <div class="actions">${it.breve?'':add}${act}</div></div></article>`;
 }
@@ -828,38 +817,40 @@ function aplicaHash(h){if(MODO==="concursos")return;limpa();
   else if(h.startsWith("serie-")&&SERIES.some(c=>c[0]===h.slice(6)))filtroSerie=h.slice(6);
   else if(h.startsWith("col-")&&COLEC.some(c=>c[0]===h.slice(4)))filtroTipo=h.slice(4);}
 addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(/^(cat|serie|col)-/.test(h)){aplicaHash(h);chips();tipos();render();rola('main')}});
-/* miniaturas animadas: as páginas sobem (scroll vertical) enquanto o card está visível */
-let io=null,rolando=false,tRol=null;
+/* miniaturas animadas: cada capa vira suas folhas sozinha, no próprio ritmo */
+let io=null,rolando=false,tRol=null,ultimaVirada=0;
 const todas=()=>[...document.querySelectorAll(".cover")];
-function rolandoAgora(ms){if(!rolando)todas().forEach(cv=>{if(cv._reset){clearTimeout(cv._t);cv._t=null;cv._reset()}});rolando=true;clearTimeout(tRol);tRol=setTimeout(()=>{rolando=false;todas().forEach(cv=>{if(cv._play&&cv._vis&&!cv._hov)cv._play(Math.random()*55)})},ms)}
-addEventListener("scroll",()=>rolandoAgora(40),{passive:true});
-addEventListener("touchmove",()=>rolandoAgora(40),{passive:true});
+addEventListener("scroll",()=>{rolando=true;clearTimeout(tRol);tRol=setTimeout(()=>{rolando=false},140)},{passive:true});
 function anima(){
   if(io)io.disconnect();
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches||!window.virarFolha)return;
   io=new IntersectionObserver(es=>{
     es.forEach(e=>{const cv=e.target;
-      if(e.isIntersecting){cv._vis=1;if(!cv._hov&&!rolando)cv._play&&cv._play(Math.random()*55)}
+      if(e.isIntersecting){cv._vis=1;cv._play&&cv._play()}
       else{cv._vis=0;cv._pause&&cv._pause()}});
-  },{threshold:0});
-  todas().forEach(cv=>{const n=+cv.dataset.n;if(n<2)return;let k=0;
-    /* cada card tem seu proprio ritmo: nada de animacoes sincronizadas */
-    const CAPA=2800+Math.random()*2200, PAG=1250+Math.random()*1100;
-    const bk=cv.querySelector(".book"),pgs=[...bk.querySelectorAll(".pg:not(.base)")],ds=cv.querySelectorAll(".dots i");
-    const dot=i=>ds.forEach((d,j)=>d.classList.toggle("on",j===i%n));
-    cv._reset=()=>{clearTimeout(cv._t);cv._t=null;if(k||bk.querySelector(".flip")){bk.classList.add("nt");pgs.forEach(p=>p.classList.remove("flip"));void bk.offsetHeight;bk.classList.remove("nt")}k=0;dot(0)};
-    cv._pause=()=>{cv._p=1;cv._reset();cv._vis=cv._vis};
-    cv._play=d=>{cv._p=0;clearTimeout(cv._t);cv._t=setTimeout(passo,(d===undefined?30:d)+1500)};
+  },{threshold:.35});
+  todas().forEach(cv=>{const n=+cv.dataset.n;if(n<2)return;
+    if(cv._pause)cv._pause();
+    let k=0,folha=null;
+    /* tempos sorteados por card: duração da virada, pausa entre folhas e descanso na capa */
+    const DUR=1150+Math.random()*550, PAG=700+Math.random()*1600, CAPA=2000+Math.random()*2800;
+    const bk=cv.querySelector(".book"),pgs=[...bk.querySelectorAll(".pg:not(.base)")],base=bk.querySelector(".base img");
+    const mostra=()=>pgs.forEach((p,j)=>p.style.visibility=j<k?"hidden":"");
+    const depois=ms=>{clearTimeout(cv._t);cv._t=setTimeout(passo,ms)};
+    cv._pause=()=>{clearTimeout(cv._t);cv._t=null;if(folha){folha.parar();folha=null}k=0;mostra()};
+    cv._play=()=>{if(!folha)depois(250+Math.random()*2800)};
     const passo=()=>{cv._t=null;
-      if(rolando||cv._p||!cv._vis)return;
-      if(k<n){pgs[k].classList.add("flip");k++;dot(k);
-        if(k===n){cv._t=setTimeout(()=>{bk.classList.add("nt");pgs.forEach(p=>p.classList.remove("flip"));void bk.offsetHeight;bk.classList.remove("nt");k=0;dot(0);cv._t=setTimeout(passo,CAPA)},1500);return}}
-      cv._t=setTimeout(passo,PAG)};
-    /* mouse em cima (card inteiro): congela a animacao */
-    const cardEl=cv.closest(".card")||cv;
-    cardEl.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"){cv._hov=1;cv._pause()}},{passive:true});
-    cardEl.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"){cv._hov=0;if(cv._vis)cv._play(Math.random()*55)}},{passive:true});
-    cv._reset();
+      if(!cv._vis||!cv.isConnected)return;
+      const agora=performance.now();
+      /* nunca duas capas começam juntas, e nada começa durante a rolagem */
+      if(rolando||agora-ultimaVirada<430)return depois(180+Math.random()*640);
+      if(k>=n){k=0;mostra()}
+      const img=pgs[k].querySelector("img"),prox=k+1<n?pgs[k+1].querySelector("img"):base;
+      if(!(img.complete&&img.naturalWidth&&prox.complete&&prox.naturalWidth)){img.loading=prox.loading="eager";return depois(350)}
+      ultimaVirada=agora;
+      folha=virarFolha(cv,{img:img,dur:DUR,posY:0,aoFim:()=>{folha=null;depois(k>=n?CAPA:PAG)}});
+      k++;mostra();
+    };
     io.observe(cv);
   });
 }
