@@ -116,3 +116,11 @@ footer a{color:var(--dim)}
   .foto{border-radius:16px}
 }
 @media print{.barra,.lb,.acoes,.ico{display:none!important}}
+
+/* Botão Compartilhar estilo Android + restaurar (páginas breve-*) */
+.ico.compartilhar{width:auto;height:36px;padding:0 14px;display:inline-flex;align-items:center;gap:8px;border-radius:99px;background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:.85rem}
+.ico.compartilhar:hover{background:rgba(255,255,255,.22)}
+.ico.compartilhar .share-ic{flex:none}
+.ico.compartilhar .share-app{flex:none;border-radius:50%}
+.wbtns .wrestaurar{cursor:pointer;font-family:inherit}
+.wbtns .wrestaurar:hover{background:rgba(255,255,255,.1)}

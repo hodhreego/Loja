@@ -192,8 +192,8 @@ def pagina(it, todos):
     # ---- ainda não disponível: sem preço, sem carrinho, sem compra ----
     breve = bool(it.get("breve"))
     cascavel = it.get("grupo") in ("cascavel2027", "breve440")
-    css_livro = '\n<link rel="stylesheet" href="../folhear.css?v=3">' if cascavel else ""
-    js_livro = '\n<script src="../conta.js?v=3"></script><script src="../virar.js?v=2"></script><script src="../folhear.js?v=5"></script>' if cascavel else ""
+    css_livro = '\n<link rel="stylesheet" href="../folhear.css?v=3">' if cascavel else '\n<script src="../botoes.js?v=1"></script>' 
+    js_livro = '\n<script src="../botoes.js?v=1"></script><script src="../conta.js?v=3"></script><script src="../virar.js?v=2"></script><script src="../folhear.js?v=5"></script>' if cascavel else '\n<script src="../botoes.js?v=1"></script>' 
     barra_preco = f"R$ {brl(preco)}"
     barra_link = f'<a href="{link}" target="_blank" rel="noopener">Comprar</a>' if link else f'<a href="{whats}" target="_blank" rel="noopener">WhatsApp</a>'
     inclui_1 = "Material em PDF, com gabarito quando aplicável"
@@ -231,7 +231,7 @@ def pagina(it, todos):
 <meta property="og:url" content="{BASE}/{cod}/">
 <meta property="og:type" content="product">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../produto.css?v=wn5">
+<link rel="stylesheet" href="../produto.css?v=wn6">
 <script>try{{if(/[?&]embed=1/.test(location.search))document.documentElement.className="emb"}}catch(e){{}}</script>
 <base target="_top">{css_livro}
 <script type="application/ld+json">{ld_json}</script>
@@ -242,8 +242,8 @@ def pagina(it, todos):
   <div class="topo-dir">
     <span class="grupo">{grupo}</span>
     <a class="cart" href="{volta}">VER CARRINHO <b id="cartn">0</b></a>
-    <button class="ico" type="button" onclick="compartilhar()" title="Compartilhar" aria-label="Compartilhar">⤴</button>
-    <span class="wbtns"><a class="wb" href="{volta}" title="Voltar para a loja" aria-label="Voltar para a loja"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 5.5h10" stroke="currentColor" stroke-width="1"/></svg></a><a class="wb" href="{volta}" title="Voltar para a loja" aria-label="Voltar para a loja"><svg width="10" height="10" viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1"/></svg></a><a class="wb wx" href="{volta}" title="Voltar para a loja" aria-label="Voltar para a loja"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10" stroke="currentColor" stroke-width="1.1"/></svg></a></span>
+    <button class="ico compartilhar" type="button" onclick="compartilhar()" title="Compartilhar" aria-label="Compartilhar"><svg class="share-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg><span>Compartilhar</span><svg class="share-app" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#25d366"/><path d="M12 6.2a5.8 5.8 0 0 0-5 8.7L6.2 18l3.2-.8A5.8 5.8 0 1 0 12 6.2Z" fill="#fff"/><path d="M9.6 9.2c.2-.5.5-.5.8-.5l.7 1.6-.6.7a4.6 4.6 0 0 0 2.3 2.3l.7-.6 1.6.7c0 .3 0 .6-.5.8-2.9.8-6.6-2.9-5-5Z" fill="#25d366"/></svg><svg class="share-app" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="#fff"/><path d="M3 6.5 12 13l9-6.5" fill="none" stroke="#ea4335" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 18V7l3 2.2V18H3Zm18 0V7l-3 2.2V18h3Z" fill="#4285f4" opacity=".85"/></svg></button>
+    <span class="wbtns"><a class="wb" href="{volta}" title="Voltar para a loja" aria-label="Voltar para a loja"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 5.5h10" stroke="currentColor" stroke-width="1"/></svg></a><button class="wb wrestaurar" type="button" title="Restaurar" aria-label="Restaurar" onclick="alternarJanela(this)"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><rect x="3.5" y=".5" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1"/><rect x=".5" y="3.5" width="8" height="8" fill="#202020" stroke="currentColor" stroke-width="1"/></svg></button><a class="wb wx" href="{volta}" title="Voltar para a loja" aria-label="Voltar para a loja"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10" stroke="currentColor" stroke-width="1.1"/></svg></a></span>
   </div>
 </header>
 
@@ -392,6 +392,13 @@ a{color:inherit}
 .wb{width:40px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;color:#fff;text-decoration:none;cursor:default;line-height:0}
 .wb:hover{background:rgba(255,255,255,.1)}
 .wx{cursor:pointer;background:#e81123;color:#000}.wbtns .wx{color:#000}.wx:hover,.wx:focus-visible{background:#ff4d5e;color:#000;outline:0}
+/* Botão Compartilhar estilo Android + restaurar (páginas breve-*) */
+.ico.compartilhar{width:auto;height:36px;padding:0 14px;display:inline-flex;align-items:center;gap:8px;border-radius:99px;background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:.85rem}
+.ico.compartilhar:hover{background:rgba(255,255,255,.22)}
+.ico.compartilhar .share-ic{flex:none}
+.ico.compartilhar .share-app{flex:none;border-radius:50%}
+.wbtns .wrestaurar{cursor:pointer;font-family:inherit}
+.wbtns .wrestaurar:hover{background:rgba(255,255,255,.1)}
 @media(max-width:520px){.wb{width:40px}}
 html.emb .wbar{display:none!important}
 html.emb .topo,html.emb .migalha,html.emb footer{display:none!important}
