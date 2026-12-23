@@ -14,7 +14,7 @@
     var folhaImg=cache[dir>0?velho:src];
     if(!dir||!window.virarFolha||!folhaImg||!folhaImg.naturalWidth){img.src=src;return}
     if(dir>0)img.src=src;
-    var v=virarFolha(livro,{img:folhaImg,dir:dir,dur:1300,posY:.5,z:3,sobraE:.9,sobraD:.03,aoFim:function(){img.src=src;livro._fim=null}});
+    var v=virarFolha(livro,{img:folhaImg,dir:dir,dur:1300,posY:.5,z:3,sobraE:.9,sobraD:.03,sobraV:.3,aoFim:function(){img.src=src;livro._fim=null}});
     livro._fim=function(){v.parar();img.src=src;livro._fim=null};
   }
   // Ao abrir, a folha levanta um pouco e volta: mostra que dá para virar.
@@ -23,7 +23,7 @@
     var atualSrc=img.getAttribute("src"),folhaImg=cache[atualSrc];
     if(livro._fim||!window.virarFolha||!proxima||!folhaImg||!folhaImg.naturalWidth)return;
     img.src=proxima;
-    var v=virarFolha(livro,{img:folhaImg,espiar:true,dur:1600,posY:.5,z:3,sobraE:.9,sobraD:.03,aoFim:function(){img.src=atualSrc;livro._fim=null}});
+    var v=virarFolha(livro,{img:folhaImg,espiar:true,dur:1600,posY:.5,z:3,sobraE:.9,sobraD:.03,sobraV:.3,aoFim:function(){img.src=atualSrc;livro._fim=null}});
     livro._fim=function(){v.parar();img.src=atualSrc;livro._fim=null};
   }
 

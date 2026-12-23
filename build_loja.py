@@ -634,7 +634,7 @@ __INDICE__
   <div class="box"><div class="stage"><img class="big" id="big" alt=""><div class="thumbs" id="th"></div><div class="lab" id="lab"></div></div>
   <div class="side" id="side"></div></div></div>
 
-<script src="virar.js?v=1"></script>
+<script src="virar.js?v=2"></script>
 <script>
 const QC=(function(){try{return new URLSearchParams(location.search).get("c")}catch(e){return null}})();
 const ITENS=__DATA__;
