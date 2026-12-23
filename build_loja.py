@@ -264,7 +264,8 @@ HTML = r'''<!DOCTYPE html>
 <meta name="description" content="__DESC__">
 <meta property="og:title" content="__TITLE__">
 <meta property="og:description" content="__DESC__">
-<meta property="og:image" content="https://eduloja.com/og.jpg?v=10">
+<meta property="og:image" content="__OG__">
+<meta name="twitter:image" content="__OG__">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
@@ -495,7 +496,7 @@ footer b{color:#fff}.warn{margin-top:12px;background:#a1262a;color:#fff;border-r
 .st.open{background:#dff5e8;color:#14683d}.st.closed{background:#fde8d4;color:#8a4300}.st.soon{background:#e5ecfa;color:var(--navy)}.st.done{background:#eceff3;color:#4b5563}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:8px 0 14px}
 .fact{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px}.fact small{display:block;color:var(--mut);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}.fact span{font-weight:700;color:var(--navy-deep)}
-.links{display:flex;flex-wrap:wrap;gap:8px}.links a{text-decoration:none;font:700 14px 'Source Sans 3';padding:9px 14px;border-radius:10px;background:var(--navy);color:#fff}.links a.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.dlinks{margin:10px 0 16px}.links{display:flex;flex-wrap:wrap;gap:8px}.links a{text-decoration:none;font:700 14px 'Source Sans 3';padding:9px 14px;border-radius:10px;background:var(--navy);color:#fff}.links a.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
 .dt{color:#c62828;font-weight:800;font-size:1.16em;white-space:nowrap}
 .fact.hot span{font-size:1.3em}
 .fact.hot{border-color:#f0b4b4;background:#fff5f5}
@@ -679,7 +680,7 @@ function card(it){
 const CERT={
  cascavel2027:{nome:"Prefeitura de Cascavel 2027",orgao:"Prefeitura Municipal de Cascavel/PR · banca: Fundação Fafipa",edital:"Edital nº 440/2026",insc:["2027-01-01","2027-01-31"],prova:"2027-02-28",
   desc:"Concurso público para Professor e Professor de Educação Infantil, com prova objetiva e redação.",
-  links:[["Página da banca (Fafipa)","https://www.fundacaofafipa.org.br"],["Concursos da Prefeitura de Cascavel","https://cascavel.atende.net/subportal/concursos-e-testes-seletivos"]],
+  links:[["📄 Edital nº 440/2026","https://cascavel.atende.net/subportal/concursos-e-testes-seletivos"],["🏛 Banca FAFIPA · inscrição","https://www.fundacaofafipa.org.br",1]],
   nota:"Pedido de isenção da taxa: 01 a 05/01/2027. Confira sempre o edital na página da banca."},
  pss:{nome:"PSS SEED-PR 2027",orgao:"Secretaria de Estado da Educação do Paraná (SEED-PR) · organização: NC/UFPR",edital:"Edital nº 52/2026 – GS/SEED",insc:["2026-07-27","2026-08-24"],prova:"2026-10-18",
   desc:"Processo Seletivo Simplificado para contratação temporária de Professor e Professor Pedagogo da rede estadual. Etapas: prova objetiva, prova de títulos e prova prática.",
@@ -789,7 +790,7 @@ function destaque(){
   const c=CERT.cascavel2027,l=ITENS.filter(i=>i.grupo==="cascavel2027").concat(ITENS.filter(i=>i.pre));
   if(!l.length||filtro!=="todos"||filtroSerie!=="todas"||filtroTipo!=="todos"||busca||new Date().toLocaleDateString("sv-SE",{timeZone:"America/Sao_Paulo"})>c.prova){el.innerHTML="";return}
   const n=ITENS.filter(i=>i.grupo==="breve440"&&!i.pre).length;
-  el.innerHTML=`<section class="grupo destaque"><h2>${c.nome}</h2><p class="dsub">${dt("Edital nº 440/2026 · prova objetiva em "+fmt(c.prova))}</p><div class="grid">${l.map(card).join("")}</div>${n?`<a class="btn wa dmais" href="concursos.html#cascavel2027">Ver os outros ${n} cargos do edital (em breve)</a>`:""}</section>`;
+  el.innerHTML=`<section class="grupo destaque"><h2>${c.nome}</h2><p class="dsub">${dt("Edital nº 440/2026 · inscrições 01/01/2027 a 31/01/2027 · prova objetiva em "+fmt(c.prova))}</p><div class="links dlinks"><a class="alt" target="_blank" rel="noopener" href="https://cascavel.atende.net/subportal/concursos-e-testes-seletivos">📄 Edital nº 440/2026 ↗</a><a target="_blank" rel="noopener" href="https://www.fundacaofafipa.org.br">🏛 Banca FAFIPA · inscrição ↗</a></div><div class="grid">${l.map(card).join("")}</div>${n?`<a class="btn wa dmais" href="concursos.html#cascavel2027">Ver os outros ${n} cargos do edital (em breve)</a>`:""}</section>`;
 }
 function renderA(){
   const q=busca.toLowerCase();
@@ -1198,7 +1199,7 @@ def _indice_concursos():
 
 MODOS = {
     "atividades": dict(
-        arq="index.html", canon="https://eduloja.com/",
+        arq="index.html", canon="https://eduloja.com/", og="https://eduloja.com/og.jpg?v=10",
         title="Loja de Educação e Matemática — Atividades Educativas para Imprimir",
         desc="Atividades educativas prontas para imprimir, com gabarito, do 3º ano do Fundamental ao Ensino Médio: Matemática, Educação Financeira, História, Língua Portuguesa e mais. Veja as páginas antes de comprar.",
         h1='<h1>Loja de <em>Educação e Matemática</em><br>Atividades Educativas para Imprimir</h1>',
@@ -1207,7 +1208,7 @@ MODOS = {
         busca="Buscar atividade…", indice=_indice_atividades(),
         foot='<p class="foot-sec">Estuda para concurso? <a href="concursos.html">Apostilas para concursos (PSS SEED-PR, CISOP e outros) →</a></p>'),
     "concursos": dict(
-        arq="concursos.html", canon="https://eduloja.com/concursos",
+        arq="concursos.html", canon="https://eduloja.com/concursos", og="https://eduloja.com/og-cascavel.jpg?v=1",
         title="Apostilas para Concursos — Loja de Educação e Matemática",
         desc="Apostilas atualizadas com os editais para concursos e processos seletivos: PSS SEED-PR 2027, CISOP Cascavel, Prefeitura de Cascavel e outros. Veja as páginas antes de comprar.",
         h1='<h1><em>Apostilas para Concursos</em><br>PSS SEED-PR, CISOP e Prefeituras</h1>',
@@ -1221,6 +1222,6 @@ for modo, m in MODOS.items():
     out = (HTML.replace("__TITLE__", m["title"]).replace("__CANON__", m["canon"]).replace("__DESC__", m["desc"])
            .replace("__H1__", m["h1"]).replace("__HP__", m["hp"]).replace("__NAVLINK__", m["nav"])
            .replace("__BUSCA__", m["busca"]).replace("__INDICE__", m["indice"]).replace("__FOOTLINK__", m["foot"])
-           .replace("__MODO__", modo).replace("__DATA__", DADOS).replace("__WA__", WA))
+           .replace("__OG__", m["og"]).replace("__MODO__", modo).replace("__DATA__", DADOS).replace("__WA__", WA))
     open(os.path.join(HERE, m["arq"]), "w", encoding="utf-8").write(out)
 print("ok", len(items), "itens · index.html + concursos.html")
