@@ -185,6 +185,12 @@ footer b{color:#fff}.warn{margin-top:12px;background:#a1262a;color:#fff;border-r
 .btn.add svg{width:19px;height:19px;flex:none}
 .actions{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .actions .btn{width:100%;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;font-size:15px}
+@keyframes chama{0%,100%{box-shadow:0 0 0 0 rgba(255,122,40,0)}50%{box-shadow:0 0 0 4px rgba(255,150,70,.6),0 0 20px 6px rgba(255,70,100,.6)}}
+@keyframes sino{0%,60%,100%{transform:rotate(0)}66%{transform:rotate(18deg)}72%{transform:rotate(-15deg)}78%{transform:rotate(10deg)}84%{transform:rotate(-6deg)}90%{transform:rotate(2deg)}}
+.actions .btn.avisar,.actions .btn.avisar:hover{background:linear-gradient(90deg,#d84800,#d5175e);color:#fff;border:2px solid #fff;font-weight:800;line-height:1.15;padding:8px 10px;animation:chama 2.8s ease-in-out var(--d,0s) infinite}
+.actions .btn.avisar:hover{filter:brightness(1.1)}
+.btn.avisar svg{width:22px;height:22px;flex:none;transform-origin:50% 10%;animation:sino 2.8s ease-in-out var(--d,0s) infinite}
+@media(prefers-reduced-motion:reduce){.actions .btn.avisar,.btn.avisar svg{animation:none}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--navy-deep);color:#fff;padding:10px 18px;border-radius:99px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:60}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .wpanel{position:fixed;right:16px;bottom:74px;z-index:45;width:min(360px,calc(100vw - 32px));background:#fff;border-radius:18px;box-shadow:0 18px 44px rgba(10,20,40,.35);display:none;overflow:hidden}
@@ -478,7 +484,7 @@ const $=s=>document.querySelector(s);
 const brl=n=>n.toFixed(2).replace(".",",");
 function card(it){
   const soon=!it.link&&!it.wa;
-  const act=it.pre?`<button class="btn wa embreve" onclick="avisoBreve()">Em breve</button>`:it.breve?`<button class="btn wa saiba" onclick="abre('${it.slug}')">Saiba mais</button><button class="btn wa" onclick="wabre('${it.slug}',6)">Avisar-me</button>`:it.wa?`<button class="btn buy" onclick="wabre('${it.slug}')">Comprar no WhatsApp</button>`:soon?`<button class="btn wa" onclick="wabre('${it.slug}',5)">Avisar-me</button>`
+  const act=it.pre?`<button class="btn wa embreve" onclick="avisoBreve()">Em breve</button>`:it.breve?`<button class="btn wa saiba" onclick="abre('${it.slug}')">Saiba mais</button><button class="btn wa avisar" style="--d:-${(Math.random()*3).toFixed(2)}s" onclick="wabre('${it.slug}',6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15 6 8.5Z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><span>Avisar-me quando sair</span></button>`:it.wa?`<button class="btn buy" onclick="wabre('${it.slug}')">Comprar no WhatsApp</button>`:soon?`<button class="btn wa" onclick="wabre('${it.slug}',5)">Avisar-me</button>`
                  :`<a class="btn buy" target="_blank" rel="noopener" href="${it.link}">Comprar agora</a>`;
   const add=`<button class="btn add" onclick="addCart('${it.slug}')" title="Adicionar ao carrinho" aria-label="Adicionar ${it.nome} ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="20.5" r="1.6"/><circle cx="18.5" cy="20.5" r="1.6"/><path d="M2.5 3.5h2.3l2.6 11.8a1.9 1.9 0 0 0 1.9 1.5h8.7a1.9 1.9 0 0 0 1.9-1.5L21.5 7H6.2"/></svg><span>Adicionar ao carrinho</span></button>`;
   const n=it.imgs.length;
@@ -651,7 +657,24 @@ addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(/^(cat|seri
 /* miniaturas animadas: cada capa vira suas folhas sozinha, no próprio ritmo */
 let io=null,rolando=false,tRol=null,ultimaVirada=0;
 const todas=()=>[...document.querySelectorAll(".cover")];
-addEventListener("scroll",()=>{rolando=true;clearTimeout(tRol);tRol=setTimeout(()=>{rolando=false},140)},{passive:true});
+/* enquanto a página rola, ou com o mouse/dedo em cima ou perto do item, fica só a capa parada */
+const PERTO=40;let ponto=null,tToque=null;
+function confere(){todas().forEach(cv=>{if(!cv._pause)return;
+  const r=(cv.closest(".card")||cv).getBoundingClientRect();
+  const perto=!!ponto&&ponto.x>r.left-PERTO&&ponto.x<r.right+PERTO&&ponto.y>r.top-PERTO&&ponto.y<r.bottom+PERTO;
+  if(perto===!!cv._perto)return;
+  cv._perto=perto;
+  if(perto)cv._pause();else if(cv._vis)cv._play();
+});}
+addEventListener("scroll",e=>{const t=e.target;
+  /* só a rolagem da página ou de uma prateleira com capas conta */
+  if(t!==document&&!(t.querySelector&&t.querySelector(".cover")))return;
+  if(!rolando){rolando=true;todas().forEach(cv=>cv._pause&&cv._pause())}
+  clearTimeout(tRol);tRol=setTimeout(()=>{rolando=false;confere();todas().forEach(cv=>cv._vis&&cv._play&&cv._play())},500)},{capture:true,passive:true});
+addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;ponto={x:e.clientX,y:e.clientY};confere()},{passive:true});
+document.addEventListener("pointerleave",()=>{ponto=null;confere()});
+addEventListener("touchstart",e=>{const t=e.touches[0];if(!t)return;clearTimeout(tToque);ponto={x:t.clientX,y:t.clientY};confere()},{passive:true});
+["touchend","touchcancel"].forEach(n=>addEventListener(n,()=>{clearTimeout(tToque);tToque=setTimeout(()=>{ponto=null;confere()},4000)},{passive:true}));
 function anima(){
   if(io)io.disconnect();
   if(matchMedia("(prefers-reduced-motion: reduce)").matches||!window.virarFolha)return;
@@ -669,12 +692,13 @@ function anima(){
     const mostra=()=>pgs.forEach((p,j)=>p.style.visibility=j<k?"hidden":"");
     const depois=ms=>{clearTimeout(cv._t);cv._t=setTimeout(passo,ms)};
     cv._pause=()=>{clearTimeout(cv._t);cv._t=null;if(folha){folha.parar();folha=null}k=0;mostra()};
-    cv._play=()=>{if(!folha)depois(250+Math.random()*2800)};
+    cv._perto=false;
+    cv._play=()=>{if(!folha&&!rolando&&!cv._perto)depois(1200+Math.random()*2800)};
     const passo=()=>{cv._t=null;
-      if(!cv._vis||!cv.isConnected)return;
+      if(!cv._vis||!cv.isConnected||cv._perto||rolando)return;
       const agora=performance.now();
-      /* nunca duas capas começam juntas, e nada começa durante a rolagem */
-      if(rolando||agora-ultimaVirada<430)return depois(180+Math.random()*640);
+      /* nunca duas capas começam juntas */
+      if(agora-ultimaVirada<430)return depois(180+Math.random()*640);
       if(k>=n){k=0;mostra()}
       const img=pgs[k].querySelector("img"),prox=k+1<n?pgs[k+1].querySelector("img"):base;
       if(!(img.complete&&img.naturalWidth&&prox.complete&&prox.naturalWidth)){img.loading=prox.loading="eager";return depois(350)}
@@ -962,6 +986,6 @@ winit();
   requestAnimationFrame(tick);
 })();
 </script>
-<script src="conta.js?v=2"></script>
+<script src="conta.js?v=3"></script>
 </body>
 </html>

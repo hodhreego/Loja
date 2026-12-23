@@ -22,6 +22,9 @@ except Exception:
 WA = "5545999699444"
 
 
+SINO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15 6 8.5Z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>'
+
+
 def itens():
     t = io.open(os.path.join(HERE, "index.html"), encoding="utf-8", errors="replace").read()
     i = t.index("const ITENS=")
@@ -190,22 +193,22 @@ def pagina(it, todos):
     breve = bool(it.get("breve"))
     cascavel = it.get("grupo") in ("cascavel2027", "breve440")
     css_livro = '\n<link rel="stylesheet" href="../folhear.css?v=3">' if cascavel else ""
-    js_livro = '\n<script src="../conta.js?v=2"></script><script src="../virar.js?v=2"></script><script src="../folhear.js?v=4"></script>' if cascavel else ""
+    js_livro = '\n<script src="../conta.js?v=3"></script><script src="../virar.js?v=2"></script><script src="../folhear.js?v=5"></script>' if cascavel else ""
     barra_preco = f"R$ {brl(preco)}"
     barra_link = f'<a href="{link}" target="_blank" rel="noopener">Comprar</a>' if link else f'<a href="{whats}" target="_blank" rel="noopener">WhatsApp</a>'
     inclui_1 = "Material em PDF, com gabarito quando aplicável"
     if breve:
         preco_html = '<span style="font-size:1.4rem">Em breve · ainda não disponível</span>'
         aviso = f"https://wa.me/{WA}?text=" + quote(f"Olá, Prof. Rodrigo! Quero ser avisado(a) quando sair a {nome} (Cascavel 2027).")
-        comprar = f'<a class="btn comprar" href="{aviso}" target="_blank" rel="noopener">Avisar-me quando sair</a>'
+        comprar = f'<a class="btn avisar" href="{aviso}" target="_blank" rel="noopener">{SINO}<span><b>Avisar-me quando sair</b><small>Receba o aviso pelo WhatsApp</small></span></a>'
         pagamento = "Ainda não está à venda"
         zap = carrinho = drive = combo_html = ""
         barra_preco = "Em breve"
-        barra_link = f'<a href="{aviso}" target="_blank" rel="noopener">Avisar-me</a>'
+        barra_link = f'<a class="avisar" href="{aviso}" target="_blank" rel="noopener">{SINO}Avisar-me</a>'
         inclui_1 = "Apostila em preparação, a partir do conteúdo programático do edital"
         ld.pop("offers")
         if it.get("pre"):  # cargos mais pedidos: vai para o carrinho, com o aviso, sem compra
-            zap = f'<a class="btn zap" href="{aviso}" target="_blank" rel="noopener">Avisar-me quando sair</a>'
+            zap = f'<a class="btn avisar" href="{aviso}" target="_blank" rel="noopener">{SINO}<span><b>Avisar-me quando sair</b><small>Receba o aviso pelo WhatsApp</small></span></a>'
             comprar = ('<button type="button" class="btn comprar" style="border:0;cursor:pointer;width:100%;font-family:inherit" onclick="avisoBreve()">Em breve</button>'
                        "<script>function avisoBreve(){toast('Este item ainda não está disponível. Será disponibilizado em breve.');"
                        "clearTimeout(toast.t);toast.t=setTimeout(()=>document.getElementById('toast').classList.remove('on'),4500)}</script>")
@@ -228,7 +231,7 @@ def pagina(it, todos):
 <meta property="og:url" content="{BASE}/{cod}/">
 <meta property="og:type" content="product">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../produto.css?v=wn4">
+<link rel="stylesheet" href="../produto.css?v=wn5">
 <script>try{{if(/[?&]embed=1/.test(location.search))document.documentElement.className="emb"}}catch(e){{}}</script>
 <base target="_top">{css_livro}
 <script type="application/ld+json">{ld_json}</script>
@@ -424,6 +427,16 @@ h1{font-size:clamp(1.7rem,3.2vw,2.6rem);line-height:1.12;margin-bottom:10px;lett
 .comprar:hover{filter:brightness(1.06)}
 .drive{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#3c4043;border:1px solid #dadce0}
 .zap{background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.5);color:#bbf7d0}
+@keyframes chama{0%,100%{box-shadow:0 0 0 0 rgba(255,122,40,0)}50%{box-shadow:0 0 0 4px rgba(255,150,70,.6),0 0 20px 6px rgba(255,70,100,.6)}}
+@keyframes sino{0%,60%,100%{transform:rotate(0)}66%{transform:rotate(18deg)}72%{transform:rotate(-15deg)}78%{transform:rotate(10deg)}84%{transform:rotate(-6deg)}90%{transform:rotate(2deg)}}
+.btn.avisar{display:flex;align-items:center;justify-content:center;gap:12px;text-align:left;background:linear-gradient(90deg,#d84800,#d5175e);color:#fff;border:2px solid #fff;line-height:1.25;animation:chama 2.8s ease-in-out -.9s infinite}
+.btn.avisar:hover{filter:brightness(1.1)}
+.btn.avisar b{display:block;font-size:1.1rem}
+.btn.avisar small{display:block;font-size:.8rem;font-weight:700}
+.btn.avisar svg{width:30px;height:30px;flex:none;transform-origin:50% 10%;animation:sino 2.8s ease-in-out -.9s infinite}
+.barra a.avisar{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,#d84800,#d5175e);color:#fff;border:2px solid #fff;animation:chama 2.8s ease-in-out -2.1s infinite}
+.barra a.avisar svg{width:20px;height:20px;flex:none;transform-origin:50% 10%;animation:sino 2.8s ease-in-out -2.1s infinite}
+@media(prefers-reduced-motion:reduce){.btn.avisar,.btn.avisar svg,.barra a.avisar,.barra a.avisar svg{animation:none}}
 .seguro{font-size:.8rem;color:var(--dim);margin-bottom:18px}
 .inclui{list-style:none;display:grid;gap:8px;margin-bottom:20px}
 .inclui li{position:relative;padding-left:24px;font-size:.92rem;color:#dbe2f5;line-height:1.4}

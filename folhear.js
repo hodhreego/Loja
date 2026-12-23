@@ -23,8 +23,9 @@
     var atualSrc=img.getAttribute("src"),folhaImg=cache[atualSrc];
     if(livro._fim||!window.virarFolha||!proxima||!folhaImg||!folhaImg.naturalWidth)return;
     img.src=proxima;
-    var v=virarFolha(livro,{img:folhaImg,espiar:true,dur:1600,posY:.5,z:3,sobraE:.9,sobraD:.03,sobraV:.3,aoFim:function(){img.src=atualSrc;livro._fim=null}});
-    livro._fim=function(){v.parar();img.src=atualSrc;livro._fim=null};
+    var v=virarFolha(livro,{img:folhaImg,espiar:true,dur:1600,posY:.5,z:3,sobraE:.9,sobraD:.03,sobraV:.3,aoFim:function(){img.src=atualSrc;livro._fim=null;livro._espiando=false}});
+    livro._espiando=true;
+    livro._fim=function(){v.parar();img.src=atualSrc;livro._fim=null;livro._espiando=false};
   }
 
   function montar(livro,img){
@@ -88,5 +89,10 @@
     });
   });
   marcar();
-  setTimeout(function(){if(atual===0)espiar(l1,IMGS[1])},900);
+  // Rolando a página ou com o mouse/dedo na capa, ela fica parada.
+  var quieto=true;
+  function soCapa(){quieto=false;if(l1._espiando&&l1._fim)l1._fim()}
+  addEventListener("scroll",soCapa,{passive:true});
+  l1.addEventListener("pointerenter",soCapa);l1.addEventListener("pointerdown",soCapa);
+  setTimeout(function(){if(atual===0&&quieto&&!l1.matches(":hover"))espiar(l1,IMGS[1])},900);
 })();
