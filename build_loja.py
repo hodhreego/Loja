@@ -28,6 +28,8 @@ P = [
  ("cisop-monitor-biblioteca", "Monitor de Biblioteca", "prefeitura", "njnvex3v", 20, "Prefeitura de Cascavel 2026 · teste seletivo · banca Fafipa · prova 29/11/2026."),
  ("cisop-professor-ed-infantil", "Professor de Educação Infantil", "prefeitura", "enxexhh2", 20, "Prefeitura de Cascavel 2026 · teste seletivo · banca Fafipa · prova 29/11/2026."),
  ("cisop-professor-temporario", "Professor Temporário", "prefeitura", "55drvhe3", 20, "Prefeitura de Cascavel 2026 · teste seletivo · banca Fafipa · prova 29/11/2026."),
+ ("concurso-professor-anos-iniciais-2027", "Apostila + Simulados Professor Anos Iniciais", "cascavel2027", None, 30, "Concurso público da Prefeitura de Cascavel, edital 440/2026, banca Fafipa, prova em 28/02/2027. Apostila no edital, com resumos e questões com gabarito comentado; redação com modelos e folhas; uma apostila por disciplina (Português, Matemática, História, Geografia e Ciências); simulados com gabarito. PDF colorido, com versões em alto contraste e preto e branco. 144 páginas."),
+ ("concurso-professor-ed-infantil-2027", "Apostila + Simulados Professor de Educação Infantil", "cascavel2027", None, 30, "Concurso público da Prefeitura de Cascavel, edital 440/2026, banca Fafipa, prova em 28/02/2027. Apostila no edital, com resumos e questões com gabarito comentado, incluindo higiene, primeiros socorros e cuidados infantis; redação com modelos e folhas; uma apostila por disciplina (Português, Matemática, História, Geografia e Ciências); simulados com gabarito. PDF colorido, com versões em alto contraste e preto e branco. 144 páginas."),
  ("volume-cone", "Matemática · Volume do Cone · 9º ano", "reforco", "39YN13DQWO", 5, "Atividade de volume com figuras, fórmulas e gabarito. A4 pronto para imprimir."),
  ("volume-cubo", "Matemática · Volume do Cubo · 9º ano", "reforco", "E9OG7NO5WB", 5, "Atividade de volume com figuras, fórmulas e gabarito. A4 pronto para imprimir."),
  ("volume-paralelepipedo", "Matemática · Volume do Paralelepípedo · 9º ano", "reforco", "R9JXP1J80X", 5, "Atividade de volume com figuras, fórmulas e gabarito. A4 pronto para imprimir."),
@@ -146,8 +148,8 @@ def _desc(slug, nome, sub):
 from produtos_resumos import RESUMOS   # Resumos por conteúdo: R$ 3,00, venda pelo WhatsApp (Eduzz tem mínimo de R$ 5)
 P = P + list(RESUMOS)
 P = [(a, b, c, d, e, _desc(a, b, f)) for a, b, c, d, e, f in P]
-GRUPOS = {"pss": "PSS SEED-PR 2027", "cisop": "CISOP Cascavel 2026", "prefeitura": "Prefeitura de Cascavel 2026", "simulado": "Simulados", "reforco": "Reforço e recomposição", "outros": "Outros concursos"}
-AV = {"rc-natal-av182":182,"rc-halloween-av183":183,"rc-pascoa-av184":184,"rc-anonovo-av185":185,"cn-caca-av168":168,"cn-caca-av169":169,"cn-caca-av170":170,"cn-caca-av171":171,"cn-caca-av172":172,"cn-caca-av173":173,"cn-da-africa-ao-brasil":159,"cn-portugues-autoria-negra":160,"cn-cientistas-negras":161,"cn-negros-mundo":162,"cn-direitos-civis-eua":163,"cn-apartheid":164,"cn-portugues-3ano":165,"cn-historia-3ano":166,"cn-matematica-3ano":167,"consciencia-negra":158,"cn-raizes-africanas":153,"cn-numeros-historia":154,"cn-quem-sou-eu":155,"cn-gazeta-quilombos":156,"cn-palavras-herdadas":157,"matematica":80,"conhecimentos-basicos":81,"pedagogo":82,"educacao-especial":83,"historia":84,"geografia":85,"artes":86,"lingua-inglesa":87,"educacao-fisica":88,"gestao-negocios":89,"pedagogo-abaetetuba":90,"quimica":91,"simulado-matematica":79,
+GRUPOS = {"pss": "PSS SEED-PR 2027", "cisop": "CISOP Cascavel 2026", "prefeitura": "Prefeitura de Cascavel 2026", "cascavel2027": "Prefeitura de Cascavel 2027", "simulado": "Simulados", "reforco": "Reforço e recomposição", "outros": "Outros concursos"}
+AV = {"concurso-professor-anos-iniciais-2027":186,"concurso-professor-ed-infantil-2027":187,"rc-natal-av182":182,"rc-halloween-av183":183,"rc-pascoa-av184":184,"rc-anonovo-av185":185,"cn-caca-av168":168,"cn-caca-av169":169,"cn-caca-av170":170,"cn-caca-av171":171,"cn-caca-av172":172,"cn-caca-av173":173,"cn-da-africa-ao-brasil":159,"cn-portugues-autoria-negra":160,"cn-cientistas-negras":161,"cn-negros-mundo":162,"cn-direitos-civis-eua":163,"cn-apartheid":164,"cn-portugues-3ano":165,"cn-historia-3ano":166,"cn-matematica-3ano":167,"consciencia-negra":158,"cn-raizes-africanas":153,"cn-numeros-historia":154,"cn-quem-sou-eu":155,"cn-gazeta-quilombos":156,"cn-palavras-herdadas":157,"matematica":80,"conhecimentos-basicos":81,"pedagogo":82,"educacao-especial":83,"historia":84,"geografia":85,"artes":86,"lingua-inglesa":87,"educacao-fisica":88,"gestao-negocios":89,"pedagogo-abaetetuba":90,"quimica":91,"simulado-matematica":79,
  "volume-cilindro":136,"volume-cone":137,"volume-cubo":138,"volume-cubo-bloco-prisma":139,"volume-esfera":140,"volume-paralelepipedo":141,"volume-piramide":142,"volume-prisma":143,
  "se-liga-1em":122,"se-liga-2em":123,"se-liga-3em":124,"se-liga-6":125,"se-liga-7":126,"se-liga-8":127,"se-liga-9":128,
  "sei-1em":129,"sei-2em":130,"sei-3em":131,"sei-6":132,"sei-7":133,"sei-8":134,"sei-9":135,"saeb-5":112,"ef-6":146,"ef-7":147,"ef-8":148,"ef-9":149,"ef-1em":150,"se-liga-rec-6":144,"se-liga-rec-9":145,"se-liga-rec-3em":181,"ing-6":174,"ing-8":175,"ing-7":179,"ing-9":180,"ef-2em":151,"ef-3em":152,"saeb-9":113,"saeb-3em":114}
@@ -225,7 +227,7 @@ for slug, nome, g, code, preco, sub in P:
         imgs = [i + '?v=6' for i in imgs]
     # card da prateleira sem tarja: copia limpa img/<slug>-<k>-p.jpg (tarja so na pagina do produto/zoom) (07/12/2026)
     cimgs = [imgs[0]] + [i.split('?')[0].replace('.jpg', '-p.jpg') + '?v=1' for i in imgs[1:]] if imgs and all(os.path.exists(os.path.join(HERE, i.split('?')[0].replace('.jpg', '-p.jpg'))) for i in imgs[1:]) and len(imgs) > 1 else None
-    items.append({"slug": slug, "cimgs": cimgs, "av": ("Av%d" % AV[slug]) if slug in AV else ("Resumo" if slug.startswith("res-") else slug), "nome": nome, "grupo": g, "grupoNome": GRUPOS[g], "link": (CHK + code) if code else None, "wa": slug.startswith("res-"),
+    items.append({"slug": slug, "cimgs": cimgs, "av": ("Av%d" % AV[slug]) if slug in AV else ("Resumo" if slug.startswith("res-") else slug), "nome": nome, "grupo": g, "grupoNome": GRUPOS[g], "link": (CHK + code) if code else None, "wa": slug.startswith("res-") or (g == "cascavel2027" and not code),
                   "preco": preco, "sub": sub, "imgs": imgs, "tipo": tipo_de(slug), "cat": cats_de(slug), "sug": SUGEST.get(slug, []), "serie": series_de(slug, nome),
                   "pag": (("Av%d" % AV[slug]) if slug in AV else slug),
                   "de": 15 if slug in ('saeb-5', 'saeb-9', 'saeb-3em') else None,
@@ -440,6 +442,7 @@ footer b{color:#fff}.warn{margin-top:12px;background:#a1262a;color:#fff;border-r
 .cert{flex:0 0 auto;min-width:150px;max-width:210px;scroll-snap-align:start;text-align:left;background:#fff;border:1px solid #e3eaf6;border-radius:14px;padding:9px 13px;cursor:pointer;font:600 14px 'Source Sans 3';color:var(--navy);transition:.15s}
 .cert b{display:block;font-size:15px;line-height:1.2}.cert small{display:block;color:var(--mut);font-weight:600;margin-top:3px;font-size:12px}
 .cert{display:flex;align-items:center;gap:10px}
+.cert.cert-conc{background:var(--gold);border-color:var(--gold);color:#2b2100;text-decoration:none}
 .cert .ct{display:block;min-width:0}
 .cert .ic{flex:0 0 36px;width:36px;height:36px;border-radius:11px;background:var(--azul-claro,#e8f1ff);display:flex;align-items:center;justify-content:center;color:var(--navy)}
 .cert .ic svg{width:22px;height:22px;display:block}
@@ -624,9 +627,9 @@ const ITENS=__DATA__;
 const MODO="__MODO__";
 const VIS=ITENS.filter(i=>MODO==="concursos"?i.grupo!=="reforco":i.grupo==="reforco");
 const WA="__WA__";
-const GR=(MODO==="concursos"?[]:[["reforco","Atividades"]]).concat([["pss","PSS SEED-PR 2027"],["cisop","CISOP Cascavel 2026"],["prefeitura","Prefeitura de Cascavel 2026"],["outros","Outros concursos"]]);
+const GR=(MODO==="concursos"?[]:[["reforco","Atividades"]]).concat([["cascavel2027","Prefeitura de Cascavel 2027"],["pss","PSS SEED-PR 2027"],["cisop","CISOP Cascavel 2026"],["prefeitura","Prefeitura de Cascavel 2026"],["outros","Outros concursos"]]);
 const TIPOS=[["todos","Todas as atividades"],["se-liga","Se Liga de Matemática"],["se-liga-ef","Se Liga de Educação Financeira"],["se-liga-ing","Se Liga de Inglês"],["resumos","Resumos por conteúdo"],["recortar","Recortar e colar"],["sei","Semanas de Estudos"],["saeb","Simulados SAEB"],["volumes","Volumes"],["apostilas","Apostilas"]];
-const temT=(i,k)=>i.tipo===k||(i.tags||[]).includes(k);let filtro="todos",busca="",filtroTipo="todos";{const h=location.hash.slice(1);if(["pss","cisop","prefeitura","simulado","outros"].includes(h))filtro=h}
+const temT=(i,k)=>i.tipo===k||(i.tags||[]).includes(k);let filtro="todos",busca="",filtroTipo="todos";{const h=location.hash.slice(1);if(["cascavel2027","pss","cisop","prefeitura","simulado","outros"].includes(h))filtro=h}
 const $=s=>document.querySelector(s);
 const brl=n=>n.toFixed(2).replace(".",",");
 function card(it){
@@ -644,6 +647,10 @@ function card(it){
   <div class="actions">${add}${act}</div></div></article>`;
 }
 const CERT={
+ cascavel2027:{nome:"Prefeitura de Cascavel 2027",orgao:"Prefeitura Municipal de Cascavel/PR · banca: Fundação Fafipa",edital:"Edital nº 440/2026",insc:["2027-01-01","2027-01-31"],prova:"2027-02-28",
+  desc:"Concurso público para Professor e Professor de Educação Infantil, com prova objetiva e redação.",
+  links:[["Página da banca (Fafipa)","https://www.fundacaofafipa.org.br"],["Concursos da Prefeitura de Cascavel","https://cascavel.atende.net/subportal/concursos-e-testes-seletivos"]],
+  nota:"Pedido de isenção da taxa: 01 a 05/01/2027. Confira sempre o edital na página da banca."},
  pss:{nome:"PSS SEED-PR 2027",orgao:"Secretaria de Estado da Educação do Paraná (SEED-PR) · organização: NC/UFPR",edital:"Edital nº 52/2026 – GS/SEED",insc:["2026-07-27","2026-08-24"],prova:"2026-10-18",
   desc:"Processo Seletivo Simplificado para contratação temporária de Professor e Professor Pedagogo da rede estadual. Etapas: prova objetiva, prova de títulos e prova prática.",
   links:[["Página oficial do PSS (SEED-PR)","https://www.educacao.pr.gov.br/pss"],["Portal NC/UFPR · edital e inscrições","https://servicos.nc.ufpr.br/PortalNC/Concurso?concurso=SEED2026",1]],
@@ -706,6 +713,7 @@ function chipsC(){
     reforco:svg('<path d="M4 19V5a2 2 0 0 1 2-2h3v16H6a2 2 0 0 0-2 2Z"/><path d="M9 3h4v16H9z"/><path d="m13 5 3-1 4 15-3 1z"/>'),
     outros:svg('<circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z"/>')
   };
+  IC.cascavel2027=IC.prefeitura;
   $("#chips").innerHTML=[["todos","Todos os certames"],...GR].map(([k,n])=>`<button class="cert ${filtro===k?'on':''}" onclick="filtro='${k}';chips();render();document.getElementById('infoc').scrollIntoView({behavior:'smooth',block:'start'})"><span class="ic">${IC[k]||IC.outros}</span><span class="ct"><b>${n}</b><small>${c(k)} ${c(k)===1?'material':'materiais'}</small></span></button>`).join("");
 }
 function tiposC(){
@@ -762,8 +770,8 @@ function renderA(){
 }
 function chipsA(){
   const c=k=>VIS.filter(i=>k==="todos"||(i.cat||[]).includes(k)).length;
-  $("#chips").innerHTML=CATS.filter(x=>x[0]==="todos"||c(x[0])).map(([k,n])=>`<button class="cert ${filtro===k?'on':''}" onclick="setCat('${k}')"><span class="ic">${ICA[k]}</span><span class="ct"><b>${n}</b><small>${c(k)} ${c(k)===1?'atividade':'atividades'}</small></span></button>`).join("");
-  const mt=document.getElementById("mbt");if(mt){mt.innerHTML=CATS.filter(x=>x[0]==="todos"||c(x[0])).map(([k,n])=>`<button class="${filtro===k?"on":""}" onclick="mbTog(false);setCat('${k}')">${n}<small>${c(k)} ${c(k)===1?"atividade":"atividades"}</small></button>`).join("");const nn=document.getElementById("mbn");if(nn)nn.textContent=(CATS.find(x=>x[0]===filtro)||CATS[0])[1]}
+  $("#chips").innerHTML=`<a class="cert cert-conc" href="concursos.html#cascavel2027"><span class="ct"><b>Concurso Cascavel 2027</b><small>2 apostilas · prova 28/02</small></span></a>`+CATS.filter(x=>x[0]==="todos"||c(x[0])).map(([k,n])=>`<button class="cert ${filtro===k?'on':''}" onclick="setCat('${k}')"><span class="ic">${ICA[k]}</span><span class="ct"><b>${n}</b><small>${c(k)} ${c(k)===1?'atividade':'atividades'}</small></span></button>`).join("");
+  const mt=document.getElementById("mbt");if(mt){mt.innerHTML=`<button onclick="location.href='concursos.html#cascavel2027'">Concurso Cascavel 2027<small>2 apostilas</small></button>`+CATS.filter(x=>x[0]==="todos"||c(x[0])).map(([k,n])=>`<button class="${filtro===k?"on":""}" onclick="mbTog(false);setCat('${k}')">${n}<small>${c(k)} ${c(k)===1?"atividade":"atividades"}</small></button>`).join("");const nn=document.getElementById("mbn");if(nn)nn.textContent=(CATS.find(x=>x[0]===filtro)||CATS[0])[1]}
 }
 function tiposA(){
   const cs=k=>VIS.filter(i=>filtro==="todos"||(i.cat||[]).includes(filtro)).filter(i=>k==="todas"||(i.serie||[]).includes(k)).length;
@@ -875,10 +883,10 @@ const LOJA="https://eduloja.com/";
 function wlink(){const m=$("#wmsg").value.trim()+"\n\nEnviado pela loja: "+LOJA;$("#wgo").href="https://wa.me/"+WNUM+"?text="+encodeURIComponent(m)}
 function winit(){
   $("#wopts").innerHTML=WOPT.map((o,i)=>`<label class="opt"><input type="radio" name="wo" value="${i}" ${i?'':'checked'} onchange="wbuild()"><span>${o[0]}</span></label>`).join("");
-  $("#wprod").innerHTML='<option value="">— nenhum / não sei —</option>'+ITENS.map(i=>`<option value="Apostila ${i.nome} · ${i.grupoNome}">${i.nome} · ${i.grupoNome}</option>`).join("");
+  $("#wprod").innerHTML='<option value="">— nenhum / não sei —</option>'+ITENS.map(i=>`<option value="${i.nome.startsWith('Apostila')?'':'Apostila '}${i.nome} · ${i.grupoNome}">${i.nome} · ${i.grupoNome}</option>`).join("");
   $("#wprod").onchange=wbuild;$("#wmsg").oninput=wlink;wbuild();}
 function wtoggle(force){const p=$("#wp");const on=force===undefined?!p.classList.contains("open"):force;p.classList.toggle("open",on);}
-function wabre(slug,op){const it=ITENS.find(i=>i.slug===slug);if(it)$("#wprod").value="Apostila "+it.nome+" · "+it.grupoNome;const r=document.querySelector('input[name=wo][value="'+(op||0)+'"]');if(r)r.checked=true;wbuild();wtoggle(true);const w=document.querySelector(".wbody");if(w)w.scrollTop=0;}
+function wabre(slug,op){const it=ITENS.find(i=>i.slug===slug);if(it)$("#wprod").value=(it.nome.startsWith("Apostila")?"":"Apostila ")+it.nome+" · "+it.grupoNome;const r=document.querySelector('input[name=wo][value="'+(op||0)+'"]');if(r)r.checked=true;wbuild();wtoggle(true);const w=document.querySelector(".wbody");if(w)w.scrollTop=0;}
 /* ================= carrinho ================= */
 const CKEY="loja.carrinho.v1";
 /* URL do Web App do Apps Script (cole aqui depois de publicar); vazio = modo local */
@@ -1115,7 +1123,7 @@ def _indice_atividades():
 
 def _indice_concursos():
     r = ['    <b>Certames</b>', '    <a data-grupo="todos" onclick="setGrupo(\'todos\')">Todos os certames</a>']
-    for k, n in [("pss", "PSS SEED-PR"), ("cisop", "CISOP Cascavel"), ("prefeitura", "Prefeitura de Cascavel"), ("outros", "Outros concursos")]:
+    for k, n in [("pss", "PSS SEED-PR"), ("cisop", "CISOP Cascavel"), ("cascavel2027", "Prefeitura de Cascavel 2027"), ("prefeitura", "Prefeitura de Cascavel 2026"), ("outros", "Outros concursos")]:
         r.append('    <a data-grupo="%s" onclick="setGrupo(\'%s\')">%s</a>' % (k, k, n))
     r.append('    <hr>\n    <a class="sec-link" style="font-size:12.5px;color:var(--mut);opacity:1" href="index.html">← Atividades para imprimir</a>')
     return "\n".join(r)
