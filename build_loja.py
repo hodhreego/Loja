@@ -1208,7 +1208,7 @@ MODOS = {
         busca="Buscar atividade…", indice=_indice_atividades(),
         foot='<p class="foot-sec">Estuda para concurso? <a href="concursos.html">Apostilas para concursos (PSS SEED-PR, CISOP e outros) →</a></p>'),
     "concursos": dict(
-        arq="concursos.html", canon="https://eduloja.com/concursos", og="https://eduloja.com/og-cascavel.jpg?v=1",
+        arq="concursos.html", canon="https://eduloja.com/concursos", og="https://lh3.googleusercontent.com/drive-storage/AJQWtBNfLR8wc5_wmhuqApvrT5qwwP8WdwGeeI2S8ZXGdCrZz6qsvwCQsK1jCO-2UaC_-ZJG9s6bmCQRI2ioy873WSrqmx52aHy_FdBsF4D6G3aXMXQ1=w1200",
         title="Apostilas para Concursos — Loja de Educação e Matemática",
         desc="Apostilas atualizadas com os editais para concursos e processos seletivos: PSS SEED-PR 2027, CISOP Cascavel, Prefeitura de Cascavel e outros. Veja as páginas antes de comprar.",
         h1='<h1><em>Apostilas para Concursos</em><br>PSS SEED-PR, CISOP e Prefeituras</h1>',
