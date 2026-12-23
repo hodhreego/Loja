@@ -898,11 +898,24 @@ const DESC_TAB=[0,0,2,4,10,25,27,29,31,33],DESC_MAX=35,TOTAL_MAX=50,CUPOM_COD="4
 let CUPOM="";try{CUPOM=localStorage.getItem(CUPOM_KEY)||""}catch(e){}
 const cupomOk=()=>CUPOM!==""&&CUPOM===CUPOM_COD;
 function cBasePct(n){n=n===undefined?CART.length:n;return n>=10?DESC_MAX:DESC_TAB[Math.max(0,n)]||0}
-function cDescPct(){if(!CART.length)return 0;return Math.min(TOTAL_MAX,cBasePct()+(cupomOk()?CUPOM_PCT:0))}
-function cDica(){const n=CART.length;if(!n)return"";const b=cBasePct(n);if(n>=10)return cupomOk()?"Desconto máximo ativo: 35% + 15% do cupom = 50%!":"Desconto máximo de 35% ativo! Com o cupom você chega a 50%.";return"Desconto de "+b+"% ativo. Com mais 1 material ("+(n+1)+") sobe para "+cBasePct(n+1)+(n+1>=10?"%, o máximo sem cupom.":"%.")}
+function cDescPct(){const s=cSubtotal();return s?Math.round(cDesconto()/s*10000)/100:0}
+/* Apostilas (concurso/PSS): 2 = 15%, 3 = 30%, 4 ou mais = 45% (teto). Carrinho só de apostilas não usa cupom. Misto: materiais seguem a tabela geral; cada apostila leva o maior entre as duas, até 45%. */
+const AP_TAB=[0,0,15,30,45],AP_MAX=45;
+const cEhAp=s=>{const i=cFind(s);return !!i&&i.grupo!=="reforco"};
+function cNAp(){return CART.filter(x=>cEhAp(x.slug)).length}
+function cSoAp(){const v=CART.filter(x=>cFind(x.slug));return v.length>0&&v.every(x=>cEhAp(x.slug))}
+function cApPct(n){return AP_TAB[Math.min(n,AP_TAB.length-1)]}
+function cCupAtivo(){return cupomOk()&&!cSoAp()}
+function cGeralPct(){return CART.length?Math.min(TOTAL_MAX,cBasePct()+(cCupAtivo()?CUPOM_PCT:0)):0}
+function cItemPct(s){if(!cEhAp(s))return cGeralPct();const a=cApPct(cNAp());return cSoAp()?a:Math.min(AP_MAX,Math.max(a,cGeralPct()))}
+function cPctTxt(){const ap=new Set(),ou=new Set();CART.forEach(x=>{if(cFind(x.slug))(cEhAp(x.slug)?ap:ou).add(cItemPct(x.slug))});const todos=new Set([...ap,...ou]);if(todos.size<2)return brl([...todos][0]||0).replace(",00","")+"%";return "apostilas "+[...ap][0]+"%, outros materiais "+[...ou][0]+"%"}
+function cDica(){const n=CART.length;if(!n)return"";const na=cNAp();
+if(cSoAp()){const p=cApPct(na);if(na<2)return"Adicione mais 1 apostila e ganhe "+cApPct(2)+"% de desconto.";if(p>=AP_MAX)return"Desconto máximo das apostilas ativo: "+AP_MAX+"%!";return"Desconto de "+p+"% nas apostilas. Com mais 1 apostila sobe para "+cApPct(na+1)+"%."}
+if(na)return"Desconto ativo: "+cPctTxt()+".";
+const b=cBasePct(n);if(n>=10)return cupomOk()?"Desconto máximo ativo: 35% + 15% do cupom = 50%!":"Desconto máximo de 35% ativo! Com o cupom você chega a 50%.";return"Desconto de "+b+"% ativo. Com mais 1 material ("+(n+1)+") sobe para "+cBasePct(n+1)+(n+1>=10?"%, o máximo sem cupom.":"%.")}
 function cupAplicar(){const i=$("#cupIn");if(!i)return;const v=i.value.replace(/\D/g,"").replace(/^55(?=\d{11}$)/,"");if(v===CUPOM_COD){CUPOM=v;try{localStorage.setItem(CUPOM_KEY,v)}catch(e){}toast("Cupom aplicado: +"+CUPOM_PCT+"% de desconto")}else{toast(v?"Cupom inválido":"Digite o cupom")}cPaint()}
 function cupRemover(){CUPOM="";try{localStorage.removeItem(CUPOM_KEY)}catch(e){}cPaint()}
-function cDesconto(){return Math.round(cSubtotal()*cDescPct())/100}
+function cDesconto(){return Math.round(CART.reduce((s,x)=>{const i=cFind(x.slug);return s+(i?i.preco*x.q*cItemPct(x.slug):0)},0))/100}
 function cTotal(){return Math.round((cSubtotal()-cDesconto())*100)/100}
 function toast(t){const el=$("#toast");if(!el)return;el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),1900)}
 function addCart(s){const i=cFind(s);if(!i)return;const e=CART.find(x=>x.slug===s);if(e){toast("Este material já está no carrinho. Cada um só pode ser comprado uma vez.");ctoggle(true);return}CART.push({slug:s,q:1});cSave();cPaint();voaCart(s);toast(i.nome+" no carrinho")}
@@ -930,14 +943,15 @@ function voaCart(s){try{
 function rmCart(s){CART=CART.filter(x=>x.slug!==s);cSave();cPaint()}
 function qtyCart(s,d){rmCart(s)}
 function ctoggle(f,pos){const p=$("#cp");if(!p)return;pos=pos||"bottom";const aberto=p.classList.contains("open"),mesma=p.classList.contains("top")===(pos==="top");const on=f===undefined?!(aberto&&mesma):f;if(on)p.classList.toggle("top",pos==="top");p.classList.toggle("open",on)}
-function cTabela(){const l=[];for(let n=1;n<=10;n++)l.push(`<tr${CART.length>=10?(n===10?' style="font-weight:800;color:#14683d"':''):(n===CART.length?' style="font-weight:800;color:#14683d"':'')}><td>${n}${n===10?" ou mais":n===1?" material":" materiais"}</td><td style="text-align:right">${cBasePct(n)}%</td></tr>`);return `<details style="margin:0 0 8px;font-size:13px"><summary style="cursor:pointer;font-weight:700;color:var(--navy)">Ver tabela de descontos</summary><table style="width:100%;margin-top:4px;border-collapse:collapse">${l.join("")}</table><div style="color:var(--mut);margin-top:4px">Máximo de 35% pela quantidade. O cupom soma +15%, chegando a 50%.</div></details>`}
+function cTabela(){if(cSoAp()){const na=cNAp(),ln=[1,2,3,4].map(k=>`<tr${Math.min(na,4)===k?' style="font-weight:800;color:#14683d"':''}><td>${k}${k===4?" ou mais":k===1?" apostila":" apostilas"}</td><td style="text-align:right">${cApPct(k)}%</td></tr>`).join("");return `<details style="margin:0 0 8px;font-size:13px"><summary style="cursor:pointer;font-weight:700;color:var(--navy)">Ver tabela de descontos</summary><table style="width:100%;margin-top:4px;border-collapse:collapse">${ln}</table><div style="color:var(--mut);margin-top:4px">Máximo de ${AP_MAX}% nas apostilas.</div></details>`}const l=[];for(let n=1;n<=10;n++)l.push(`<tr${CART.length>=10?(n===10?' style="font-weight:800;color:#14683d"':''):(n===CART.length?' style="font-weight:800;color:#14683d"':'')}><td>${n}${n===10?" ou mais":n===1?" material":" materiais"}</td><td style="text-align:right">${cBasePct(n)}%</td></tr>`);return `<details style="margin:0 0 8px;font-size:13px"><summary style="cursor:pointer;font-weight:700;color:var(--navy)">Ver tabela de descontos</summary><table style="width:100%;margin-top:4px;border-collapse:collapse">${l.join("")}</table><div style="color:var(--mut);margin-top:4px">Máximo de 35% pela quantidade. O cupom soma +15%, chegando a 50%.${cNAp()?" Apostilas: 2 = 15%, 3 = 30%, 4 ou mais = 45%; vale o maior desconto, até 45%.":""}</div></details>`}
 function cPaint(){
   const n=cCount();document.querySelectorAll(".cn").forEach(e=>e.textContent=n);const fb=$("#cartfab");if(fb){$("#cartn").textContent=n;fb.classList.toggle("on",n>0)}
   const pct=cDescPct(),sub=cSubtotal(),desc=cDesconto();
+  const cx=document.querySelector(".cup");if(cx)cx.style.display=cSoAp()?"none":"";
   $("#ctot").innerHTML="R$ "+brl(cTotal())+(pct>0?` <small style="color:#86efac;font-weight:800">−${brl(pct).replace(",00","")}%</small>`:"");
   const ci=$("#cupIn");if(ci&&!ci._on){ci._on=1;ci.addEventListener("keydown",e=>{if(e.key==="Enter")cupAplicar()})}
   const cs=$("#cupSt");if(cs)cs.innerHTML=cupomOk()?`<svg class="ic16" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> Cupom aplicado (+${CUPOM_PCT}%) <button type="button" class="cupx" onclick="cupRemover()">remover</button>`:"";
-  const linhaDesc=(pct>0?`<div style="font-size:13px;color:var(--mut);margin:0 0 4px">Subtotal R$ ${brl(sub)} · desconto de ${brl(pct).replace(',00','')}% (−R$ ${brl(desc)})</div>`:"")+(CART.length?`<div style="font-size:13px;font-weight:700;color:#14683d;background:#eaf7f0;border-radius:8px;padding:6px 9px;margin:0 0 8px">${cDica()}</div>`:"")+cTabela();
+  const linhaDesc=(pct>0?`<div style="font-size:13px;color:var(--mut);margin:0 0 4px">Subtotal R$ ${brl(sub)} · desconto de ${cPctTxt()} (−R$ ${brl(desc)})</div>`:"")+(CART.length?`<div style="font-size:13px;font-weight:700;color:#14683d;background:#eaf7f0;border-radius:8px;padding:6px 9px;margin:0 0 8px">${cDica()}</div>`:"")+cTabela();
   $("#cbody").innerHTML=linhaDesc+(CART.length?CART.map(x=>{const i=cFind(x.slug);if(!i)return"";
     return `<div class="citem"><img src="${i.imgs[0]||''}" alt=""><div class="cn">${i.nome}<small>${i.grupoNome} · R$ ${brl(i.preco)}</small></div><div class="cq"><button onclick="rmCart('${i.slug}')" aria-label="Remover" style="width:auto;padding:0 10px;color:#b91c1c">Remover</button></div></div>`}).join("")
     :`<p style="color:var(--mut);font-size:14px">Carrinho vazio. Toque em <b>Adicionar ao carrinho</b> no material que quiser.</p>`);
@@ -948,13 +962,13 @@ function emCheck(){const v=emVal(),w=$("#emWarn"),o=$("#emOk");if(!w||!o)return;
 (function(){try{const i=$("#emIn"),v=localStorage.getItem(EM_KEY);if(i&&v){i.value=v;emCheck()}}catch(e){}})();
 function cPedido(){
   const itens=CART.map(x=>{const i=cFind(x.slug);return i?{slug:i.slug,av:i.av,nome:i.nome,grupo:i.grupoNome,preco:i.preco,q:x.q}:null}).filter(Boolean);
-  return {email:emVal(),criado:new Date().toISOString(),itens:itens,subtotal:cSubtotal(),pct:cDescPct(),desconto:cDesconto(),total:cTotal(),cupom:cupomOk()?CUPOM:""};
+  return {email:emVal(),criado:new Date().toISOString(),itens:itens,subtotal:cSubtotal(),pct:cDescPct(),desconto:cDesconto(),total:cTotal(),pctTxt:cPctTxt(),cupom:cCupAtivo()?CUPOM:""};
 }
 function cTexto(p){
   const cods=[];p.itens.forEach(i=>{for(let k=0;k<i.q;k++)cods.push(i.av)});
   const base=location.origin+location.pathname.replace(/index\.html$/,"");
   const L=p.itens.map(i=>i.av+(i.q>1?" ("+i.q+"x)":"")+" "+i.nome+" — R$ "+brl(i.preco*i.q));
-  const desc=p.pct>0?("\nSubtotal: R$ "+brl(p.subtotal)+"\nDesconto ("+brl(p.pct).replace(",00","")+"%"+(p.cupom?", com cupom":"")+"): −R$ "+brl(p.desconto)):"";
+  const desc=p.pct>0?("\nSubtotal: R$ "+brl(p.subtotal)+"\nDesconto ("+p.pctTxt+(p.cupom?", com cupom":"")+"): −R$ "+brl(p.desconto)):"";
   return "O meu email é: "+(p.email||"")+(p.email&&!EM_GOOGLE.test(p.email)?" (não é Gmail — confirmar se é conta Google)":"")+"\n"+"\n"+"Tenho interesse em adquirir os itens a seguir:"+"\n"+"\n"+L.join("\n")+"\n"+desc+"\n"+"\n"+"Total: R$ "+brl(p.total)+"\n"+"\n"+"Abrir o carrinho na loja: "+base+"?c="+cods.join(",")+"\n"+"\n"+"Pix: +55 45 99969-9444 (Rodrigo Gonçalves Pereira)"+"\n"+"Depois de pagar o Pix, envie o comprovante aqui.\n"+"A entrega será feita assim que o Prof. Rodrigo estiver online.";
 }
 async function cfinal(){
