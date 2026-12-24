@@ -680,7 +680,7 @@ function card(it){
 const CERT={
  cascavel2027:{nome:"Prefeitura de Cascavel 2027",orgao:"Prefeitura Municipal de Cascavel/PR · banca: Fundação Fafipa",edital:"Edital nº 440/2026",insc:["2027-01-01","2027-01-31"],prova:"2027-02-28",
   desc:"Concurso público para Professor e Professor de Educação Infantil, com prova objetiva e redação.",
-  links:[["📄 Edital nº 440/2026","https://cascavel.atende.net/subportal/concursos-e-testes-seletivos"],["🏛 Banca FAFIPA · inscrição","https://www.fundacaofafipa.org.br",1]],
+  links:[["📄 Edital nº 440/2026","https://cascavel.atende.net/subportal/concursos-e-testes-seletivos"],["🏛 Banca FAFIPA · inscrição","https://www.fundacaofafipa.org.br/concurso/4247-concurso-publico-do-municipio-de-cascavel-pr",1]],
   nota:"Pedido de isenção da taxa: 01 a 05/01/2027. Confira sempre o edital na página da banca."},
  pss:{nome:"PSS SEED-PR 2027",orgao:"Secretaria de Estado da Educação do Paraná (SEED-PR) · organização: NC/UFPR",edital:"Edital nº 52/2026 – GS/SEED",insc:["2026-07-27","2026-08-24"],prova:"2026-10-18",
   desc:"Processo Seletivo Simplificado para contratação temporária de Professor e Professor Pedagogo da rede estadual. Etapas: prova objetiva, prova de títulos e prova prática.",
@@ -790,7 +790,7 @@ function destaque(){
   const c=CERT.cascavel2027,l=ITENS.filter(i=>i.grupo==="cascavel2027").concat(ITENS.filter(i=>i.pre));
   if(!l.length||filtro!=="todos"||filtroSerie!=="todas"||filtroTipo!=="todos"||busca||new Date().toLocaleDateString("sv-SE",{timeZone:"America/Sao_Paulo"})>c.prova){el.innerHTML="";return}
   const n=ITENS.filter(i=>i.grupo==="breve440"&&!i.pre).length;
-  el.innerHTML=`<section class="grupo destaque"><h2>${c.nome}</h2><p class="dsub">${dt("Edital nº 440/2026 · inscrições 01/01/2027 a 31/01/2027 · prova objetiva em "+fmt(c.prova))}</p><div class="links dlinks"><a class="alt" target="_blank" rel="noopener" href="https://cascavel.atende.net/subportal/concursos-e-testes-seletivos">📄 Edital nº 440/2026 ↗</a><a target="_blank" rel="noopener" href="https://www.fundacaofafipa.org.br">🏛 Banca FAFIPA · inscrição ↗</a></div><div class="grid">${l.map(card).join("")}</div>${n?`<a class="btn wa dmais" href="concursos.html#cascavel2027">Ver os outros ${n} cargos do edital (em breve)</a>`:""}</section>`;
+  el.innerHTML=`<section class="grupo destaque"><h2>${c.nome}</h2><p class="dsub">${dt("Edital nº 440/2026 · inscrições 01/01/2027 a 31/01/2027 · prova objetiva em "+fmt(c.prova))}</p><div class="links dlinks"><a class="alt" target="_blank" rel="noopener" href="https://cascavel.atende.net/subportal/concursos-e-testes-seletivos">📄 Edital nº 440/2026 ↗</a><a target="_blank" rel="noopener" href="https://www.fundacaofafipa.org.br/concurso/4247-concurso-publico-do-municipio-de-cascavel-pr">🏛 Banca FAFIPA · inscrição ↗</a></div><div class="grid">${l.map(card).join("")}</div>${n?`<a class="btn wa dmais" href="concursos.html#cascavel2027">Ver os outros ${n} cargos do edital (em breve)</a>`:""}</section>`;
 }
 function renderA(){
   const q=busca.toLowerCase();
