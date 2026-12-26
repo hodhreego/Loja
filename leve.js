@@ -1,0 +1,114 @@
+/* "Leve mais atividades": marcar kits extras por R$ 2 cada na página de qualquer produto */
+(function(){
+  var EXTRA = 2, MAX = 2, WA = "5545999699444";
+  /* Kit novo: copie um bloco e troque. A foto fica em /img/. */
+  var KITS = [
+    {cod:"Av191", g:"f", nome:"Pinte e Pontilhe por Número", desc:"48 folhas para canetinhas · 3 a 10 anos", img:"../img/kit-av191-1.jpg"},
+    {cod:"Av192", g:"c", nome:"Tabuada para Pintar", desc:"24 desenhos com contas · 3º ao 6º ano", img:"../img/kit-av192-1.jpg"},
+    {cod:"Av193", g:"c", nome:"Adição para Pintar", desc:"24 desenhos com contas · 1º ao 3º ano", img:"../img/kit-av193-1.jpg"},
+    {cod:"Av194", g:"c", nome:"Subtração para Pintar", desc:"24 desenhos com contas · 1º ao 3º ano", img:"../img/kit-av194-1.jpg"},
+    {cod:"Av195", g:"c", nome:"Divisão para Pintar", desc:"24 desenhos com contas · 4º ao 6º ano", img:"../img/kit-av195-1.jpg"},
+    {cod:"Av196", g:"c", nome:"Potências para Pintar", desc:"24 desenhos com contas · 6º ano", img:"../img/kit-av196-1.jpg"},
+    {cod:"Av197", g:"e", nome:"Expressões e Potências para Pintar", desc:"12 desenhos elaborados · 6º ano", img:"../img/kit-av197-1.jpg"},
+    {cod:"Av198", g:"e", nome:"Inteiros: somar e subtrair", desc:"12 desenhos elaborados · 7º ano", img:"../img/kit-av198-1.jpg"},
+    {cod:"Av199", g:"e", nome:"Inteiros: multiplicar e dividir", desc:"12 desenhos elaborados · 7º ano", img:"../img/kit-av199-1.jpg"}
+  ];
+  var VISIVEIS = 3;                    /* os outros aparecem em "Ver mais" */
+
+  var q = function(s){ return document.querySelector(s) };
+  var info = q(".info"), preco = q(".info .preco"), acoes = q(".info .acoes");
+  if(!info || !preco || !acoes) return;
+  var m = preco.textContent.match(/R\$\s*(\d+(?:,\d\d)?)\s*$/);
+  if(!m) return;                       /* produto "em breve": sem extras */
+  var base = parseFloat(m[1].replace(",", "."));
+  var codEl = q(".info .cod"), cod = codEl ? codEl.textContent.trim() : "";
+  var nome = q(".info h1").textContent.trim();
+  function rs(v){ return "R$ " + v.toFixed(2).replace(".", ",") }
+
+  var css = document.createElement("style");
+  css.textContent =
+    ".leve{border:2px solid #ffbc00;border-radius:14px;padding:12px;margin:0 0 14px;background:rgba(255,188,0,.08)}" +
+    ".leve h2{font-size:1.02rem;margin-bottom:2px}.leve>p{font-size:.84rem;color:var(--dim);margin-bottom:8px}" +
+    ".leve label{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:2px solid transparent;border-radius:12px;padding:8px;margin-bottom:8px;cursor:pointer}" +
+    ".leve label.on{border-color:#22c55e;background:rgba(34,197,94,.16)}.leve label.off{opacity:.45;cursor:default}" +
+    ".leve input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:#00a650}" +
+    ".leve img{width:52px;height:52px;object-fit:cover;border-radius:8px;background:#fff;flex:none}" +
+    ".leve span{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}.leve span b{font-size:.92rem}.leve span small{font-size:.78rem;color:var(--dim)}" +
+    ".leve em{font-style:normal;font-weight:900;color:#ffbc00;white-space:nowrap}" +
+    ".leve-tot{font-size:1.25rem;font-weight:900;margin:4px 0 8px}" +
+    ".leve input[type=email]{width:100%;font-size:16px;padding:11px;border-radius:10px;border:2px solid #cfd8ea;margin-bottom:8px}" +
+    ".leve-pedir{display:block;width:100%;border:0;cursor:pointer;font-family:inherit}" +
+    ".leve-mais{display:block;width:100%;background:none;border:0;color:#ffbc00;font-weight:800;font-family:inherit;font-size:.9rem;padding:4px 0 8px;cursor:pointer;text-decoration:underline}" +
+    ".leve [hidden],.acoes[hidden]{display:none!important}";
+  document.head.appendChild(css);
+
+  var box = document.createElement("div"); box.className = "leve";
+  box.innerHTML = "<h2>Leve mais atividades por " + rs(EXTRA) + " cada</h2><p>Marque o que quiser juntar, até " + MAX + " kits.</p>";
+  var sel = [], rows = [];
+  /* na página de um kit com contas, os kits do mesmo tipo aparecem primeiro */
+  var eu = KITS.filter(function(k){ return k.cod === cod })[0];
+  var lista = KITS.filter(function(k){ return k.cod !== cod });
+  if(eu && eu.g !== "f") lista.sort(function(a, b){ return (a.g === eu.g ? 0 : 1) - (b.g === eu.g ? 0 : 1) });
+  lista.forEach(function(k, i){
+    var l = document.createElement("label");
+    var c = document.createElement("input"); c.type = "checkbox"; c.autocomplete = "off";
+    var im = document.createElement("img"); im.src = k.img; im.alt = "";
+    var t = document.createElement("span"), b = document.createElement("b"), s = document.createElement("small");
+    b.textContent = k.nome; s.textContent = k.desc; t.appendChild(b); t.appendChild(s);
+    var e = document.createElement("em"); e.textContent = "+ " + rs(EXTRA);
+    [c, im, t, e].forEach(function(x){ l.appendChild(x) });
+    c.addEventListener("change", function(){
+      if(c.checked){ if(sel.length < MAX) sel.push(k); else c.checked = false }
+      else sel.splice(sel.indexOf(k), 1);
+      pinta();
+    });
+    if(i >= VISIVEIS) l.hidden = true;
+    box.appendChild(l); rows.push({k:k, l:l, c:c});
+  });
+  if(rows.length > VISIVEIS){
+    var mais = document.createElement("button"); mais.type = "button"; mais.className = "leve-mais";
+    mais.textContent = "Ver mais " + (rows.length - VISIVEIS) + " atividades";
+    mais.addEventListener("click", function(){ rows.forEach(function(r){ r.l.hidden = false }); mais.hidden = true });
+    box.appendChild(mais);
+  }
+  var tot = document.createElement("div"); tot.className = "leve-tot";
+  var mail = document.createElement("input"); mail.type = "email"; mail.autocomplete = "email"; mail.placeholder = "Seu e-mail do Google (Gmail) para a entrega";
+  var btn = document.createElement("button"); btn.type = "button"; btn.className = "btn comprar leve-pedir"; btn.textContent = "Pedir tudo pelo WhatsApp";
+  [tot, mail, btn].forEach(function(x){ box.appendChild(x) });
+  acoes.parentNode.insertBefore(box, acoes);
+
+  var barB = q(".barra b"), barA = q(".barra a");
+  var barOrig = barA ? {t:barA.textContent, h:barA.getAttribute("href"), b:barB.textContent} : null;
+  function total(){ return base + EXTRA * sel.length }
+  function pinta(){
+    var n = sel.length;
+    rows.forEach(function(r){
+      var on = sel.indexOf(r.k) >= 0;
+      r.c.disabled = !on && n >= MAX;
+      r.l.className = on ? "on" : (n >= MAX ? "off" : "");
+    });
+    tot.hidden = mail.hidden = btn.hidden = !n;
+    var seg = q(".info .seguro"); if(seg) seg.style.display = n ? "none" : "";
+    acoes.hidden = !!n;
+    tot.textContent = "Total: " + rs(total());
+    if(barA){
+      barB.textContent = n ? rs(total()) : barOrig.b;
+      barA.textContent = n ? "Pedir tudo" : barOrig.t;
+      barA.setAttribute("href", n ? "#" : barOrig.h);
+    }
+  }
+  function pedir(){
+    var e = mail.value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){
+      mail.scrollIntoView({block:"center"}); mail.focus();
+      mail.placeholder = "Escreva seu e-mail para receber os arquivos"; return;
+    }
+    var t = "Olá! Quero este pedido:\n\n• " + nome + " (" + cod + "): " + rs(base) + "\n" +
+      sel.map(function(k){ return "• " + k.nome + " (" + k.cod + "): + " + rs(EXTRA) }).join("\n") +
+      "\n\nTotal: " + rs(total()) + "\nMeu e-mail: " + e;
+    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(t), "_blank");
+  }
+  btn.addEventListener("click", pedir);
+  if(barA) barA.addEventListener("click", function(ev){ if(sel.length){ ev.preventDefault(); pedir() } });
+  pinta();
+})();
