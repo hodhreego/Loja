@@ -240,7 +240,7 @@ for slug, nome, g, code, preco, sub in P:
         imgs = [i + '?v=9' for i in imgs]
     elif slug.startswith('cn-'):   # tarja forte nas miniaturas 2-5, capa limpa (13/11/2026)
         imgs = [i + '?v=9' for i in imgs]
-    elif slug.startswith('kit-') and slug < 'kit-av197':   # desenhos principais refeitos com traço novo (26/12/2026)
+    elif slug.startswith('kit-'):   # desenhos dos kits para pintar refeitos com traço novo (26/12/2026)
         imgs = [i + '?v=7' for i in imgs]
     else:   # previas novas em alta resolucao com faixa AMOSTRA (08/11/2026)
         imgs = [i + '?v=6' for i in imgs]
