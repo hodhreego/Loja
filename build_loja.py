@@ -148,13 +148,26 @@ def _desc(slug, nome, sub):
 from produtos_resumos import RESUMOS   # Resumos por conteúdo: R$ 3,00, venda pelo WhatsApp (Eduzz tem mínimo de R$ 5)
 P = P + list(RESUMOS)
 P = [(a, b, c, d, e, _desc(a, b, f)) for a, b, c, d, e, f in P]
+# kits para pintar (26/12/2026): pedido pelo WhatsApp, kit extra por R$ 2 (leve.js)
+P += [
+ ("kit-av191", "Pinte e Pontilhe por Número · 48 folhas", "reforco", None, 8, "48 folhas para canetinhas, de 3 a 10 anos: 24 desenhos para pintar pelo número e 24 desenhos surpresa para pontilhar. Com gabarito, PDF em A4. Leve outro kit por mais R$ 2,00."),
+ ("kit-av192", "Tabuada para Pintar · 24 desenhos", "reforco", None, 8, "24 desenhos fofos, de traço grosso: resolva a conta de multiplicação de cada parte e pinte com a cor do resultado. Do 3º ao 6º ano. Com gabarito, PDF em A4. Leve outro kit por mais R$ 2,00."),
+ ("kit-av193", "Adição para Pintar · 24 desenhos", "reforco", None, 8, "24 desenhos fofos, de traço grosso: resolva a conta de adição de cada parte e pinte com a cor do resultado. Do 1º ao 3º ano. Com gabarito, PDF em A4. Leve outro kit por mais R$ 2,00."),
+ ("kit-av194", "Subtração para Pintar · 24 desenhos", "reforco", None, 8, "24 desenhos fofos, de traço grosso: resolva a conta de subtração de cada parte e pinte com a cor do resultado. Do 1º ao 3º ano. Com gabarito, PDF em A4. Leve outro kit por mais R$ 2,00."),
+ ("kit-av195", "Divisão para Pintar · 24 desenhos", "reforco", None, 8, "24 desenhos fofos, de traço grosso: resolva a conta de divisão de cada parte e pinte com a cor do resultado. Do 4º ao 6º ano. Com gabarito, PDF em A4. Leve outro kit por mais R$ 2,00."),
+ ("kit-av196", "Potências para Pintar · 24 desenhos", "reforco", None, 8, "24 desenhos fofos, de traço grosso: resolva a conta de potência de cada parte e pinte com a cor do resultado. Para o 6º ano. Com gabarito, PDF em A4. Leve outro kit por mais R$ 2,00."),
+ ("kit-av197", "Expressões e Potências para Pintar · 6º ano", "reforco", None, 8, "12 desenhos elaborados (mandalas, animais geométricos e quadriculados) com mais de 700 contas: resolva cada expressão e pinte com a cor do resultado. Com gabarito, PDF em A4. Leve outro kit por mais R$ 2,00."),
+ ("kit-av198", "Inteiros: somar e subtrair para Pintar · 7º ano", "reforco", None, 8, "12 desenhos elaborados (mandalas, animais geométricos e quadriculados) com mais de 700 contas: resolva cada soma ou subtração com números positivos e negativos e pinte com a cor do resultado. Com gabarito, PDF em A4. Leve outro kit por mais R$ 2,00."),
+ ("kit-av199", "Inteiros: multiplicar e dividir para Pintar · 7º ano", "reforco", None, 8, "12 desenhos elaborados (mandalas, animais geométricos e quadriculados) com mais de 700 contas: resolva cada multiplicação ou divisão com regra de sinais e pinte com a cor do resultado. Com gabarito, PDF em A4. Leve outro kit por mais R$ 2,00."),
+]
 GRUPOS = {"pss": "PSS SEED-PR 2027", "cisop": "CISOP Cascavel 2026", "prefeitura": "Prefeitura de Cascavel 2026", "cascavel2027": "Prefeitura de Cascavel 2027", "simulado": "Simulados", "reforco": "Reforço e recomposição", "outros": "Outros concursos"}
-AV = {"concurso-professor-anos-iniciais-2027":186,"concurso-professor-ed-infantil-2027":187,"rc-natal-av182":182,"rc-halloween-av183":183,"rc-pascoa-av184":184,"rc-anonovo-av185":185,"cn-caca-av168":168,"cn-caca-av169":169,"cn-caca-av170":170,"cn-caca-av171":171,"cn-caca-av172":172,"cn-caca-av173":173,"cn-da-africa-ao-brasil":159,"cn-portugues-autoria-negra":160,"cn-cientistas-negras":161,"cn-negros-mundo":162,"cn-direitos-civis-eua":163,"cn-apartheid":164,"cn-portugues-3ano":165,"cn-historia-3ano":166,"cn-matematica-3ano":167,"consciencia-negra":158,"cn-raizes-africanas":153,"cn-numeros-historia":154,"cn-quem-sou-eu":155,"cn-gazeta-quilombos":156,"cn-palavras-herdadas":157,"matematica":80,"conhecimentos-basicos":81,"pedagogo":82,"educacao-especial":83,"historia":84,"geografia":85,"artes":86,"lingua-inglesa":87,"educacao-fisica":88,"gestao-negocios":89,"pedagogo-abaetetuba":90,"quimica":91,"simulado-matematica":79,
+AV = {"kit-av191":191,"kit-av192":192,"kit-av193":193,"kit-av194":194,"kit-av195":195,"kit-av196":196,"kit-av197":197,"kit-av198":198,"kit-av199":199,"concurso-professor-anos-iniciais-2027":186,"concurso-professor-ed-infantil-2027":187,"rc-natal-av182":182,"rc-halloween-av183":183,"rc-pascoa-av184":184,"rc-anonovo-av185":185,"cn-caca-av168":168,"cn-caca-av169":169,"cn-caca-av170":170,"cn-caca-av171":171,"cn-caca-av172":172,"cn-caca-av173":173,"cn-da-africa-ao-brasil":159,"cn-portugues-autoria-negra":160,"cn-cientistas-negras":161,"cn-negros-mundo":162,"cn-direitos-civis-eua":163,"cn-apartheid":164,"cn-portugues-3ano":165,"cn-historia-3ano":166,"cn-matematica-3ano":167,"consciencia-negra":158,"cn-raizes-africanas":153,"cn-numeros-historia":154,"cn-quem-sou-eu":155,"cn-gazeta-quilombos":156,"cn-palavras-herdadas":157,"matematica":80,"conhecimentos-basicos":81,"pedagogo":82,"educacao-especial":83,"historia":84,"geografia":85,"artes":86,"lingua-inglesa":87,"educacao-fisica":88,"gestao-negocios":89,"pedagogo-abaetetuba":90,"quimica":91,"simulado-matematica":79,
  "volume-cilindro":136,"volume-cone":137,"volume-cubo":138,"volume-cubo-bloco-prisma":139,"volume-esfera":140,"volume-paralelepipedo":141,"volume-piramide":142,"volume-prisma":143,
  "se-liga-1em":122,"se-liga-2em":123,"se-liga-3em":124,"se-liga-6":125,"se-liga-7":126,"se-liga-8":127,"se-liga-9":128,
  "sei-1em":129,"sei-2em":130,"sei-3em":131,"sei-6":132,"sei-7":133,"sei-8":134,"sei-9":135,"saeb-5":112,"ef-6":146,"ef-7":147,"ef-8":148,"ef-9":149,"ef-1em":150,"se-liga-rec-6":144,"se-liga-rec-9":145,"se-liga-rec-3em":181,"ing-6":174,"ing-8":175,"ing-7":179,"ing-9":180,"ef-2em":151,"ef-3em":152,"saeb-9":113,"saeb-3em":114}
 items = []
 def tipo_de(slug):
+    if slug.startswith('kit-'): return 'pintar'
     if slug.startswith('rc-'): return 'recortar'
     if slug.startswith('res-'): return 'resumos'
     if '-caca-' in slug or slug.startswith('caca-'): return 'caca'
@@ -191,6 +204,7 @@ SUGEST = {
  'consciencia-negra': ['Matemática', 'História', 'Arte', 'Língua Portuguesa']}
 def cats_de(slug):
     c = list(CAT_DISC.get(slug, []))
+    if slug.startswith('kit-') and slug != 'kit-av191': return ['matematica']
     if slug.startswith('caca-ef-'): return ['financeira']
     if slug.startswith('caca-se-liga-'): return ['matematica']
     if slug.startswith('caca-ing-'): return ['ingles']
@@ -205,6 +219,7 @@ def cats_de(slug):
 def series_de(slug, nome):
     if slug.startswith('cn-') or slug=='consciencia-negra': return []
     if slug.endswith('3ano'): return ['3']
+    if slug == 'kit-av196': return ['6']
     if slug in SERIE_CN: return list(SERIE_CN[slug])
     m = _re.search(r'(\d)º ano', nome)
     if m: return [m.group(1)]
@@ -229,7 +244,7 @@ for slug, nome, g, code, preco, sub in P:
         imgs = [i + '?v=6' for i in imgs]
     # card da prateleira sem tarja: copia limpa img/<slug>-<k>-p.jpg (tarja so na pagina do produto/zoom) (07/12/2026)
     cimgs = [imgs[0]] + [i.split('?')[0].replace('.jpg', '-p.jpg') + '?v=1' for i in imgs[1:]] if imgs and all(os.path.exists(os.path.join(HERE, i.split('?')[0].replace('.jpg', '-p.jpg'))) for i in imgs[1:]) and len(imgs) > 1 else None
-    items.append({"slug": slug, "cimgs": cimgs, "av": ("Av%d" % AV[slug]) if slug in AV else ("Resumo" if slug.startswith("res-") else slug), "nome": nome, "grupo": g, "grupoNome": GRUPOS[g], "link": (CHK + code) if code else None, "wa": slug.startswith("res-") or (g == "cascavel2027" and not code),
+    items.append({"slug": slug, "cimgs": cimgs, "av": ("Av%d" % AV[slug]) if slug in AV else ("Resumo" if slug.startswith("res-") else slug), "nome": nome, "grupo": g, "grupoNome": GRUPOS[g], "link": (CHK + code) if code else None, "wa": slug.startswith(("res-", "kit-")) or (g == "cascavel2027" and not code),
                   "preco": preco, "sub": sub, "imgs": imgs, "tipo": tipo_de(slug), "cat": cats_de(slug), "sug": SUGEST.get(slug, []), "serie": series_de(slug, nome),
                   "pag": (("Av%d" % AV[slug]) if slug in AV else slug),
                   "de": 15 if slug in ('saeb-5', 'saeb-9', 'saeb-3em') else None,
@@ -660,7 +675,7 @@ const MODO="__MODO__";
 const VIS=ITENS.filter(i=>MODO==="concursos"?i.grupo!=="reforco":i.grupo==="reforco");
 const WA="__WA__";
 const GR=(MODO==="concursos"?[]:[["reforco","Atividades"]]).concat([["cascavel2027","Prefeitura de Cascavel 2027"],["pss","PSS SEED-PR 2027"],["cisop","CISOP Cascavel 2026"],["prefeitura","Prefeitura de Cascavel 2026"],["outros","Outros concursos"],["breve440","Cascavel 2027 · Em breve"]]);
-const TIPOS=[["todos","Todas as atividades"],["se-liga","Se Liga de Matemática"],["se-liga-ef","Se Liga de Educação Financeira"],["se-liga-ing","Se Liga de Inglês"],["resumos","Resumos por conteúdo"],["recortar","Recortar e colar"],["sei","Semanas de Estudos"],["saeb","Simulados SAEB"],["volumes","Volumes"],["apostilas","Apostilas"]];
+const TIPOS=[["todos","Todas as atividades"],["se-liga","Se Liga de Matemática"],["se-liga-ef","Se Liga de Educação Financeira"],["se-liga-ing","Se Liga de Inglês"],["resumos","Resumos por conteúdo"],["pintar","Pintar por número"],["recortar","Recortar e colar"],["sei","Semanas de Estudos"],["saeb","Simulados SAEB"],["volumes","Volumes"],["apostilas","Apostilas"]];
 const temT=(i,k)=>i.tipo===k||(i.tags||[]).includes(k);let filtro="todos",busca="",filtroTipo="todos";{const h=location.hash.slice(1);if(["cascavel2027","breve440","pss","cisop","prefeitura","simulado","outros"].includes(h))filtro=h}
 const $=s=>document.querySelector(s);
 const brl=n=>n.toFixed(2).replace(".",",");
@@ -670,14 +685,15 @@ function card(it){
                  :`<a class="btn buy" target="_blank" rel="noopener" href="${it.link}">Comprar agora</a>`;
   const add=`<button class="btn add" onclick="addCart('${it.slug}')" title="Adicionar ao carrinho" aria-label="Adicionar ${it.nome} ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="20.5" r="1.6"/><circle cx="18.5" cy="20.5" r="1.6"/><path d="M2.5 3.5h2.3l2.6 11.8a1.9 1.9 0 0 0 1.9 1.5h8.7a1.9 1.9 0 0 0 1.9-1.5L21.5 7H6.2"/></svg><span>Adicionar ao carrinho</span></button>`;
   const n=it.imgs.length;
-  const carrinhoCapa=it.breve&&!it.pre?'':null;
+  const kit=it.tipo==='pintar';
+  const carrinhoCapa=(it.breve&&!it.pre)||kit?'':null;
   const leaf=(u,k)=>`<div class="pg" style="z-index:${n-k+1}"><img class="f" decoding="async" ${k?'loading="lazy"':''} src="${u}" alt="${k?'Página '+(k+1)+' da':'Capa da'} apostila ${it.nome}"></div>`;
   const strip=(it.cimgs||it.imgs).map((u,k)=>leaf(u,k)).join("")+`<div class="pg base" style="z-index:0"><img class="f" src="${it.imgs[0]}" alt=""></div>`;
   const dots="";
   return `<article class="card" data-s="${it.slug}"><div class="cover${it.tipo==='saeb'?' neon':''}" data-n="${it.imgs.length}" onclick="abre('${it.slug}')"><div class="book">${strip}</div>${dots}<span class="badge ${soon?'soon':''}">${soon?'Em breve':'Disponível'}</span><div class="pills" style="--d:-${(Math.random()*9).toFixed(2)}s">${carrinhoCapa??`<button type="button" class="peek cartpeek" onclick="event.stopPropagation();addCart('${it.slug}')" aria-label="Adicionar ao carrinho"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="20.5" r="1.6"/><circle cx="18.5" cy="20.5" r="1.6"/><path d="M2.5 3.5h2.3l2.6 11.8a1.9 1.9 0 0 0 1.9 1.5h8.7a1.9 1.9 0 0 0 1.9-1.5L21.5 7H6.2"/></svg> +</button>`}<span class="peek"><svg class="ic16" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg> ver</span></div></div>
   <div class="info" onclick="if(!event.target.closest('a,button'))abre('${it.slug}')"><small>${it.grupoNome}</small><h3>${it.nome}</h3><p>${dt(it.sub)}${it.paginas?` · ${it.paginas} págs.`:''}</p>${(it.sug&&it.sug.length)?`<div class="sug"><span>Sugestão:</span>${it.sug.map(x=>`<b>${x}</b>`).join('')}</div>`:''}
   ${it.breve?'<div class="price" style="font-size:1.05rem">Em breve · ainda não disponível</div>':`<div class="price"><span>R$</span>${brl(it.preco)}</div>`}
-  <div class="actions">${it.breve&&!it.pre?'':add}${act}</div></div></article>`;
+  <div class="actions">${kit?`<a class="btn buy" href="${it.pag}/">Ver e comprar</a>`:(it.breve&&!it.pre?'':add)+act}</div></div></article>`;
 }
 const CERT={
  cascavel2027:{nome:"Prefeitura de Cascavel 2027",orgao:"Prefeitura Municipal de Cascavel/PR · banca: Fundação Fafipa",edital:"Edital nº 440/2026",insc:["2027-01-01","2027-01-31"],prova:"2027-02-28",
@@ -719,7 +735,7 @@ function renderC(){
   const q=busca.toLowerCase();let total=0;
   $("#main").innerHTML=GR.map(([g,nome])=>{
     if(filtro!=="todos"&&filtro!==g&&!(filtro==="cascavel2027"&&g==="breve440"))return "";
-    const ORDEM={"se-liga":0,"se-liga-ef":1,"se-liga-ing":2,"resumos":2.5,"recortar":2.7,"sei":3,"saeb":4,"volumes":5,"apostilas":6,"breve":7};const l=ITENS.filter(i=>(filtroTipo==="todos"||temT(i,filtroTipo))&&i.grupo===g&&(i.nome+" "+i.grupoNome).toLowerCase().includes(q)).map((x,n)=>[x,n]).sort((a,b)=>((ORDEM[a[0].tipo]??9)-(ORDEM[b[0].tipo]??9))||a[1]-b[1]).map(x=>x[0]);
+    const ORDEM={"se-liga":0,"se-liga-ef":1,"se-liga-ing":2,"resumos":2.5,"pintar":2.6,"recortar":2.7,"sei":3,"saeb":4,"volumes":5,"apostilas":6,"breve":7};const l=ITENS.filter(i=>(filtroTipo==="todos"||temT(i,filtroTipo))&&i.grupo===g&&(i.nome+" "+i.grupoNome).toLowerCase().includes(q)).map((x,n)=>[x,n]).sort((a,b)=>((ORDEM[a[0].tipo]??9)-(ORDEM[b[0].tipo]??9))||a[1]-b[1]).map(x=>x[0]);
     total+=l.length;if(!l.length)return "";
     const NOMES={"se-liga":"Se Liga de Matemática","se-liga-ef":"Se Liga de Educação Financeira","se-liga-ing":"Se Liga de Inglês","resumos":"Resumos por conteúdo","sei":"Semanas de Estudos Intensivos","saeb":"Simulados SAEB","volumes":"Volumes","apostilas":"Apostilas","breve":"Outros cargos do edital 440/2026"};
     const porTipo={};l.forEach(i=>{(porTipo[i.tipo]=porTipo[i.tipo]||[]).push(i)});
@@ -782,8 +798,8 @@ const ICA={todos:SVG('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="
  ciencias:SVG('<path d="M9 3h6M10 3v6L4.5 19a1.6 1.6 0 0 0 1.4 2.4h12.2a1.6 1.6 0 0 0 1.4-2.4L14 9V3"/><path d="M7.5 15h9"/>')};
 const CATS=[["todos","Todas as atividades"],["matematica","Matemática"],["financeira","Educação Financeira"],["historia","História"],["portugues","Língua Portuguesa"],["ingles","Inglês"],["ciencias","Ciências"],["consciencia","Dia da Consciência Negra"]];
 const SERIES=[["todas","Todas as séries"],["3","3º ano"],["5","5º ano"],["6","6º ano"],["7","7º ano"],["8","8º ano"],["9","9º ano"],["em","Ensino Médio"]];
-const COLEC=[["todos","Todas as coleções"],["se-liga","Se Liga de Matemática"],["se-liga-ef","Se Liga de Educação Financeira"],["sei","Semanas de Estudos"],["saeb","Simulados SAEB"],["volumes","Volumes"],["album","Álbuns"],["cn","Dia da Consciência Negra"],["caca","Caça-palavras"]];
-const NOMEST={"recortar":"Recortar e colar","cn":"Dia da Consciência Negra","caca":"Caça-palavras","se-liga":"Se Liga de Matemática","se-liga-ef":"Se Liga de Educação Financeira","se-liga-ing":"Se Liga de Inglês","resumos":"Resumos por conteúdo","sei":"Semanas de Estudos Intensivos","saeb":"Simulados SAEB","volumes":"Volumes","album":"Álbuns de multiplicação"};
+const COLEC=[["todos","Todas as coleções"],["se-liga","Se Liga de Matemática"],["se-liga-ef","Se Liga de Educação Financeira"],["sei","Semanas de Estudos"],["saeb","Simulados SAEB"],["volumes","Volumes"],["album","Álbuns"],["cn","Dia da Consciência Negra"],["caca","Caça-palavras"],["pintar","Pintar por número"]];
+const NOMEST={"pintar":"Pintar por número","recortar":"Recortar e colar","cn":"Dia da Consciência Negra","caca":"Caça-palavras","se-liga":"Se Liga de Matemática","se-liga-ef":"Se Liga de Educação Financeira","se-liga-ing":"Se Liga de Inglês","resumos":"Resumos por conteúdo","sei":"Semanas de Estudos Intensivos","saeb":"Simulados SAEB","volumes":"Volumes","album":"Álbuns de multiplicação"};
 const ORD={"se-liga":0,"se-liga-ef":1,"se-liga-ing":2,"resumos":2.5,"sei":3,"saeb":4,"volumes":5,"album":6,"cn":7,"caca":8};
 let filtroSerie="todas";
 /* página inicial: o certame de Cascavel 440/2026 vem primeiro até o dia da prova */
