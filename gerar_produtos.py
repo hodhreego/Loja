@@ -208,10 +208,8 @@ def pagina(it, todos):
         inclui_1 = "Apostila em preparação, a partir do conteúdo programático do edital"
         ld.pop("offers")
         if it.get("pre"):  # cargos mais pedidos: vai para o carrinho, com o aviso, sem compra
-            zap = f'<a class="btn avisar" href="{aviso}" target="_blank" rel="noopener">{SINO}<span><b>Avisar-me quando sair</b><small>Receba o aviso pelo WhatsApp</small></span></a>'
-            comprar = ('<button type="button" class="btn comprar" style="border:0;cursor:pointer;width:100%;font-family:inherit" onclick="avisoBreve()">Em breve</button>'
-                       "<script>function avisoBreve(){toast('Este item ainda não está disponível. Será disponibilizado em breve.');"
-                       "clearTimeout(toast.t);toast.t=setTimeout(()=>document.getElementById('toast').classList.remove('on'),4500)}</script>")
+            comprar += ("<script>function avisoBreve(){toast('Este item ainda não está disponível. Será disponibilizado em breve.');"
+                        "clearTimeout(toast.t);toast.t=setTimeout(()=>document.getElementById('toast').classList.remove('on'),4500)}</script>")
             carrinho = ('<button type="button" class="btn carrinho" style="cursor:pointer;width:100%;font-family:inherit" '
                         f'onclick="addCart(\'{it["slug"]}\',true);avisoBreve()">Adicionar ao carrinho</button>')
     ld_json = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")

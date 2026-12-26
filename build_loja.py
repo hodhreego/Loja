@@ -252,6 +252,12 @@ for slug, nome, g, code, preco, sub in P:
                   "de": 15 if slug in ('saeb-5', 'saeb-9', 'saeb-3em') else None,
                   "paginas": pag.get(slug, {}).get("paginas")})
 
+# texto curto do cartão (a página do produto continua com a descrição completa); o horário da prova
+# só sai em 23/02/2027 (Anexo III do edital 440/2026): incluir aqui quando for publicado
+for x in items:
+    if x["grupo"] == "cascavel2027":
+        x["curta"] = "Prova em 28/02/2027. Apostila, simulados com gabarito, redação e apostilas por disciplina"
+
 # ---- outros cargos do edital 440/2026: vitrine "em breve" (capa, sumário e 2 amostras; sem venda) ----
 GRUPOS["breve440"] = "Cascavel 2027 · Em breve"
 _BREVE = os.path.join(HERE, "breve440.json")
@@ -264,6 +270,7 @@ for x in _lista:
     s = x["slug"]
     items.append({"slug": s, "cimgs": None, "av": s, "nome": "Apostila · " + x["cargo"], "grupo": "breve440", "grupoNome": GRUPOS["breve440"], "link": None, "wa": False,
                   "preco": None, "sub": "Em breve, ainda não disponível. Edital 440/2026, Prefeitura de Cascavel, banca Fafipa, prova em 28/02/2027. %s, %s, %dh semanais, vagas: %s." % (x["cargo"], x["nivel"].replace("Ensino ", "nível ").lower(), x["ch"], x["vagas"]),
+                  "curta": "Prova em 28/02/2027 · %s · %dh semanais · vagas: %s" % (x["nivel"].replace("Ensino ", "Nível ").replace("Nível Superior", "Nível superior").replace("Nível Médio", "Nível médio").replace("Nível Fundamental", "Nível fundamental"), x["ch"], x["vagas"]),
                   "imgs": ["img/%s-1.jpg?v=1" % s, "img/%s-2.jpg?v=1" % s, "img/%s-3.jpg?v=1" % s, "img/breve-legislacao-amostra.jpg?v=1"],
                   "tipo": "breve", "cat": [], "sug": [], "serie": [], "pag": s, "de": None, "paginas": None, "breve": 1,
                   "pre": 1 if s in BREVE_DESTAQUE else 0})
@@ -683,7 +690,7 @@ const $=s=>document.querySelector(s);
 const brl=n=>n.toFixed(2).replace(".",",");
 function card(it){
   const soon=!it.link&&!it.wa;
-  const act=it.pre?`<button class="btn wa embreve" onclick="avisoBreve()">Em breve</button>`:it.breve?`<button class="btn wa saiba" onclick="abre('${it.slug}')">Saiba mais</button><button class="btn wa avisar" style="--d:-${(Math.random()*3).toFixed(2)}s" onclick="wabre('${it.slug}',6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15 6 8.5Z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><span>Avisar-me quando sair</span></button>`:it.wa?`<button class="btn buy" onclick="wabre('${it.slug}')">Comprar no WhatsApp</button>`:soon?`<button class="btn wa" onclick="wabre('${it.slug}',5)">Avisar-me</button>`
+  const act=it.pre?`<button class="btn wa avisar" style="--d:-${(Math.random()*3).toFixed(2)}s" onclick="wabre('${it.slug}',6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15 6 8.5Z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><span>Avisar-me quando sair</span></button>`:it.breve?`<button class="btn wa saiba" onclick="abre('${it.slug}')">Saiba mais</button><button class="btn wa avisar" style="--d:-${(Math.random()*3).toFixed(2)}s" onclick="wabre('${it.slug}',6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15 6 8.5Z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><span>Avisar-me quando sair</span></button>`:it.wa?`<button class="btn buy" onclick="wabre('${it.slug}')">Comprar no WhatsApp</button>`:soon?`<button class="btn wa avisar" style="--d:-${(Math.random()*3).toFixed(2)}s" onclick="wabre('${it.slug}',5)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15 6 8.5Z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><span>Avisar-me quando sair</span></button>`
                  :`<a class="btn buy" target="_blank" rel="noopener" href="${it.link}">Comprar agora</a>`;
   const add=`<button class="btn add" onclick="addCart('${it.slug}')" title="Adicionar ao carrinho" aria-label="Adicionar ${it.nome} ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="20.5" r="1.6"/><circle cx="18.5" cy="20.5" r="1.6"/><path d="M2.5 3.5h2.3l2.6 11.8a1.9 1.9 0 0 0 1.9 1.5h8.7a1.9 1.9 0 0 0 1.9-1.5L21.5 7H6.2"/></svg><span>Adicionar ao carrinho</span></button>`;
   const n=it.imgs.length;
@@ -693,7 +700,7 @@ function card(it){
   const strip=(it.cimgs||it.imgs).map((u,k)=>leaf(u,k)).join("")+`<div class="pg base" style="z-index:0"><img class="f" src="${it.imgs[0]}" alt=""></div>`;
   const dots="";
   return `<article class="card" data-s="${it.slug}"><div class="cover${it.tipo==='saeb'?' neon':''}" data-n="${it.imgs.length}" onclick="abre('${it.slug}')"><div class="book">${strip}</div>${dots}<span class="badge ${soon?'soon':''}">${soon?'Em breve':'Disponível'}</span><div class="pills" style="--d:-${(Math.random()*9).toFixed(2)}s">${carrinhoCapa??`<button type="button" class="peek cartpeek" onclick="event.stopPropagation();addCart('${it.slug}')" aria-label="Adicionar ao carrinho"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="20.5" r="1.6"/><circle cx="18.5" cy="20.5" r="1.6"/><path d="M2.5 3.5h2.3l2.6 11.8a1.9 1.9 0 0 0 1.9 1.5h8.7a1.9 1.9 0 0 0 1.9-1.5L21.5 7H6.2"/></svg> +</button>`}<span class="peek"><svg class="ic16" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg> ver</span></div></div>
-  <div class="info" onclick="if(!event.target.closest('a,button'))abre('${it.slug}')"><small>${it.grupoNome}</small><h3>${it.nome}</h3><p>${dt(it.sub)}${it.paginas?` · ${it.paginas} págs.`:''}</p>${(it.sug&&it.sug.length)?`<div class="sug"><span>Sugestão:</span>${it.sug.map(x=>`<b>${x}</b>`).join('')}</div>`:''}
+  <div class="info" onclick="if(!event.target.closest('a,button'))abre('${it.slug}')"><small>${it.grupoNome}</small><h3>${it.nome}</h3><p>${dt(it.curta||it.sub)}${it.paginas?` · ${it.paginas} págs.`:''}</p>${(it.sug&&it.sug.length)?`<div class="sug"><span>Sugestão:</span>${it.sug.map(x=>`<b>${x}</b>`).join('')}</div>`:''}
   ${it.breve?'<div class="price" style="font-size:1.05rem">Em breve · ainda não disponível</div>':`<div class="price"><span>R$</span>${brl(it.preco)}</div>`}
   <div class="actions">${kit?`<a class="btn buy" href="${it.pag}/">Ver e comprar</a>`:(it.breve&&!it.pre?'':add)+act}</div></div></article>`;
 }
