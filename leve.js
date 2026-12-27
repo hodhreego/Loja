@@ -3,7 +3,6 @@
   var EXTRA = 2, MAX = 2, WA = "5545999699444";
   /* Kit novo: copie um bloco e troque. A foto fica em /img/. */
   var KITS = [
-    {cod:"Av190J", g:"j", nome:"Caixa de Jogos em Família", desc:"11 jogos para imprimir e recortar", img:"../img/ferias-av190-8.jpg"},
     {cod:"Av190", g:"j", nome:"Férias sem Tela: 101 atividades", desc:"colorir, labirintos e recorte · 4 a 10 anos", img:"../img/ferias-av190-1.jpg"},
     {cod:"Av200", g:"j", nome:"101 Jogos para Imprimir e Jogar", desc:"cada jogo com instruções · férias", img:"../img/jogos-av200-1.jpg"},
     {cod:"Av191", g:"f", nome:"Pinte e Pontilhe por Número", desc:"48 folhas para canetinhas · 3 a 10 anos", img:"../img/kit-av191-1.jpg"},
@@ -27,6 +26,9 @@
   var codEl = q(".info .cod"), cod = codEl ? codEl.textContent.trim() : "";
   var nome = q(".info h1").textContent.trim();
   function rs(v){ return "R$ " + v.toFixed(2).replace(".", ",") }
+  if(cod === "Av190"){ MAX = 1; KITS = [   /* Av190: um só extra, a Caixa de Jogos */
+    {cod:"Av190J", g:"j", nome:"Caixa de Jogos em Família", desc:"11 jogos para imprimir e recortar", img:"../img/ferias-av190-8.jpg"},
+  ] }
 
   var css = document.createElement("style");
   css.textContent =
@@ -46,7 +48,7 @@
   document.head.appendChild(css);
 
   var box = document.createElement("div"); box.className = "leve";
-  box.innerHTML = "<h2>Leve mais atividades por " + rs(EXTRA) + " cada</h2><p>Marque o que quiser juntar, até " + MAX + " kits.</p>";
+  box.innerHTML = MAX === 1 ? "<h2>Leve também por " + rs(EXTRA) + "</h2><p>Marque para juntar ao pedido.</p>" : "<h2>Leve mais atividades por " + rs(EXTRA) + " cada</h2><p>Marque o que quiser juntar, até " + MAX + " kits.</p>";
   var sel = [], rows = [];
   /* na página de um kit com contas, os kits do mesmo tipo aparecem primeiro */
   var eu = KITS.filter(function(k){ return k.cod === cod })[0];
