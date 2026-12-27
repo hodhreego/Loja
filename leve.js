@@ -30,6 +30,7 @@
     {cod:"Av190J", g:"j", nome:"Caixa de Jogos em Família", desc:"11 jogos para imprimir e recortar", img:"../img/ferias-av190-8.jpg"},
   ] }
 
+  if(cod === "Av200"){ MAX = 1; KITS = KITS.filter(function(k){ return k.cod === "Av191" }) }   /* Av200: um só extra, o Pinte e Pontilhe */
   var css = document.createElement("style");
   css.textContent =
     ".leve{border:2px solid #ffbc00;border-radius:14px;padding:12px;margin:0 0 14px;background:rgba(255,188,0,.08)}" +
