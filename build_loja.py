@@ -259,6 +259,7 @@ for slug, nome, g, code, preco, sub in P:
         imgs[0] = imgs[0].replace("?v=1", "?v=2")
     elif slug.startswith('ferias-'):   # vitrine do caderno de férias
         imgs = [f"img/{slug}-{k}.jpg?v=1" for k in range(1, 9)]
+        imgs[0] = imgs[0].replace("?v=1", "?v=2")
     elif slug == 'pacote-pintar':
         imgs = [f"img/{slug}-{k}.jpg?v=1" for k in range(1, 7)]
     elif slug.startswith('kit-'):   # desenhos dos kits para pintar refeitos com traço novo (26/12/2026)
