@@ -852,7 +852,7 @@ function renderA(){
   document.querySelectorAll(".indice a[data-tipo]").forEach(a=>a.classList.toggle("on",a.dataset.tipo===filtroTipo));
   const el=$("#infoc");if(el){el.className="info-cert";el.innerHTML=""}
   destaque();
-  if(fer.length){const d=$("#destaque");if(d)d.innerHTML=`<section class="grupo ferias-top"><h2>Atividades de férias</h2><p class="dsub">Para imprimir hoje e brincar: ${fer.length===1?"1 opção":fer.length+" opções"} a partir de R$ 8</p><div class="grid">${fer.map(card).join("")}</div></section>`+d.innerHTML}
+  if(fer.length){const d=$("#destaque");if(d)d.innerHTML=`<section class="grupo destaque ferias-top"><h2>Atividades de férias</h2><p class="dsub">Para imprimir hoje e brincar: ${fer.length===1?"1 opção":fer.length+" opções"} a partir de R$ 8</p><div class="grid">${fer.map(card).join("")}</div></section>`+d.innerHTML}
   anima();
   try{const hh=hashDe();history.replaceState(null,"",hh?"#"+hh:location.pathname)}catch(e){}
 }
