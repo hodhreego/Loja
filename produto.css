@@ -124,3 +124,5 @@ footer a{color:var(--dim)}
 .ico.compartilhar .share-app{flex:none;border-radius:50%}
 .wbtns .wrestaurar{cursor:pointer;font-family:inherit}
 .wbtns .wrestaurar:hover{background:rgba(255,255,255,.1)}
+
+.info{background:rgba(9,16,36,.9);border-radius:16px;padding:16px 14px}

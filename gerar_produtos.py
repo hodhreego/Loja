@@ -229,7 +229,7 @@ def pagina(it, todos):
 <meta property="og:url" content="{BASE}/{cod}/">
 <meta property="og:type" content="product">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../produto.css?v=wn6">
+<link rel="stylesheet" href="../produto.css?v=wn7">
 <script>try{{if(/[?&]embed=1/.test(location.search))document.documentElement.className="emb"}}catch(e){{}}</script>
 <base target="_top">{css_livro}
 <script type="application/ld+json">{ld_json}</script>
@@ -503,6 +503,8 @@ footer a{color:var(--dim)}
   .foto{border-radius:16px}
 }
 @media print{.barra,.lb,.acoes,.ico{display:none!important}}
+
+.info{background:rgba(9,16,36,.9);border-radius:16px;padding:16px 14px}
 """
 
 
