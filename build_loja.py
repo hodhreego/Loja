@@ -163,6 +163,8 @@ P += [
 ]
 # jogos para imprimir (27/12/2026): pedido pelo WhatsApp, kit extra por R$ 2 (leve.js)
 P += [
+ ("jogos-av202", "Xadrez e Dama para Montar", "reforco", None, 8, "Peças de papel para recortar, dobrar e colar: cubos, peças de base maior e menor, prismas, peças em pé, adesivos para tampinhas, moldes redondos para dama (papel ou EVA), tabuleiro e regras. Quem recorta e cola é o adulto. 9 arquivos em PDF."),
+ ("jogos-av203", "Jogos de Procurar: 5 Mapas Gigantes", "reforco", None, 8, "Cinco mapas cheios de detalhes para procurar e apontar: parque de diversões, fundo do mar, fazenda, aeroporto e castelo medieval. Cada um em A4, A3, A2, A1 e A0 para recortar e colar, colorido e em preto e branco, com 6 casos e respostas, mais o pôster A0 para gráfica. PDF."),
  ("jogos-av200", "101 Jogos para Imprimir e Jogar", "reforco", "Q9N2Z8DD01", 8, "101 jogos em PDF, um arquivo por jogo, cada um com as instruções junto: tabuleiros, jogos de papel e lápis, de dados, com baralho e com cartas coloridas, desafios, jogos de matemática e para pintar. Inclui o jogo de procurar Cidade dos Pequenos Segredos, com mapa em A3, A2, A1 e A0 para recortar e colar. Leve também o Pinte e Pontilhe por Número por mais R$ 2,00."),
 ]
 # caderno de férias (27/12/2026): pedido pelo WhatsApp até o link da Eduzz; Caixa de Jogos por R$ 2 (leve.js)

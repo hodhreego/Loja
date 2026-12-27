@@ -30,8 +30,8 @@
     {cod:"Av190J", g:"j", nome:"Caixa de Jogos em Família", desc:"11 jogos para imprimir e recortar", img:"../img/ferias-av190-8.jpg"},
   ] }
 
-  if(cod === "Av200"){ MAX = 1; KITS = KITS.filter(function(k){ return k.cod === "Av191" }) }   /* Av200: um só extra, o Pinte e Pontilhe */
-  if(cod !== "Av190" && cod !== "Av200"){ MAX = 1; KITS = [   /* demais páginas: um só brinde (27/12/2026) */
+  if(cod === "Av200" || cod === "Av202" || cod === "Av203"){ MAX = 1; KITS = KITS.filter(function(k){ return k.cod === "Av191" }) }   /* Av200: um só extra, o Pinte e Pontilhe */
+  if(cod !== "Av190" && cod !== "Av200" && cod !== "Av202" && cod !== "Av203"){ MAX = 1; KITS = [   /* demais páginas: um só brinde (27/12/2026) */
     {cod:"Extra", g:"j", nome:"Quebra-cabeças, memória e bingo", desc:"12 quebra-cabeças, 24 pares e 8 cartelas para pintar", img:"../img/livro/jogos-0.jpg"}
   ] }
   if(document.querySelector(".extra1")) return;
