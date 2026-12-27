@@ -256,6 +256,7 @@ for slug, nome, g, code, preco, sub in P:
         imgs = [i + '?v=10' for i in imgs]
     elif slug.startswith('jogos-'):   # vitrine dos jogos para imprimir
         imgs = [f"img/{slug}-{k}.jpg?v=1" for k in range(1, 10)]
+        imgs[0] = imgs[0].replace("?v=1", "?v=2")
     elif slug.startswith('ferias-'):   # vitrine do caderno de férias
         imgs = [f"img/{slug}-{k}.jpg?v=1" for k in range(1, 9)]
     elif slug == 'pacote-pintar':
