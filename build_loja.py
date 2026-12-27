@@ -255,8 +255,8 @@ for slug, nome, g, code, preco, sub in P:
     elif slug.startswith('cn-'):   # tarja forte nas miniaturas 2-5, capa limpa (13/11/2026)
         imgs = [i + '?v=10' for i in imgs]
     elif slug.startswith('jogos-'):   # vitrine dos jogos para imprimir
-        imgs = [f"img/{slug}-{k}.jpg?v=1" for k in range(1, 10)]
-        imgs[0] = imgs[0].replace("?v=1", "?v=2")
+        imgs = [f"img/{slug}-{k}.jpg?v=1" for k in range(1, 11)]
+        imgs = [i.replace("?v=1", "?v=3") for i in imgs]
     elif slug.startswith('ferias-'):   # vitrine do caderno de férias
         imgs = [f"img/{slug}-{k}.jpg?v=1" for k in (1, 2, 3, 9, 10, 4, 5, 6, 7, 8)]
         imgs[0] = imgs[0].replace("?v=1", "?v=2")
