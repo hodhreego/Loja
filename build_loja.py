@@ -163,7 +163,7 @@ P += [
 ]
 # jogos para imprimir (27/12/2026): pedido pelo WhatsApp, kit extra por R$ 2 (leve.js)
 P += [
- ("jogos-av200", "101 Jogos para Imprimir e Jogar", "reforco", None, 8, "101 jogos em PDF, um arquivo por jogo, cada um com as instruções junto: tabuleiros, jogos de papel e lápis, de dados, com baralho e com cartas coloridas, desafios, jogos de matemática e para pintar. Inclui o jogo de procurar Cidade dos Pequenos Segredos, com mapa em A3, A2, A1 e A0 para recortar e colar. Leve também o Pinte e Pontilhe por Número por mais R$ 2,00."),
+ ("jogos-av200", "101 Jogos para Imprimir e Jogar", "reforco", "Q9N2Z8DD01", 8, "101 jogos em PDF, um arquivo por jogo, cada um com as instruções junto: tabuleiros, jogos de papel e lápis, de dados, com baralho e com cartas coloridas, desafios, jogos de matemática e para pintar. Inclui o jogo de procurar Cidade dos Pequenos Segredos, com mapa em A3, A2, A1 e A0 para recortar e colar. Leve também o Pinte e Pontilhe por Número por mais R$ 2,00."),
 ]
 # caderno de férias (27/12/2026): pedido pelo WhatsApp até o link da Eduzz; Caixa de Jogos por R$ 2 (leve.js)
 P += [
