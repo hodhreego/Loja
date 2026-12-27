@@ -165,14 +165,19 @@ P += [
 P += [
  ("jogos-av200", "101 Jogos para Imprimir e Jogar", "reforco", None, 8, "101 jogos em PDF, um arquivo por jogo, cada um com as instruções junto: tabuleiros, jogos de papel e lápis, de dados, com baralho e com cartas coloridas, desafios, jogos de matemática e para pintar. Inclui o jogo de procurar Cidade dos Pequenos Segredos, com mapa em A3, A2, A1 e A0 para recortar e colar. Leve outro kit por mais R$ 2,00."),
 ]
+# caderno de férias (27/12/2026): pedido pelo WhatsApp até o link da Eduzz; Caixa de Jogos por R$ 2 (leve.js)
+P += [
+ ("ferias-av190", "Férias sem Tela · 101 atividades para imprimir", "reforco", None, 8, "101 atividades para as férias em PDF A4, separadas por idade (4 e 5, 6 e 7, 8 a 10 anos): colorir, labirintos, desafios, caça-palavras e recorte, com calendário de 30 dias sem tela, gabaritos e certificado. São 122 páginas para imprimir em preto e branco. Leve também a Caixa de Jogos em Família (11 jogos para imprimir) por mais R$ 2,00."),
+]
 GRUPOS = {"pss": "PSS SEED-PR 2027", "cisop": "CISOP Cascavel 2026", "prefeitura": "Prefeitura de Cascavel 2026", "cascavel2027": "Prefeitura de Cascavel 2027", "simulado": "Simulados", "reforco": "Reforço e recomposição", "outros": "Outros concursos"}
-AV = {"jogos-av200":200,"kit-av191":191,"kit-av192":192,"kit-av193":193,"kit-av194":194,"kit-av195":195,"kit-av196":196,"kit-av197":197,"kit-av198":198,"kit-av199":199,"concurso-professor-anos-iniciais-2027":186,"concurso-professor-ed-infantil-2027":187,"rc-natal-av182":182,"rc-halloween-av183":183,"rc-pascoa-av184":184,"rc-anonovo-av185":185,"cn-caca-av168":168,"cn-caca-av169":169,"cn-caca-av170":170,"cn-caca-av171":171,"cn-caca-av172":172,"cn-caca-av173":173,"cn-da-africa-ao-brasil":159,"cn-portugues-autoria-negra":160,"cn-cientistas-negras":161,"cn-negros-mundo":162,"cn-direitos-civis-eua":163,"cn-apartheid":164,"cn-portugues-3ano":165,"cn-historia-3ano":166,"cn-matematica-3ano":167,"consciencia-negra":158,"cn-raizes-africanas":153,"cn-numeros-historia":154,"cn-quem-sou-eu":155,"cn-gazeta-quilombos":156,"cn-palavras-herdadas":157,"matematica":80,"conhecimentos-basicos":81,"pedagogo":82,"educacao-especial":83,"historia":84,"geografia":85,"artes":86,"lingua-inglesa":87,"educacao-fisica":88,"gestao-negocios":89,"pedagogo-abaetetuba":90,"quimica":91,"simulado-matematica":79,
+AV = {"ferias-av190":190,"jogos-av200":200,"kit-av191":191,"kit-av192":192,"kit-av193":193,"kit-av194":194,"kit-av195":195,"kit-av196":196,"kit-av197":197,"kit-av198":198,"kit-av199":199,"concurso-professor-anos-iniciais-2027":186,"concurso-professor-ed-infantil-2027":187,"rc-natal-av182":182,"rc-halloween-av183":183,"rc-pascoa-av184":184,"rc-anonovo-av185":185,"cn-caca-av168":168,"cn-caca-av169":169,"cn-caca-av170":170,"cn-caca-av171":171,"cn-caca-av172":172,"cn-caca-av173":173,"cn-da-africa-ao-brasil":159,"cn-portugues-autoria-negra":160,"cn-cientistas-negras":161,"cn-negros-mundo":162,"cn-direitos-civis-eua":163,"cn-apartheid":164,"cn-portugues-3ano":165,"cn-historia-3ano":166,"cn-matematica-3ano":167,"consciencia-negra":158,"cn-raizes-africanas":153,"cn-numeros-historia":154,"cn-quem-sou-eu":155,"cn-gazeta-quilombos":156,"cn-palavras-herdadas":157,"matematica":80,"conhecimentos-basicos":81,"pedagogo":82,"educacao-especial":83,"historia":84,"geografia":85,"artes":86,"lingua-inglesa":87,"educacao-fisica":88,"gestao-negocios":89,"pedagogo-abaetetuba":90,"quimica":91,"simulado-matematica":79,
  "volume-cilindro":136,"volume-cone":137,"volume-cubo":138,"volume-cubo-bloco-prisma":139,"volume-esfera":140,"volume-paralelepipedo":141,"volume-piramide":142,"volume-prisma":143,
  "se-liga-1em":122,"se-liga-2em":123,"se-liga-3em":124,"se-liga-6":125,"se-liga-7":126,"se-liga-8":127,"se-liga-9":128,
  "sei-1em":129,"sei-2em":130,"sei-3em":131,"sei-6":132,"sei-7":133,"sei-8":134,"sei-9":135,"saeb-5":112,"ef-6":146,"ef-7":147,"ef-8":148,"ef-9":149,"ef-1em":150,"se-liga-rec-6":144,"se-liga-rec-9":145,"se-liga-rec-3em":181,"ing-6":174,"ing-8":175,"ing-7":179,"ing-9":180,"ef-2em":151,"ef-3em":152,"saeb-9":113,"saeb-3em":114}
 items = []
 def tipo_de(slug):
     if slug.startswith('jogos-'): return 'jogos'
+    if slug.startswith('ferias-'): return 'ferias'
     if slug.startswith('kit-') or slug == 'pacote-pintar': return 'pintar'
     if slug.startswith('rc-'): return 'recortar'
     if slug.startswith('res-'): return 'resumos'
@@ -209,6 +214,7 @@ SUGEST = {
  'cn-quem-sou-eu': ['História', 'Língua Portuguesa', 'Ensino Religioso'], 'cn-historia-3ano': ['História', 'Geografia', 'Arte', 'Língua Portuguesa'],
  'consciencia-negra': ['Matemática', 'História', 'Arte', 'Língua Portuguesa']}
 def cats_de(slug):
+    if slug.startswith('ferias-'): return ['ferias']
     if slug.startswith('kit-') or slug in ('pacote-pintar', 'jogos-av200'):
         return ([] if slug in ('pacote-pintar', 'jogos-av200', 'kit-av191') else ['matematica']) + ['ferias']
     c = list(CAT_DISC.get(slug, []))
@@ -250,6 +256,8 @@ for slug, nome, g, code, preco, sub in P:
         imgs = [i + '?v=10' for i in imgs]
     elif slug.startswith('jogos-'):   # vitrine dos jogos para imprimir
         imgs = [f"img/{slug}-{k}.jpg?v=1" for k in range(1, 10)]
+    elif slug.startswith('ferias-'):   # vitrine do caderno de férias
+        imgs = [f"img/{slug}-{k}.jpg?v=1" for k in range(1, 9)]
     elif slug == 'pacote-pintar':
         imgs = [f"img/{slug}-{k}.jpg?v=1" for k in range(1, 7)]
     elif slug.startswith('kit-'):   # desenhos dos kits para pintar refeitos com traço novo (26/12/2026)
@@ -258,7 +266,7 @@ for slug, nome, g, code, preco, sub in P:
         imgs = [i + '?v=6' for i in imgs]
     # card da prateleira sem tarja: copia limpa img/<slug>-<k>-p.jpg (tarja so na pagina do produto/zoom) (07/12/2026)
     cimgs = [imgs[0]] + [i.split('?')[0].replace('.jpg', '-p.jpg') + '?v=1' for i in imgs[1:]] if imgs and all(os.path.exists(os.path.join(HERE, i.split('?')[0].replace('.jpg', '-p.jpg'))) for i in imgs[1:]) and len(imgs) > 1 else None
-    items.append({"slug": slug, "cimgs": cimgs, "av": ("Av%d" % AV[slug]) if slug in AV else ("Resumo" if slug.startswith("res-") else slug), "nome": nome, "grupo": g, "grupoNome": GRUPOS[g], "link": (CHK + code) if code else None, "wa": slug.startswith(("res-", "kit-", "jogos-", "pacote-")) or (g == "cascavel2027" and not code),
+    items.append({"slug": slug, "cimgs": cimgs, "av": ("Av%d" % AV[slug]) if slug in AV else ("Resumo" if slug.startswith("res-") else slug), "nome": nome, "grupo": g, "grupoNome": GRUPOS[g], "link": (CHK + code) if code else None, "wa": slug.startswith(("res-", "kit-", "jogos-", "pacote-", "ferias-")) or (g == "cascavel2027" and not code),
                   "preco": preco, "sub": sub, "imgs": imgs, "tipo": tipo_de(slug), "cat": cats_de(slug), "sug": SUGEST.get(slug, []), "serie": series_de(slug, nome),
                   "pag": (("Av%d" % AV[slug]) if slug in AV else slug),
                   "de": 15 if slug in ('saeb-5', 'saeb-9', 'saeb-3em') else None,
@@ -710,7 +718,7 @@ function card(it){
                  :`<a class="btn buy" target="_blank" rel="noopener" href="${it.link}">Comprar agora</a>`;
   const add=`<button class="btn add" onclick="addCart('${it.slug}')" title="Adicionar ao carrinho" aria-label="Adicionar ${it.nome} ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="20.5" r="1.6"/><circle cx="18.5" cy="20.5" r="1.6"/><path d="M2.5 3.5h2.3l2.6 11.8a1.9 1.9 0 0 0 1.9 1.5h8.7a1.9 1.9 0 0 0 1.9-1.5L21.5 7H6.2"/></svg><span>Adicionar ao carrinho</span></button>`;
   const n=it.imgs.length;
-  const kit=it.tipo==='pintar'||it.tipo==='jogos';
+  const kit=it.tipo==='pintar'||it.tipo==='jogos'||it.tipo==='ferias';
   const carrinhoCapa=(it.breve&&!it.pre)||kit?'':null;
   const leaf=(u,k)=>`<div class="pg" style="z-index:${n-k+1}"><img class="f" decoding="async" ${k?'loading="lazy"':''} src="${u}" alt="${k?'Página '+(k+1)+' da':'Capa da'} apostila ${it.nome}"></div>`;
   const strip=(it.cimgs||it.imgs).map((u,k)=>leaf(u,k)).join("")+`<div class="pg base" style="z-index:0"><img class="f" src="${it.imgs[0]}" alt=""></div>`;
@@ -824,7 +832,7 @@ const ICA={ferias:SVG('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2
 const CATS=[["ferias","Férias"],["todos","Todas as atividades"],["matematica","Matemática"],["financeira","Educação Financeira"],["historia","História"],["portugues","Língua Portuguesa"],["ingles","Inglês"],["ciencias","Ciências"],["consciencia","Dia da Consciência Negra"]];
 const SERIES=[["todas","Todas as séries"],["3","3º ano"],["5","5º ano"],["6","6º ano"],["7","7º ano"],["8","8º ano"],["9","9º ano"],["em","Ensino Médio"]];
 const COLEC=[["todos","Todas as coleções"],["se-liga","Se Liga de Matemática"],["se-liga-ef","Se Liga de Educação Financeira"],["sei","Semanas de Estudos"],["saeb","Simulados SAEB"],["volumes","Volumes"],["album","Álbuns"],["cn","Dia da Consciência Negra"],["caca","Caça-palavras"],["pintar","Pintar por número"],["jogos","Jogos para imprimir"]];
-const NOMEST={"jogos":"Jogos para imprimir","pintar":"Pintar por número","recortar":"Recortar e colar","cn":"Dia da Consciência Negra","caca":"Caça-palavras","se-liga":"Se Liga de Matemática","se-liga-ef":"Se Liga de Educação Financeira","se-liga-ing":"Se Liga de Inglês","resumos":"Resumos por conteúdo","sei":"Semanas de Estudos Intensivos","saeb":"Simulados SAEB","volumes":"Volumes","album":"Álbuns de multiplicação"};
+const NOMEST={"ferias":"Atividades de férias","jogos":"Jogos para imprimir","pintar":"Pintar por número","recortar":"Recortar e colar","cn":"Dia da Consciência Negra","caca":"Caça-palavras","se-liga":"Se Liga de Matemática","se-liga-ef":"Se Liga de Educação Financeira","se-liga-ing":"Se Liga de Inglês","resumos":"Resumos por conteúdo","sei":"Semanas de Estudos Intensivos","saeb":"Simulados SAEB","volumes":"Volumes","album":"Álbuns de multiplicação"};
 const ORD={"se-liga":0,"se-liga-ef":1,"se-liga-ing":2,"resumos":2.5,"sei":3,"saeb":4,"volumes":5,"album":6,"cn":7,"caca":8};
 let filtroSerie="todas";
 /* página inicial: o certame de Cascavel 440/2026 vem primeiro até o dia da prova */
