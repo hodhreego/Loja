@@ -150,6 +150,7 @@ P = P + list(RESUMOS)
 P = [(a, b, c, d, e, _desc(a, b, f)) for a, b, c, d, e, f in P]
 # kits para pintar (26/12/2026): pedido pelo WhatsApp, kit extra por R$ 2 (leve.js)
 P += [
+ ("pacote-pintar", "Pacote de 20 PDFs para pintar nas férias", "reforco", None, 8, "20 PDFs com mais de 350 folhas para pintar e pontilhar, de 3 a 13 anos: pinte pelo número, tabuada, adição, subtração, divisão, potências, contas do 6º e 7º ano, animais, mandalas e quadriculados. Com gabarito, em A4. Se quiser, leve quebra-cabeças, jogo da memória e bingo por mais R$ 2,00."),
  ("kit-av191", "Pinte e Pontilhe por Número · 48 folhas", "reforco", None, 8, "48 folhas para canetinhas, de 3 a 10 anos: 24 desenhos para pintar pelo número e 24 desenhos surpresa para pontilhar. Com gabarito, PDF em A4. Inclui bônus: 43 folhas de animais (27 para pintar e 16 para pontilhar) e 9 desenhos de outros temas. Leve outro kit por mais R$ 2,00."),
  ("kit-av192", "Tabuada para Pintar · 24 desenhos", "reforco", None, 8, "24 desenhos fofos, de traço grosso: resolva a conta de multiplicação de cada parte e pinte com a cor do resultado. Do 3º ao 6º ano. Com gabarito, PDF em A4. Inclui bônus: mais 20 desenhos de animais e outros temas. Leve outro kit por mais R$ 2,00."),
  ("kit-av193", "Adição para Pintar · 24 desenhos", "reforco", None, 8, "24 desenhos fofos, de traço grosso: resolva a conta de adição de cada parte e pinte com a cor do resultado. Do 1º ao 3º ano. Com gabarito, PDF em A4. Inclui bônus: mais 20 desenhos de animais e outros temas. Leve outro kit por mais R$ 2,00."),
@@ -172,7 +173,7 @@ AV = {"jogos-av200":200,"kit-av191":191,"kit-av192":192,"kit-av193":193,"kit-av1
 items = []
 def tipo_de(slug):
     if slug.startswith('jogos-'): return 'jogos'
-    if slug.startswith('kit-'): return 'pintar'
+    if slug.startswith('kit-') or slug == 'pacote-pintar': return 'pintar'
     if slug.startswith('rc-'): return 'recortar'
     if slug.startswith('res-'): return 'resumos'
     if '-caca-' in slug or slug.startswith('caca-'): return 'caca'
@@ -208,6 +209,8 @@ SUGEST = {
  'cn-quem-sou-eu': ['História', 'Língua Portuguesa', 'Ensino Religioso'], 'cn-historia-3ano': ['História', 'Geografia', 'Arte', 'Língua Portuguesa'],
  'consciencia-negra': ['Matemática', 'História', 'Arte', 'Língua Portuguesa']}
 def cats_de(slug):
+    if slug.startswith('kit-') or slug in ('pacote-pintar', 'jogos-av200'):
+        return ([] if slug in ('pacote-pintar', 'jogos-av200', 'kit-av191') else ['matematica']) + ['ferias']
     c = list(CAT_DISC.get(slug, []))
     if slug.startswith('kit-') and slug != 'kit-av191': return ['matematica']
     if slug.startswith('caca-ef-'): return ['financeira']
@@ -247,13 +250,15 @@ for slug, nome, g, code, preco, sub in P:
         imgs = [i + '?v=10' for i in imgs]
     elif slug.startswith('jogos-'):   # vitrine dos jogos para imprimir
         imgs = [f"img/{slug}-{k}.jpg?v=1" for k in range(1, 10)]
+    elif slug == 'pacote-pintar':
+        imgs = [f"img/{slug}-{k}.jpg?v=1" for k in range(1, 7)]
     elif slug.startswith('kit-'):   # desenhos dos kits para pintar refeitos com traço novo (26/12/2026)
-        imgs = [i + '?v=8' for i in imgs]
+        imgs = [i + '?v=9' for i in imgs]
     else:   # previas novas em alta resolucao com faixa AMOSTRA (08/11/2026)
         imgs = [i + '?v=6' for i in imgs]
     # card da prateleira sem tarja: copia limpa img/<slug>-<k>-p.jpg (tarja so na pagina do produto/zoom) (07/12/2026)
     cimgs = [imgs[0]] + [i.split('?')[0].replace('.jpg', '-p.jpg') + '?v=1' for i in imgs[1:]] if imgs and all(os.path.exists(os.path.join(HERE, i.split('?')[0].replace('.jpg', '-p.jpg'))) for i in imgs[1:]) and len(imgs) > 1 else None
-    items.append({"slug": slug, "cimgs": cimgs, "av": ("Av%d" % AV[slug]) if slug in AV else ("Resumo" if slug.startswith("res-") else slug), "nome": nome, "grupo": g, "grupoNome": GRUPOS[g], "link": (CHK + code) if code else None, "wa": slug.startswith(("res-", "kit-", "jogos-")) or (g == "cascavel2027" and not code),
+    items.append({"slug": slug, "cimgs": cimgs, "av": ("Av%d" % AV[slug]) if slug in AV else ("Resumo" if slug.startswith("res-") else slug), "nome": nome, "grupo": g, "grupoNome": GRUPOS[g], "link": (CHK + code) if code else None, "wa": slug.startswith(("res-", "kit-", "jogos-", "pacote-")) or (g == "cascavel2027" and not code),
                   "preco": preco, "sub": sub, "imgs": imgs, "tipo": tipo_de(slug), "cat": cats_de(slug), "sug": SUGEST.get(slug, []), "serie": series_de(slug, nome),
                   "pag": (("Av%d" % AV[slug]) if slug in AV else slug),
                   "de": 15 if slug in ('saeb-5', 'saeb-9', 'saeb-3em') else None,
@@ -601,6 +606,10 @@ section.grupo h2{font-size:22px}
 @media(max-width:420px){.buscarow .sec-link{font-size:12.5px}}
 #chips,#tipos,#series{flex-wrap:nowrap!important;overflow-x:auto!important}
 #chips .cert,#tipos .chip,#series .chip,#tipos .rot,#series .rot{flex:none!important}
+#chips .cert b{font-size:12.5px!important;line-height:1.12!important;white-space:normal!important;max-width:104px;text-align:left}
+#chips .cert-conc b{max-width:118px}
+#chips .cert{min-height:40px!important}
+#chips .cert-ferias:not(.on){background:#fff6d6;border-color:#ffbc00}
 .cartfab{bottom:10px!important;right:16px!important}
 .fab{bottom:86px!important}
 .cpanel{bottom:84px!important}
@@ -804,7 +813,7 @@ function setGrupo(g){filtro=g;filtroTipo="todos";chips();tipos();render();docume
 
 /* ===== atividades (loja principal) x concursos (seção secundária) ===== */
 const SVG=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-const ICA={todos:SVG('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
+const ICA={ferias:SVG('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'),todos:SVG('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
  consciencia:SVG('<path d="M12 3 21 12 12 21 3 12Z"/><path d="M12 8 16 12 12 16 8 12Z"/><circle cx="12" cy="12" r=".6" fill="currentColor"/>'),
  matematica:SVG('<circle cx="12" cy="12" r="9"/><path d="M7.5 12h9"/><circle cx="12" cy="8.3" r=".9" fill="currentColor"/><circle cx="12" cy="15.7" r=".9" fill="currentColor"/>'),
  financeira:SVG('<circle cx="12" cy="12" r="9"/><path d="M14.5 8.5c-.6-.8-1.5-1.2-2.6-1.2-1.6 0-2.7.8-2.7 2s1 1.7 2.8 2.1c1.8.4 2.8.9 2.8 2.1 0 1.2-1.1 2-2.8 2-1.2 0-2.2-.5-2.9-1.3M12 5.8v1.5M12 16.7v1.5"/>'),
@@ -812,7 +821,7 @@ const ICA={todos:SVG('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="
  portugues:SVG('<path d="M12 6c-2-2-5-2-8-1v13c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1Z"/><path d="M12 6v13"/>'),
  ingles:SVG('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'),
  ciencias:SVG('<path d="M9 3h6M10 3v6L4.5 19a1.6 1.6 0 0 0 1.4 2.4h12.2a1.6 1.6 0 0 0 1.4-2.4L14 9V3"/><path d="M7.5 15h9"/>')};
-const CATS=[["todos","Todas as atividades"],["matematica","Matemática"],["financeira","Educação Financeira"],["historia","História"],["portugues","Língua Portuguesa"],["ingles","Inglês"],["ciencias","Ciências"],["consciencia","Dia da Consciência Negra"]];
+const CATS=[["ferias","Férias"],["todos","Todas as atividades"],["matematica","Matemática"],["financeira","Educação Financeira"],["historia","História"],["portugues","Língua Portuguesa"],["ingles","Inglês"],["ciencias","Ciências"],["consciencia","Dia da Consciência Negra"]];
 const SERIES=[["todas","Todas as séries"],["3","3º ano"],["5","5º ano"],["6","6º ano"],["7","7º ano"],["8","8º ano"],["9","9º ano"],["em","Ensino Médio"]];
 const COLEC=[["todos","Todas as coleções"],["se-liga","Se Liga de Matemática"],["se-liga-ef","Se Liga de Educação Financeira"],["sei","Semanas de Estudos"],["saeb","Simulados SAEB"],["volumes","Volumes"],["album","Álbuns"],["cn","Dia da Consciência Negra"],["caca","Caça-palavras"],["pintar","Pintar por número"],["jogos","Jogos para imprimir"]];
 const NOMEST={"jogos":"Jogos para imprimir","pintar":"Pintar por número","recortar":"Recortar e colar","cn":"Dia da Consciência Negra","caca":"Caça-palavras","se-liga":"Se Liga de Matemática","se-liga-ef":"Se Liga de Educação Financeira","se-liga-ing":"Se Liga de Inglês","resumos":"Resumos por conteúdo","sei":"Semanas de Estudos Intensivos","saeb":"Simulados SAEB","volumes":"Volumes","album":"Álbuns de multiplicação"};
@@ -830,7 +839,10 @@ function renderA(){
   const q=busca.toLowerCase();
   const l=VIS.filter(i=>(filtro==="todos"||(i.cat||[]).includes(filtro))&&(filtroSerie==="todas"||(i.serie||[]).includes(filtroSerie))&&(filtroTipo==="todos"||temT(i,filtroTipo))&&(i.nome+" "+i.sub).toLowerCase().includes(q))
     .map((x,n)=>[x,n]).sort((a,b)=>((ORD[a[0].tipo]??9)-(ORD[b[0].tipo]??9))||a[1]-b[1]).map(x=>x[0]);
-  const porTipo={};l.forEach(i=>{(porTipo[i.tipo]=porTipo[i.tipo]||[]).push(i)});
+  const inicio=filtro==="todos"&&filtroSerie==="todas"&&filtroTipo==="todos"&&!busca;
+  const pri=x=>x.slug==="pacote-pintar"?0:x.slug.startsWith("kit-")?2:1;
+  const fer=(inicio||filtro==="ferias")?l.filter(i=>(i.cat||[]).includes("ferias")).sort((a,b)=>pri(a)-pri(b)):[];
+  const porTipo={};l.filter(i=>!fer.includes(i)).forEach(i=>{(porTipo[i.tipo]=porTipo[i.tipo]||[]).push(i)});
   $("#main").innerHTML=Object.keys(porTipo).map(tp=>`<section class="grupo"><h3 class="subtipo">${NOMEST[tp]||tp} <small>${porTipo[tp].length}</small></h3><div class="grid">${porTipo[tp].map(card).join("")}</div></section>`).join("");
   $("#empty").style.display=l.length?"none":"block";
   const nc=(CATS.find(c=>c[0]===filtro)||CATS[0])[1],ns=(SERIES.find(c=>c[0]===filtroSerie)||SERIES[0])[1];
@@ -839,13 +851,19 @@ function renderA(){
   document.querySelectorAll(".indice a[data-serie]").forEach(a=>a.classList.toggle("on",a.dataset.serie===filtroSerie));
   document.querySelectorAll(".indice a[data-tipo]").forEach(a=>a.classList.toggle("on",a.dataset.tipo===filtroTipo));
   const el=$("#infoc");if(el){el.className="info-cert";el.innerHTML=""}
-  destaque();anima();
+  destaque();
+  if(fer.length){const d=$("#destaque");if(d)d.innerHTML=`<section class="grupo ferias-top"><h2>Atividades de férias</h2><p class="dsub">Para imprimir hoje e brincar: ${fer.length===1?"1 opção":fer.length+" opções"} a partir de R$ 8</p><div class="grid">${fer.map(card).join("")}</div></section>`+d.innerHTML}
+  anima();
   try{const hh=hashDe();history.replaceState(null,"",hh?"#"+hh:location.pathname)}catch(e){}
 }
 function chipsA(){
   const c=k=>VIS.filter(i=>k==="todos"||(i.cat||[]).includes(k)).length;
-  $("#chips").innerHTML=`<a class="cert cert-conc" href="concursos.html#cascavel2027"><span class="ct"><b>Concurso Cascavel 2027</b><small>2 apostilas · prova 28/02</small></span></a>`+CATS.filter(x=>x[0]==="todos"||c(x[0])).map(([k,n])=>`<button class="cert ${filtro===k?'on':''}" onclick="setCat('${k}')"><span class="ic">${ICA[k]}</span><span class="ct"><b>${n}</b><small>${c(k)} ${c(k)===1?'atividade':'atividades'}</small></span></button>`).join("");
-  const mt=document.getElementById("mbt");if(mt){mt.innerHTML=`<button onclick="location.href='concursos.html#cascavel2027'">Concurso Cascavel 2027<small>2 apostilas</small></button>`+CATS.filter(x=>x[0]==="todos"||c(x[0])).map(([k,n])=>`<button class="${filtro===k?"on":""}" onclick="mbTog(false);setCat('${k}')">${n}<small>${c(k)} ${c(k)===1?"atividade":"atividades"}</small></button>`).join("");const nn=document.getElementById("mbn");if(nn)nn.textContent=(CATS.find(x=>x[0]===filtro)||CATS[0])[1]}
+  const lista=CATS.filter(x=>x[0]==="todos"||c(x[0]));
+  const conc=`<a class="cert cert-conc" href="concursos.html#cascavel2027"><span class="ct"><b>Concurso Cascavel 2027</b><small>2 apostilas · prova 28/02</small></span></a>`;
+  const chip=([k,n])=>`<button class="cert ${filtro===k?'on':''}${k==='ferias'?' cert-ferias':''}" onclick="setCat('${k}')"><span class="ic">${ICA[k]}</span><span class="ct"><b>${n}</b><small>${c(k)} ${c(k)===1?'atividade':'atividades'}</small></span></button>`;
+  const bt=lista.map(chip);bt.splice(lista[0]&&lista[0][0]==="ferias"?1:0,0,conc);
+  $("#chips").innerHTML=bt.join("");
+  const mt=document.getElementById("mbt");if(mt){const m=lista.map(([k,n])=>`<button class="${filtro===k?"on":""}" onclick="mbTog(false);setCat('${k}')">${n}<small>${c(k)} ${c(k)===1?"atividade":"atividades"}</small></button>`);m.splice(lista[0]&&lista[0][0]==="ferias"?1:0,0,`<button onclick="location.href='concursos.html#cascavel2027'">Concurso Cascavel 2027<small>2 apostilas</small></button>`);mt.innerHTML=m.join("");const nn=document.getElementById("mbn");if(nn)nn.textContent=(CATS.find(x=>x[0]===filtro)||["","Todas as atividades"])[1]}
 }
 function tiposA(){
   const cs=k=>VIS.filter(i=>filtro==="todos"||(i.cat||[]).includes(filtro)).filter(i=>k==="todas"||(i.serie||[]).includes(k)).length;
@@ -1127,11 +1145,6 @@ winit();
 (function(){
   var ids=["chips","tipos","series"],VEL=22,PAUSA=4000,st=[];
   function vis(n){return n.offsetParent!==null}
-  function larg(o){
-    var el=o.el,f=null,c=null,k;
-    for(k=o.pin+1;k<el.children.length;k++){var n=el.children[k];if(!vis(n))continue;if(n.getAttribute("data-clone")){if(!c)c=n}else if(!f)f=n}
-    return (f&&c)?c.offsetLeft-f.offsetLeft:0;
-  }
   function fixar(o){
     var el=o.el,k,pad=parseFloat(getComputedStyle(el).paddingLeft)||0;o.pin=-1;
     for(k=0;k<el.children.length;k++){if(el.children[k].tagName==="BUTTON"){o.pin=k;break}}
@@ -1139,32 +1152,22 @@ winit();
     for(k=0;k<=o.pin;k++){var n=el.children[k];if(!vis(n))continue;n.style.position="sticky";n.style.left=Math.round(n.getBoundingClientRect().left-el.getBoundingClientRect().left-el.clientLeft)+"px";n.style.zIndex="3";if(n.tagName!=="BUTTON")n.style.background="#fff";n.style.boxShadow="0 0 0 6px #fff,10px 0 0 6px #fff"}
     el.scrollLeft=sl;
   }
-  function clonar(o){
-    var el=o.el;if(o.mexendo)return;o.mexendo=true;
-    Array.prototype.slice.call(el.querySelectorAll("[data-clone]")).forEach(function(n){n.remove()});
-    fixar(o);
-    if(el.scrollWidth>el.clientWidth+4){
-      var orig=Array.prototype.slice.call(el.children).slice(o.pin+1);
-      orig.forEach(function(n){var c=n.cloneNode(true);c.setAttribute("data-clone","1");c.setAttribute("aria-hidden","true");c.tabIndex=-1;el.appendChild(c)});
-    }
-    o.W=larg(o);o.mexendo=false;
-  }
   ids.forEach(function(id){
     var el=document.getElementById(id);if(!el)return;
-    var o={el:el,pos:0,ate:0,down:false,W:0,mexendo:false,pin:0};st.push(o);
+    var o={el:el,pos:0,ate:0,down:false,dir:1,pin:0};st.push(o);
     function toca(){o.ate=Date.now()+PAUSA}
     ["pointerdown","touchstart","mousedown"].forEach(function(ev){el.addEventListener(ev,function(){o.down=true;toca()},{passive:true})});
     ["pointerup","pointercancel","touchend","touchcancel","mouseup","mouseleave"].forEach(function(ev){el.addEventListener(ev,function(){o.down=false;toca()},{passive:true})});
     ["wheel","keydown","focusin"].forEach(function(ev){el.addEventListener(ev,toca,{passive:true})});
     el.addEventListener("wheel",function(ev){
-      if(!o.W)return;ev.preventDefault();toca();
+      if(el.scrollWidth<=el.clientWidth+4)return;ev.preventDefault();toca();
       var d=Math.abs(ev.deltaX)>Math.abs(ev.deltaY)?ev.deltaX:ev.deltaY;
       if(ev.deltaMode===1)d*=32;
       el.scrollLeft+=d;
     },{passive:false});
-    new MutationObserver(function(){if(!o.mexendo)setTimeout(function(){if(!el.querySelector("[data-clone]"))clonar(o)},0)}).observe(el,{childList:true});
-    window.addEventListener("resize",function(){clonar(o)});
-    setTimeout(function(){clonar(o)},300);setTimeout(function(){clonar(o)},1500);
+    new MutationObserver(function(){setTimeout(function(){fixar(o)},0)}).observe(el,{childList:true});
+    window.addEventListener("resize",function(){fixar(o)});
+    setTimeout(function(){fixar(o)},300);setTimeout(function(){fixar(o)},1500);
   });
   var gz=document.querySelector(".led"),gw=document.querySelector(".ledw"),G={pos:0,ate:0,down:false,x:0,g:0};
   if(gz&&gw){
@@ -1186,13 +1189,13 @@ winit();
       gz.style.transform="translateX("+(-G.pos)+"px)";
     }
     st.forEach(function(o){
-      var el=o.el;if(!o.W||o.mexendo)return;
+      var el=o.el,max=el.scrollWidth-el.clientWidth;if(max<=4)return;
       if(el.style.scrollSnapType!=="none")el.style.scrollSnapType="none";
-      var sl=el.scrollLeft;
-      if(sl>=o.W){sl-=o.W;el.scrollLeft=sl}else if(sl<=0&&(o.down||agora<o.ate)){sl=o.W;el.scrollLeft=sl}
-      if(o.down||agora<o.ate){o.pos=sl;return}
-      o.pos=sl+VEL*dt;
-      if(o.pos>=o.W)o.pos-=o.W;
+      if(o.down||agora<o.ate){o.pos=el.scrollLeft;return}
+      if(agora<(o.espera||0))return;
+      o.pos+=o.dir*VEL*dt;
+      if(o.pos>=max){o.pos=max;o.dir=-1;o.espera=agora+900}
+      else if(o.pos<=0){o.pos=0;o.dir=1;o.espera=agora+900}
       el.scrollLeft=o.pos;
     });
     requestAnimationFrame(tick);
@@ -1205,7 +1208,7 @@ winit();
 </html>'''
 def _indice_atividades():
     cn = sorted([x for x in items if x["tipo"] in ("cn","caca")], key=lambda x: int(x["av"][2:]) if x["av"].startswith("Av") else 0)
-    r = ['    <b>Por disciplina</b>']
+    r = ['    <b>Férias</b>', '    <a data-cat="ferias" href="#cat-ferias">Atividades de férias</a>', '    <hr>', '    <b>Por disciplina</b>']
     for k, n in [("todos", "Todas as atividades"), ("matematica", "Matemática"), ("financeira", "Educação Financeira"), ("historia", "História"), ("portugues", "Língua Portuguesa"), ("ingles", "Inglês"), ("ciencias", "Ciências")]:
         r.append('    <a data-cat="%s" href="%s">%s</a>' % (k, "#cat-" + k if k != "todos" else "#", n))
     r.append('    <hr>\n    <b>Por série</b>')
