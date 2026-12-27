@@ -85,6 +85,9 @@
   var mail = document.createElement("input"); mail.type = "email"; mail.autocomplete = "email"; mail.placeholder = "Seu e-mail do Google (Gmail) para a entrega";
   var btn = document.createElement("button"); btn.type = "button"; btn.className = "btn comprar leve-pedir"; btn.textContent = "Pedir tudo pelo WhatsApp";
   [tot, mail, btn].forEach(function(x){ box.appendChild(x) });
+  var LINKS = {"Av190+Av190J": "https://chk.eduzz.com/8WPNZ1DN0P"};   /* par já cadastrado na Eduzz */
+  var ez = document.createElement("a"); ez.className = "btn comprar leve-pedir"; ez.target = "_blank"; ez.rel = "noopener";
+  ez.textContent = "Comprar os dois na Eduzz"; ez.hidden = true; ez.style.marginBottom = "8px"; box.insertBefore(ez, mail);
   acoes.parentNode.insertBefore(box, acoes);
 
   var barB = q(".barra b"), barA = q(".barra a");
@@ -98,6 +101,7 @@
       r.l.className = on ? "on" : (n >= MAX ? "off" : "");
     });
     tot.hidden = mail.hidden = btn.hidden = !n;
+    var par = n === 1 ? LINKS[cod + "+" + sel[0].cod] : ""; ez.hidden = !par; if(par) ez.href = par;
     var seg = q(".info .seguro"); if(seg) seg.style.display = n ? "none" : "";
     acoes.hidden = !!n;
     tot.textContent = "Total: " + rs(total());
