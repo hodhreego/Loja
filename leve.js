@@ -3,6 +3,7 @@
   var EXTRA = 2, MAX = 2, WA = "5545999699444";
   /* Kit novo: copie um bloco e troque. A foto fica em /img/. */
   var KITS = [
+    {cod:"Av200", g:"j", nome:"101 Jogos para Imprimir e Jogar", desc:"cada jogo com instruções · férias", img:"../img/jogos-av200-1.jpg"},
     {cod:"Av191", g:"f", nome:"Pinte e Pontilhe por Número", desc:"48 folhas para canetinhas · 3 a 10 anos", img:"../img/kit-av191-1.jpg"},
     {cod:"Av192", g:"c", nome:"Tabuada para Pintar", desc:"24 desenhos com contas · 3º ao 6º ano", img:"../img/kit-av192-1.jpg"},
     {cod:"Av193", g:"c", nome:"Adição para Pintar", desc:"24 desenhos com contas · 1º ao 3º ano", img:"../img/kit-av193-1.jpg"},
