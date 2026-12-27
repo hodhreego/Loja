@@ -123,6 +123,28 @@
     window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(t), "_blank");
   }
   btn.addEventListener("click", pedir);
+  /* kits para pintar: o brinde marcado vai junto para o carrinho da loja (27/12/2026) */
+  if(/^Av19[1-9]$/.test(cod)){
+    var slug = "kit-" + cod.toLowerCase(), CK = "loja.carrinho.v1";
+    var ler = function(){ try{ return JSON.parse(localStorage.getItem(CK) || "[]") || [] }catch(err){ return [] } };
+    var bc = document.createElement("button"); bc.type = "button"; bc.textContent = "Adicionar ao carrinho";
+    bc.style.cssText = "display:block;width:100%;margin:8px 0 10px;padding:13px;border-radius:12px;border:2px solid #ffbc00;background:transparent;color:#ffbc00;font:inherit;font-weight:800;cursor:pointer";
+    var ver = document.createElement("a"); ver.href = "../index.html"; ver.textContent = "Ver o carrinho na loja →"; ver.hidden = true;
+    ver.style.cssText = "display:block;text-align:center;color:#ffbc00;font-weight:800;margin-bottom:10px";
+    var grava = function(cria){
+      var c = ler(), x = c.filter(function(y){ return y.slug === slug })[0];
+      if(!x){ if(!cria) return; x = {slug:slug, q:1}; c.push(x) }
+      if(sel.length) x.e = 1; else delete x.e;
+      try{ localStorage.setItem(CK, JSON.stringify(c)) }catch(err){}
+      var n = document.getElementById("cartn"); if(n) n.textContent = c.length;
+      bc.textContent = "No carrinho ✓" + (x.e ? " (com o brinde)" : ""); ver.hidden = false;
+    };
+    bc.addEventListener("click", function(){ grava(true) });
+    box.addEventListener("change", function(){ grava(false) });
+    acoes.parentNode.insertBefore(bc, acoes.nextSibling);
+    acoes.parentNode.insertBefore(ver, bc.nextSibling);
+    if(ler().some(function(y){ return y.slug === slug && y.e })){ var c0 = box.querySelector("input[type=checkbox]"); if(c0){ c0.checked = true; c0.dispatchEvent(new Event("change")) } }
+  }
   if(barA) barA.addEventListener("click", function(ev){ if(sel.length){ ev.preventDefault(); pedir() } });
   pinta();
 })();

@@ -261,9 +261,9 @@ for slug, nome, g, code, preco, sub in P:
         imgs = [f"img/{slug}-{k}.jpg?v=1" for k in (1, 2, 3, 9, 10, 4, 5, 6, 7, 8)]
         imgs[0] = imgs[0].replace("?v=1", "?v=2")
     elif slug == 'pacote-pintar':
-        imgs = [f"img/{slug}-{k}.jpg?v=1" for k in range(1, 7)]
-    elif slug.startswith('kit-'):   # desenhos dos kits para pintar refeitos com traço novo (26/12/2026)
-        imgs = [i + '?v=9' for i in imgs]
+        imgs = [f"img/{slug}-{k}.jpg?v=10" for k in ("capa", 1, 7, 2, 8, 4, 9, 3, 5, 6)]
+    elif slug.startswith('kit-'):   # capa com três folhas e cerca de 10 imagens (27/12/2026)
+        imgs = [f"img/{slug}-{k}.jpg?v=10" for k in ("capa", 1, 5, 2, 6, 3, 7, 4, 8, 9)]
     else:   # previas novas em alta resolucao com faixa AMOSTRA (08/11/2026)
         imgs = [i + '?v=6' for i in imgs]
     # card da prateleira sem tarja: copia limpa img/<slug>-<k>-p.jpg (tarja so na pagina do produto/zoom) (07/12/2026)
@@ -1014,7 +1014,7 @@ const CKEY="loja.carrinho.v1";
 /* URL do Web App do Apps Script (cole aqui depois de publicar); vazio = modo local */
 const API_PEDIDOS="";
 function cLoad(){try{return JSON.parse(localStorage.getItem(CKEY)||"[]")||[]}catch(e){return []}}
-let CART=cLoad();CART=CART.filter((x,k)=>CART.findIndex(y=>y.slug===x.slug)===k).map(x=>({slug:x.slug,q:1}));
+let CART=cLoad();CART=CART.filter((x,k)=>CART.findIndex(y=>y.slug===x.slug)===k).map(x=>x.e?{slug:x.slug,q:1,e:1}:{slug:x.slug,q:1});
 
 (function(){const cv=()=>document.querySelectorAll(".cover.neon");let t=0;
 function up(){t=0;const H=innerHeight;cv().forEach(c=>{const r=c.getBoundingClientRect();if(r.bottom<0||r.top>H)return;c.style.setProperty("--h",((scrollY*.35+r.top*.5+r.left*.2)%360).toFixed(0)+"deg")})}
@@ -1022,11 +1022,16 @@ addEventListener("scroll",()=>{if(!t)t=requestAnimationFrame(up)},{passive:true}
 function cSave(){try{localStorage.setItem(CKEY,JSON.stringify(CART))}catch(e){}}
 function cFind(s){return ITENS.find(i=>i.slug===s)}
 function cCount(){return CART.reduce((s,x)=>s+x.q,0)}
+/* brinde único das atividades de férias: quebra-cabeças, memória e bingo por R$ 2 */
+const EXTRA_V=2,EXTRA_NOME="Quebra-cabeças, memória e bingo";
+const temExtra=s=>s==="pacote-pintar"||/^kit-av19[1-9]$/.test(s);
+function cPreco(x){const i=cFind(x.slug);return i?i.preco+(x.e&&temExtra(x.slug)?EXTRA_V:0):0}
+function extraCart(s,on){const x=CART.find(y=>y.slug===s);if(!x)return;if(on)x.e=1;else delete x.e;cSave();cPaint()}
 /* só o que já está à venda conta para preço, desconto e pedido */
 const cVale=()=>CART.filter(x=>{const i=cFind(x.slug);return i&&!i.breve});
 const AVISO_BREVE="Este item ainda não está disponível. Será disponibilizado em breve.";
 function avisoBreve(){toast(AVISO_BREVE,4500)}
-function cSubtotal(){return cVale().reduce((s,x)=>{const i=cFind(x.slug);return s+(i?i.preco*x.q:0)},0)}
+function cSubtotal(){return cVale().reduce((s,x)=>s+cPreco(x)*x.q,0)}
 /* Política de descontos (materiais diferentes no carrinho). Tabela progressiva até 35% (10 ou mais); o cupom soma +15% e o total nunca passa de 50%. */
 const DESC_TAB=[0,0,2,4,10,25,27,29,31,33],DESC_MAX=35,TOTAL_MAX=50,CUPOM_COD="45999699444",CUPOM_PCT=15,CUPOM_KEY="loja.cupom.v1";
 let CUPOM="";try{CUPOM=localStorage.getItem(CUPOM_KEY)||""}catch(e){}
@@ -1049,7 +1054,7 @@ if(na)return"Desconto ativo: "+cPctTxt()+".";
 const b=cBasePct(n);if(n>=10)return cupomOk()?"Desconto máximo ativo: 35% + 15% do cupom = 50%!":"Desconto máximo de 35% ativo! Com o cupom você chega a 50%.";return"Desconto de "+b+"% ativo. Com mais 1 material ("+(n+1)+") sobe para "+cBasePct(n+1)+(n+1>=10?"%, o máximo sem cupom.":"%.")}
 function cupAplicar(){const i=$("#cupIn");if(!i)return;const v=i.value.replace(/\D/g,"").replace(/^55(?=\d{11}$)/,"");if(v===CUPOM_COD){CUPOM=v;try{localStorage.setItem(CUPOM_KEY,v)}catch(e){}toast("Cupom aplicado: +"+CUPOM_PCT+"% de desconto")}else{toast(v?"Cupom inválido":"Digite o cupom")}cPaint()}
 function cupRemover(){CUPOM="";try{localStorage.removeItem(CUPOM_KEY)}catch(e){}cPaint()}
-function cDesconto(){return Math.round(cVale().reduce((s,x)=>{const i=cFind(x.slug);return s+(i?i.preco*x.q*cItemPct(x.slug):0)},0))/100}
+function cDesconto(){return Math.round(cVale().reduce((s,x)=>{const i=cFind(x.slug);return s+(i?cPreco(x)*x.q*cItemPct(x.slug):0)},0))/100}
 function cTotal(){return Math.round((cSubtotal()-cDesconto())*100)/100}
 function toast(t,ms){const el=$("#toast");if(!el)return;el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),ms||1900)}
 function addCart(s){const i=cFind(s);if(!i||(i.breve&&!i.pre))return;const e=CART.find(x=>x.slug===s);if(e){i.breve?avisoBreve():toast("Este material já está no carrinho. Cada um só pode ser comprado uma vez.");ctoggle(true);return}CART.push({slug:s,q:1});cSave();cPaint();voaCart(s);if(i.breve){ctoggle(true);avisoBreve();return}toast(i.nome+" no carrinho")}
@@ -1088,7 +1093,7 @@ function cPaint(){
   const cs=$("#cupSt");if(cs)cs.innerHTML=cupomOk()?`<svg class="ic16" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> Cupom aplicado (+${CUPOM_PCT}%) <button type="button" class="cupx" onclick="cupRemover()">remover</button>`:"";
   const linhaDesc=(pct>0?`<div style="font-size:13px;color:var(--mut);margin:0 0 4px">Subtotal R$ ${brl(sub)} · desconto de ${cPctTxt()} (−R$ ${brl(desc)})</div>`:"")+(CART.length>cVale().length?`<div class="cbreve" role="status">${AVISO_BREVE} Ele não entra no total nem no pedido.</div>`:"")+(cVale().length?`<div style="font-size:13px;font-weight:700;color:#14683d;background:#eaf7f0;border-radius:8px;padding:6px 9px;margin:0 0 8px">${cDica()}</div>`:"")+cTabela();
   $("#cbody").innerHTML=linhaDesc+(CART.length?CART.map(x=>{const i=cFind(x.slug);if(!i)return"";
-    return `<div class="citem"><img src="${i.imgs[0]||''}" alt=""><div class="cn">${i.nome}<small>${i.breve?'<b class="cbtag">Em breve · ainda não disponível</b>':i.grupoNome+" · R$ "+brl(i.preco)}</small></div><div class="cq"><button onclick="rmCart('${i.slug}')" aria-label="Remover" style="width:auto;padding:0 10px;color:#b91c1c">Remover</button></div></div>`}).join("")
+    return `<div class="citem"><img src="${i.imgs[0]||''}" alt=""><div class="cn">${i.nome}<small>${i.breve?'<b class="cbtag">Em breve · ainda não disponível</b>':i.grupoNome+" · R$ "+brl(cPreco(x))}</small>${temExtra(x.slug)?`<label style="display:flex;gap:6px;align-items:center;margin-top:5px;font-size:12px;font-weight:700;color:#14683d;cursor:pointer"><input type="checkbox" style="width:18px;height:18px;flex:none;accent-color:#00a650" ${x.e?"checked":""} onchange="extraCart('${i.slug}',this.checked)">+ ${EXTRA_NOME} por R$ 2,00</label>`:""}</div><div class="cq"><button onclick="rmCart('${i.slug}')" aria-label="Remover" style="width:auto;padding:0 10px;color:#b91c1c">Remover</button></div></div>`}).join("")
     :`<p style="color:var(--mut);font-size:14px">Carrinho vazio. Toque em <b>Adicionar ao carrinho</b> no material que quiser.</p>`);
 }
 const EM_KEY="loja.email.v1",EM_DOMS=["gmail.com","googlemail.com","escola.pv.gov.br"],EM_GOOGLE=/@(gmail\.com|googlemail\.com|escola\.pv\.gov\.br)$/i,EM_FMT=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -1096,13 +1101,13 @@ function emVal(){const i=$("#emIn");return i?i.value.trim():""}
 function emCheck(){const v=emVal(),w=$("#emWarn"),o=$("#emOk");if(!w||!o)return;const d=(v.split("@")[1]||"").toLowerCase(),g=EM_GOOGLE.test(v),pre=!!d&&EM_DOMS.some(x=>x.startsWith(d));w.classList.toggle("on",v.includes("@")&&!!d&&!g&&!pre);o.classList.toggle("on",g);try{localStorage.setItem(EM_KEY,v)}catch(e){}}
 (function(){try{const i=$("#emIn"),v=localStorage.getItem(EM_KEY);if(i&&v){i.value=v;emCheck()}}catch(e){}})();
 function cPedido(){
-  const itens=cVale().map(x=>{const i=cFind(x.slug);return i?{slug:i.slug,av:i.av,nome:i.nome,grupo:i.grupoNome,preco:i.preco,q:x.q}:null}).filter(Boolean);
+  const itens=cVale().map(x=>{const i=cFind(x.slug);return i?{slug:i.slug,av:i.av,nome:i.nome,grupo:i.grupoNome,preco:cPreco(x),e:x.e&&temExtra(x.slug)?1:0,q:x.q}:null}).filter(Boolean);
   return {email:emVal(),criado:new Date().toISOString(),itens:itens,subtotal:cSubtotal(),pct:cDescPct(),desconto:cDesconto(),total:cTotal(),pctTxt:cPctTxt(),cupom:cCupAtivo()?CUPOM:""};
 }
 function cTexto(p){
-  const cods=[];p.itens.forEach(i=>{for(let k=0;k<i.q;k++)cods.push(i.av)});
+  const cods=[];p.itens.forEach(i=>{for(let k=0;k<i.q;k++)cods.push(i.av+(i.e?".e":""))});
   const base=location.origin+location.pathname.replace(/index\.html$/,"");
-  const L=p.itens.map(i=>i.av+(i.q>1?" ("+i.q+"x)":"")+" "+i.nome+" — R$ "+brl(i.preco*i.q));
+  const L=p.itens.map(i=>i.av+(i.q>1?" ("+i.q+"x)":"")+" "+i.nome+(i.e?" + "+EXTRA_NOME.toLowerCase():"")+" — R$ "+brl(i.preco*i.q));
   const desc=p.pct>0?("\nSubtotal: R$ "+brl(p.subtotal)+"\nDesconto ("+p.pctTxt+(p.cupom?", com cupom":"")+"): −R$ "+brl(p.desconto)):"";
   return "O meu email é: "+(p.email||"")+(p.email&&!EM_GOOGLE.test(p.email)?" (não é Gmail — confirmar se é conta Google)":"")+"\n"+"\n"+"Tenho interesse em adquirir os itens a seguir:"+"\n"+"\n"+L.join("\n")+"\n"+desc+"\n"+"\n"+"Total: R$ "+brl(p.total)+"\n"+"\n"+"Abrir o carrinho na loja: "+base+"?c="+cods.join(",")+"\n"+"\n"+"Pix: +55 45 99969-9444 (Rodrigo Gonçalves Pereira)"+"\n"+"Depois de pagar o Pix, envie o comprovante aqui.\n"+"A entrega será feita assim que o Prof. Rodrigo estiver online.";
 }
@@ -1117,13 +1122,13 @@ async function cfinal(){
 function cDoLink(){
   try{
     const c=QC;if(!c)return;
-    const novo=[];c.split(/[,\s]+/).filter(Boolean).forEach(t=>{const i=ITENS.find(x=>x.av.toLowerCase()===t.toLowerCase()||x.slug===t);if(!i)return;const e=novo.find(x=>x.slug===i.slug);if(!e)novo.push({slug:i.slug,q:1})});
+    const novo=[];c.split(/[,\s]+/).filter(Boolean).forEach(t=>{const ex=/\.e$/i.test(t);t=t.replace(/\.e$/i,"");const i=ITENS.find(x=>x.av.toLowerCase()===t.toLowerCase()||x.slug===t);if(!i)return;const e=novo.find(x=>x.slug===i.slug);if(!e)novo.push(ex?{slug:i.slug,q:1,e:1}:{slug:i.slug,q:1})});
     if(novo.length){CART=novo;cSave();cPaint();ctoggle(true)}
   }catch(e){}
 }
 cPaint();
 cDoLink();
-addEventListener("storage",e=>{if(e.key!==CKEY)return;CART=cLoad().filter((x,k,a)=>a.findIndex(y=>y.slug===x.slug)===k).map(x=>({slug:x.slug,q:1}));cPaint()});
+addEventListener("storage",e=>{if(e.key!==CKEY)return;CART=cLoad().filter((x,k,a)=>a.findIndex(y=>y.slug===x.slug)===k).map(x=>x.e?{slug:x.slug,q:1,e:1}:{slug:x.slug,q:1});cPaint()});
 function tornaArrastavel(el){
   if(!el)return;
   const h=el.querySelector("header");if(!h)return;
