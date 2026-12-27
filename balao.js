@@ -4,6 +4,7 @@
      <script src="../balao.js?v=1"></script>
    data-rotulo numera os itens: "Jogo 01", "Jogo 02"... */
 (function(){
+function monta(){
   var css = document.createElement("style");
   css.textContent =
     ".zap{position:relative;background:#d9fdd3;color:#111b21;border-radius:12px 0 12px 12px;padding:10px 12px 6px;margin:4px 10px 16px 0;box-shadow:0 1px 2px rgba(0,0,0,.35);text-align:left;font-size:15px;line-height:1.45}" +
@@ -43,4 +44,6 @@
     h.innerHTML = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2) + "<i>✓✓</i>";
     z.appendChild(h);
   });
+}
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", monta); else monta();
 })();
