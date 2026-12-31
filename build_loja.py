@@ -262,6 +262,7 @@ for slug, nome, g, code, preco, sub in P:
     elif slug.startswith('ferias-'):   # vitrine do caderno de férias
         imgs = [f"img/{slug}-{k}.jpg?v=1" for k in (1, 2, 3, 9, 10, 4, 5, 6, 7, 8)]
         imgs[0] = imgs[0].replace("?v=1", "?v=2")
+        imgs = [i.replace("-3.jpg?v=1", "-3.jpg?v=2").replace("-7.jpg?v=1", "-7.jpg?v=2") for i in imgs]
     elif slug == 'pacote-pintar':
         imgs = [f"img/{slug}-{k}.jpg?v=10" for k in ("capa", 1, 7, 2, 8, 4, 9, 3, 5, 6)]
     elif slug.startswith('kit-'):   # capa com três folhas e cerca de 10 imagens (27/12/2026)
