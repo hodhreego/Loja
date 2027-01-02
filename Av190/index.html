@@ -77,13 +77,13 @@
 
 <section class="flut" data-livros="ferias|Férias sem Tela" data-limpas="ferias" data-capa="../img/ferias-av190-1.jpg?v=3"></section><script src="../paginas-limpas.js?v=3" defer></script><script src="../livro.js?v=6" defer></script>
 <style>
-.cad-flut{position:fixed;top:64px;right:18px;width:min(230px,62vw);z-index:80}
+.cad-flut{position:fixed;top:64px;right:56px;width:min(230px,62vw);z-index:80}
 .cad-flut .flut{max-width:none;margin:0;padding:0;background:none;border-radius:0;overflow:visible}
 .cad-flut .flut h2,.cad-flut .flut>p,.cad-flut .fnome,.cad-flut .fdica{display:none}
 .cad-flut .fpalco{--w:150px;margin-top:0;cursor:move;touch-action:none}
 .cad-x{position:absolute;top:-14px;right:-14px;z-index:90;width:46px;height:32px;border:0;border-radius:0;background:#c42b1c;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .cad-x:hover{background:#e81123}
-@media(max-width:640px){.cad-flut{top:auto;bottom:86px;width:min(190px,56vw)}.cad-flut .fpalco{--w:118px}}
+@media(max-width:640px){.cad-flut{top:auto;bottom:86px;right:40px;width:min(190px,56vw)}.cad-flut .fpalco{--w:118px}}
 </style>
 <script>
 document.addEventListener("DOMContentLoaded",function(){
@@ -106,7 +106,7 @@ document.addEventListener("DOMContentLoaded",function(){
     if(Math.abs(e.clientX-ultimo.x)+Math.abs(e.clientY-ultimo.y)>6)mexeu=true;
     if(!mexeu)return;
     if(dentroDeIframe){window.parent.postMessage({tipo:"jan-arrastar",dx:e.clientX-ultimo.x,dy:e.clientY-ultimo.y},"*")}
-    else{cad.style.left=Math.max(0,Math.min(innerWidth-80,e.clientX-dx))+"px";cad.style.top=Math.max(0,Math.min(innerHeight-40,e.clientY-dy))+"px"}
+    else{cad.style.left=Math.max(40,Math.min(innerWidth-cad.offsetWidth-40,e.clientX-dx))+"px";cad.style.top=Math.max(0,Math.min(innerHeight-40,e.clientY-dy))+"px"}
     ultimo={x:e.clientX,y:e.clientY};
   });
   cad.addEventListener("pointerup",function(){arr=false});
