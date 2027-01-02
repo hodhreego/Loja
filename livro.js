@@ -1,7 +1,7 @@
 /* Livros flutuantes que abrem sozinhos, viram as folhas e trocam de lugar (base: vitrine de 13/10/2026, commit 2c8bf19).
    Uso: <section class="flut" data-livros="av192|Tabuada para pintar;animais|Animais"></section>
    Páginas em /img/livro/<nome>-0..5.jpg (0 = capa).
-   Av190/Av200: data-limpas="ferias|jogos" usa window.PAGINAS_LIMPAS (10 páginas internas sem carimbo
+   Av190/Av200: data-limpas="ferias|jogos" usa window.PAGINAS_LIMPAS (30 páginas internas sem carimbo
    AMOSTRA, ver paginas-limpas.js) e data-capa="<url>" mostra a capa metade colorida na diagonal
    noroeste e metade sem cor na diagonal sudeste. */
 (function(){
@@ -39,13 +39,14 @@
   ".ffo{transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1.2s cubic-bezier(.5,.05,.3,1)}"+
   ".ffo.v{transform:rotateY(calc(-165deg + var(--i)*2deg))}"+
   ".ff,.fb,.fcf,.fcb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}"+
-  ".fb{transform:rotateY(180deg);background:linear-gradient(270deg,#cfc6ad,#f3eddc 22%,#f6f1e2)}"+
+  ".fb{transform:rotateY(180deg);background:#fff;cursor:pointer}"+
+  ".fb:after{content:'';position:absolute;right:0;top:0;bottom:0;width:13%;background:linear-gradient(270deg,rgba(0,0,0,.28),transparent)}"+
   ".fcapa{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1.6s cubic-bezier(.5,.05,.3,1)}"+
   ".fl3.aberto .fcapa{transform:rotateY(-168deg)}"+
   ".fcf{transform:translateZ(1.6px);box-shadow:0 20px 40px rgba(0,0,0,.45)}.fcf img{object-fit:cover}"+
   ".fcf .fcapa-cor{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,0 100%)}"+
   ".fcf .fcapa-semcor{filter:grayscale(1)}"+
-  ".fcb{transform:rotateY(180deg) translateZ(1.6px);background:linear-gradient(90deg,#c9bfa6,#ece5d2 18%,#f3eddc);box-shadow:inset 0 0 0 4px #c9a227}"+
+  ".fcb{transform:rotateY(180deg) translateZ(1.6px);background:#fff;box-shadow:0 20px 40px rgba(0,0,0,.45);cursor:pointer}"+
   ".fesp{position:absolute;left:-9px;top:2%;bottom:2%;width:15px;display:flex;flex-direction:column;pointer-events:none;transform:translateZ(3px)}"+
   ".fesp b{flex:1;position:relative}"+
   ".fesp b:before{content:'';position:absolute;left:9px;top:50%;width:3.4px;height:max(1.6px,52%);transform:translateY(-50%);border-radius:50%;background:#05070a}"+
@@ -59,12 +60,12 @@
   var esp='<i class="fesp">'+new Array(31).join("<b></b>")+"</i>";
   function monta(el,l){
     var tot=totalPaginas(),f="";
-    for(var k=tot-1;k>=1;k--)f+='<div class="ffo" style="--i:'+(k-1)+';z-index:'+(tot-k)+';transform-origin:0 50%"><div class="ff"><img alt="Página '+k+'" data-k="'+k+'"></div><div class="fb"></div></div>';
+    for(var k=tot-1;k>=1;k--)f+='<div class="ffo" style="--i:'+(k-1)+';z-index:'+(tot-k)+';transform-origin:0 50%"><div class="ff"><img alt="Página '+k+'" data-k="'+k+'"></div><div class="fb"><img alt="Página '+k+'" data-k="'+k+'"></div></div>';
     var capa=capaUrl
       ?'<img class="fcapa-semcor" alt="Capa: '+l.t+'"><img class="fcapa-cor" alt="" aria-hidden="true">'
       :'<img alt="Capa: '+l.t+'">';
-    el.innerHTML='<div class="fbk"><div class="fpg"><img alt="Página" data-k="'+tot+'"></div>'+f+esp+'<div class="fcapa"><div class="fcf">'+capa+esp+'</div><div class="fcb"></div></div></div>';
-    el.querySelectorAll(".fcf img").forEach(function(i){i.src=src(l,0)});el._l=l;
+    el.innerHTML='<div class="fbk"><div class="fpg"><img alt="Página" data-k="'+tot+'"></div>'+f+esp+'<div class="fcapa"><div class="fcf">'+capa+esp+'</div><div class="fcb"><img alt="Capa: '+l.t+'"></div></div></div>';
+    el.querySelectorAll(".fcf img,.fcb img").forEach(function(i){i.src=src(l,0)});el._l=l;
   }
   function paginas(el){el.querySelectorAll("img[data-k]").forEach(function(i){if(!i.getAttribute("src"))i.src=src(el._l,+i.getAttribute("data-k"))})}
   var n=Math.min(3,L.length),els=[],pos=n===1?["meio"]:n===2?["meio","dir"]:["meio","dir","esq"];
@@ -105,11 +106,15 @@
       t=setTimeout(auto,1800);
     },1900);
   }
-  function mando(){dono=Date.now()+9000;clearTimeout(t);t=setTimeout(auto,9100)}
+  function mando(ms){ms=ms||9000;dono=Date.now()+ms;clearTimeout(t);t=setTimeout(auto,ms+100)}
+  function volta(el){if(virada<=0)return false;virada--;folhas(el)[virada].classList.remove("v");return true}
   palco.addEventListener("click",function(ev){
-    var el=ev.target.closest(".fl3");if(!el)return;mando();
-    if(el!==meio()){troca(el);abre(el);return}
-    if(!el.classList.contains("aberto"))abre(el);else if(!vira(el))fecha(el);
+    var el=ev.target.closest(".fl3");if(!el)return;
+    if(el!==meio()){mando();troca(el);abre(el);return}
+    if(!el.classList.contains("aberto")){mando();abre(el);return}
+    /* pagina da esquerda (ja virada ou verso da capa): volta pra anterior e pausa mais tempo nela */
+    if(ev.target.closest(".ffo.v,.fcb")){mando(16000);if(!volta(el))fecha(el);return}
+    mando();if(!vira(el))fecha(el);
   });
   if(matchMedia("(hover:hover)").matches){
     palco.addEventListener("mouseover",function(ev){var el=ev.target.closest(".fl3");if(el&&el===meio()&&!el.classList.contains("aberto")&&Date.now()-capaDesde>=3000)abre(el)});
