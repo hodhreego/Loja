@@ -387,6 +387,11 @@ section.grupo h2:after{content:"";flex:1;height:2px;background:linear-gradient(9
 @media(prefers-reduced-motion:reduce){.cover.neon::after{animation:none}}
 .badge{position:absolute;top:10px;left:10px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--ok);color:#fff}
 .badge.soon{background:var(--gold);color:#3b2f00}
+/* selo "Disponível": com a página parada a miniatura fica limpa; ele só aparece, pulsando em brilho, enquanto a página é rolada */
+.badge:not(.soon){opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility 0s .35s}
+html.rolando .badge:not(.soon){opacity:1;visibility:visible;transition:opacity .15s;animation:brilhodisp 1.1s ease-in-out infinite}
+@keyframes brilhodisp{0%,100%{box-shadow:0 0 2px 0 rgba(52,255,140,.35);filter:brightness(1)}50%{box-shadow:0 0 14px 5px rgba(52,255,140,.95);filter:brightness(1.35)}}
+@media(prefers-reduced-motion:reduce){html.rolando .badge:not(.soon){animation:none}}
 .pills{position:absolute;bottom:10px;right:10px;display:flex;gap:6px;align-items:center;z-index:3}
 .pills .peek{position:static}
 .pills{gap:8px;bottom:12px;left:6px;right:8px;justify-content:flex-end}.pills .peek{flex:none;gap:4px;font-size:clamp(14px,4.4vw,19px);padding:0 clamp(9px,2.6vw,18px);height:46px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;box-sizing:border-box;line-height:1}.cartpeek svg{width:26px;height:26px}
@@ -718,7 +723,7 @@ const temT=(i,k)=>i.tipo===k||(i.tags||[]).includes(k);let filtro="todos",busca=
 const $=s=>document.querySelector(s);
 const brl=n=>n.toFixed(2).replace(".",",");
 function card(it){
-  const soon=!it.link&&!it.wa;
+  const soon=it.breve||(!it.link&&!it.wa);
   const act=it.pre?`<button class="btn wa avisar" style="--d:-${(Math.random()*3).toFixed(2)}s" onclick="wabre('${it.slug}',6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15 6 8.5Z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><span>Avisar-me quando sair</span></button>`:it.breve?`<button class="btn wa saiba" onclick="abre('${it.slug}')">Saiba mais</button><button class="btn wa avisar" style="--d:-${(Math.random()*3).toFixed(2)}s" onclick="wabre('${it.slug}',6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15 6 8.5Z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><span>Avisar-me quando sair</span></button>`:it.wa?`<button class="btn buy" onclick="wabre('${it.slug}')">Comprar no WhatsApp</button>`:soon?`<button class="btn wa avisar" style="--d:-${(Math.random()*3).toFixed(2)}s" onclick="wabre('${it.slug}',5)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15 6 8.5Z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><span>Avisar-me quando sair</span></button>`
                  :`<a class="btn buy" target="_blank" rel="noopener" href="${it.link}">Comprar agora</a>`;
   const add=`<button class="btn add" onclick="addCart('${it.slug}')" title="Adicionar ao carrinho" aria-label="Adicionar ${it.nome} ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="20.5" r="1.6"/><circle cx="18.5" cy="20.5" r="1.6"/><path d="M2.5 3.5h2.3l2.6 11.8a1.9 1.9 0 0 0 1.9 1.5h8.7a1.9 1.9 0 0 0 1.9-1.5L21.5 7H6.2"/></svg><span>Adicionar ao carrinho</span></button>`;
@@ -914,8 +919,8 @@ function confere(){todas().forEach(cv=>{if(!cv._pause)return;
 addEventListener("scroll",e=>{const t=e.target;
   /* só a rolagem da página ou de uma prateleira com capas conta */
   if(t!==document&&!(t.querySelector&&t.querySelector(".cover")))return;
-  if(!rolando){rolando=true;todas().forEach(cv=>cv._pause&&cv._pause())}
-  clearTimeout(tRol);tRol=setTimeout(()=>{rolando=false;confere();todas().forEach(cv=>cv._vis&&cv._play&&cv._play())},500)},{capture:true,passive:true});
+  if(!rolando){rolando=true;document.documentElement.classList.add("rolando");todas().forEach(cv=>cv._pause&&cv._pause())}
+  clearTimeout(tRol);tRol=setTimeout(()=>{rolando=false;document.documentElement.classList.remove("rolando");confere();todas().forEach(cv=>cv._vis&&cv._play&&cv._play())},500)},{capture:true,passive:true});
 addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;ponto={x:e.clientX,y:e.clientY};confere()},{passive:true});
 document.addEventListener("pointerleave",()=>{ponto=null;confere()});
 addEventListener("touchstart",e=>{const t=e.touches[0];if(!t)return;clearTimeout(tToque);ponto={x:t.clientX,y:t.clientY};confere()},{passive:true});
