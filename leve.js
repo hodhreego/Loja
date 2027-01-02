@@ -49,7 +49,9 @@
     ".leve input[type=email]{width:100%;font-size:16px;padding:11px;border-radius:10px;border:2px solid #cfd8ea;margin-bottom:8px}" +
     ".leve-pedir{display:block;width:100%;border:0;cursor:pointer;font-family:inherit}" +
     ".leve-mais{display:block;width:100%;background:none;border:0;color:#ffbc00;font-weight:800;font-family:inherit;font-size:.9rem;padding:4px 0 8px;cursor:pointer;text-decoration:underline}" +
-    ".leve [hidden],.acoes[hidden]{display:none!important}";
+    ".leve [hidden],.acoes[hidden]{display:none!important}" +
+    ".leve .leve-det{background:#fff;color:#111b21;border-radius:12px;padding:10px;margin-bottom:8px;text-align:center}" +
+    ".leve .leve-det img{width:100%;max-width:240px;height:auto}.leve .leve-det p{font-size:.86rem;margin-top:6px;color:#111b21}";
   document.head.appendChild(css);
 
   var box = document.createElement("div"); box.className = "leve";
@@ -75,6 +77,22 @@
     if(i >= VISIVEIS) l.hidden = true;
     box.appendChild(l); rows.push({k:k, l:l, c:c});
   });
+  /* Av190: caixinha na própria página com o que vem na Caixa de Jogos; fecha sozinha em 3 s (02/01/2027) */
+  if(cod === "Av190" && rows[0]){
+    var vb = document.createElement("button"); vb.type = "button"; vb.className = "leve-mais";
+    vb.textContent = "Ver o que vem na caixa"; vb.setAttribute("aria-expanded", "false");
+    var det = document.createElement("div"); det.className = "leve-det"; det.hidden = true;
+    det.innerHTML = '<img src="../img/caixa-jogos-capa.jpg" alt="Capa da Caixa de Jogos em Família"><p><b>11 jogos para recortar e jogar juntos:</b> memória, dominó das figuras, trilha das férias, bingo das figuras, mímica, batalha naval, adedanha, jogo da velha e pontinhos, caça ao tesouro, desafios que mexem o corpo e cartões de conversa.</p>';
+    var tm;
+    var mostra = function(abrir){ det.hidden = !abrir; vb.setAttribute("aria-expanded", String(abrir)) };
+    vb.addEventListener("click", function(){
+      clearTimeout(tm);
+      var abrir = det.hidden; mostra(abrir);
+      if(abrir) tm = setTimeout(function(){ mostra(false) }, 3000);
+    });
+    box.insertBefore(vb, rows[0].l.nextSibling);
+    box.insertBefore(det, vb.nextSibling);
+  }
   if(rows.length > VISIVEIS){
     var mais = document.createElement("button"); mais.type = "button"; mais.className = "leve-mais";
     mais.textContent = "Ver mais " + (rows.length - VISIVEIS) + " atividades";
