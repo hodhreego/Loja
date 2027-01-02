@@ -74,16 +74,16 @@
   function rotulo(){nome.textContent=meio()._l.t}
   rotulo();
 
-  var virada=0,t=null,visivel=false,dono=0;   /* dono: até quando o visitante está no comando */
+  var virada=0,t=null,visivel=false,dono=0,capaDesde=Date.now();   /* dono: até quando o visitante está no comando; capaDesde: quando a capa atual ficou visível (fica 3s antes de abrir) */
   function folhas(el){return Array.prototype.slice.call(el.querySelectorAll(".ffo")).reverse()}
   function abre(el){paginas(el);el.classList.add("aberto");palco.classList.add("abrindo");virada=0}
-  function fecha(el){folhas(el).forEach(function(f){f.classList.remove("v")});el.classList.remove("aberto");palco.classList.remove("abrindo");virada=0}
+  function fecha(el){folhas(el).forEach(function(f){f.classList.remove("v")});el.classList.remove("aberto");palco.classList.remove("abrindo");virada=0;capaDesde=Date.now()}
   function vira(el){var f=folhas(el)[virada];if(!f)return false;f.classList.add("v");virada++;return true}
   function troca(novo){
     var m=meio();if(novo===m)return;
     fecha(m);
     var p=novo.classList.contains("esq")?"esq":"dir";
-    m.classList.remove("meio");m.classList.add(p);novo.classList.remove("esq","dir");novo.classList.add("meio");rotulo();
+    m.classList.remove("meio");m.classList.add(p);novo.classList.remove("esq","dir");novo.classList.add("meio");rotulo();capaDesde=Date.now();
   }
   function gira(){   /* um dos livros de trás dá lugar a uma apostila que estava fora */
     if(!resto.length)return;
@@ -96,7 +96,7 @@
     var falta=dono-Date.now();if(falta>0){t=setTimeout(auto,falta+100);return}
     if(document.hidden){t=setTimeout(auto,1500);return}
     var m=meio();
-    if(!m.classList.contains("aberto")){abre(m);t=setTimeout(auto,2600);return}
+    if(!m.classList.contains("aberto")){var esperaCapa=3000-(Date.now()-capaDesde);if(esperaCapa>0){t=setTimeout(auto,esperaCapa);return}abre(m);t=setTimeout(auto,2600);return}
     if(vira(m)){t=setTimeout(auto,2100);return}
     fecha(m);
     t=setTimeout(function(){
@@ -112,10 +112,10 @@
     if(!el.classList.contains("aberto"))abre(el);else if(!vira(el))fecha(el);
   });
   if(matchMedia("(hover:hover)").matches){
-    palco.addEventListener("mouseover",function(ev){var el=ev.target.closest(".fl3");if(el&&el===meio()&&!el.classList.contains("aberto"))abre(el)});
+    palco.addEventListener("mouseover",function(ev){var el=ev.target.closest(".fl3");if(el&&el===meio()&&!el.classList.contains("aberto")&&Date.now()-capaDesde>=3000)abre(el)});
   }
   new IntersectionObserver(function(es){
     visivel=es[0].isIntersecting;clearTimeout(t);
-    if(visivel)t=setTimeout(auto,250);else fecha(meio());
+    if(visivel){capaDesde=Date.now();t=setTimeout(auto,250)}else fecha(meio());
   },{threshold:.1}).observe(palco);
 })();
