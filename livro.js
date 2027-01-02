@@ -33,11 +33,12 @@
   ".fbk{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.6s cubic-bezier(.5,.05,.3,1)}"+
   ".fl3.aberto .fbk{transform:translateX(47%) rotateX(5deg) rotateY(-7deg)}"+
   ".fpg,.ffo{position:absolute;inset:2% 2% 2% 0;background:#fff}"+
-  ".fpg{box-shadow:0 24px 50px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.3)}"+
+  ".fpg{box-shadow:3px 3px 0 #f4f1e8,6px 6px 0 #e9e4d6,9px 9px 0 #ddd6c4,0 24px 50px rgba(0,0,0,.5)}"+
   ".fbk img{width:100%;height:100%;object-fit:contain;display:block;background:#fff;-webkit-user-drag:none}"+
   ".fpg:after,.ffo .ff:after{content:'';position:absolute;left:0;top:0;bottom:0;width:13%;background:linear-gradient(90deg,rgba(0,0,0,.3),transparent)}"+
   ".ffo{transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1.2s cubic-bezier(.5,.05,.3,1)}"+
   ".ffo.v{transform:rotateY(calc(-165deg + var(--i)*2deg))}"+
+  ".ff{box-shadow:2px 2px 0 #f4f1e8,4px 4px 0 #e9e4d6}"+
   ".ff,.fb,.fcf,.fcb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}"+
   ".fb{transform:rotateY(180deg);background:#fff;cursor:pointer}"+
   ".fb:after{content:'';position:absolute;right:0;top:0;bottom:0;width:13%;background:linear-gradient(270deg,rgba(0,0,0,.28),transparent)}"+
@@ -47,7 +48,7 @@
   ".fcf .fcapa-cor{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,0 100%)}"+
   ".fcf .fcapa-semcor{filter:grayscale(1)}"+
   ".fcb{transform:rotateY(180deg) translateZ(1.6px);background:#fff;box-shadow:0 20px 40px rgba(0,0,0,.45);cursor:pointer}"+
-  ".fesp{position:absolute;left:-9px;top:2%;bottom:2%;width:15px;display:flex;flex-direction:column;pointer-events:none;transform:translateZ(3px)}"+
+  ".fesp{display:none;position:absolute;left:-9px;top:2%;bottom:2%;width:15px;display:flex;flex-direction:column;pointer-events:none;transform:translateZ(3px)}"+
   ".fesp b{flex:1;position:relative}"+
   ".fesp b:before{content:'';position:absolute;left:9px;top:50%;width:3.4px;height:max(1.6px,52%);transform:translateY(-50%);border-radius:50%;background:#05070a}"+
   ".fesp b:after{content:'';position:absolute;left:0;top:50%;width:11px;height:max(1.5px,48%);transform:translateY(-52%) rotate(-9deg);border-radius:2px;background:linear-gradient(#fff,#dfe4ea 28%,#9aa2ae 62%,#4a515b)}"+
@@ -57,7 +58,7 @@
 
   sec.innerHTML='<h2>Folheie o caderno</h2><p>Ele abre sozinho e mostra as páginas de dentro.</p><div class="fpalco"></div><p class="fnome"></p><p class="fdica">Toque de novo para virar a folha · toque em outro livro para trocar</p>';
   var palco=sec.querySelector(".fpalco"),nome=sec.querySelector(".fnome");
-  var esp='<i class="fesp">'+new Array(31).join("<b></b>")+"</i>";
+  var esp=''; /* bloco de paginas soltas: sem espiral, sem perfuracao */
   function monta(el,l){
     var tot=totalPaginas(),f="";
     for(var k=tot-1;k>=1;k--)f+='<div class="ffo" style="--i:'+(k-1)+';z-index:'+(tot-k)+';transform-origin:0 50%"><div class="ff"><img alt="Página '+k+'" data-k="'+k+'"></div><div class="fb"><img alt="Página '+k+'" data-k="'+k+'"></div></div>';
