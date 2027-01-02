@@ -44,7 +44,7 @@
   ".fb:after{content:'';position:absolute;right:0;top:0;bottom:0;width:13%;background:linear-gradient(270deg,rgba(0,0,0,.28),transparent)}"+
   ".fcapa{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1.6s cubic-bezier(.5,.05,.3,1)}"+
   ".fl3.aberto .fcapa{transform:rotateY(-168deg)}"+
-  ".fcf{transform:translateZ(1.6px);box-shadow:0 20px 40px rgba(0,0,0,.45)}.fcf img{object-fit:cover}"+
+  ".fcf{transform:translateZ(1.6px);box-shadow:0 20px 40px rgba(0,0,0,.45)}.fcf img{object-fit:contain}"+
   ".fcf .fcapa-cor{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,0 100%)}"+
   ".fcf .fcapa-semcor{filter:grayscale(1)}"+
   ".fcb{transform:rotateY(180deg) translateZ(1.6px);background:#fff;box-shadow:0 20px 40px rgba(0,0,0,.45);cursor:pointer}"+

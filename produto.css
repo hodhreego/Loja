@@ -25,11 +25,11 @@ html.emb body{padding-top:14px;background-color:#0b1226}
 .migalha b{color:var(--tx);font-weight:700}
 main{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:28px;align-items:start}
 .foto{position:relative;background:rgba(255,255,255,.05);border:1px solid var(--bd);border-radius:20px;padding:10px;cursor:zoom-in}
-.foto img{width:100%;height:auto;display:block;border-radius:12px;background:#fff}
+.foto img{width:100%;height:auto;max-height:78vh;object-fit:contain;display:block;border-radius:12px;background:#fff}
 .zoom{position:absolute;right:20px;bottom:20px;background:rgba(11,18,38,.82);border:1px solid var(--bd);border-radius:99px;padding:6px 12px;font-size:.76rem;font-weight:700;color:#fff}
 .mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin-top:10px}
-.mini-img{padding:0;border:2px solid transparent;border-radius:10px;background:none;cursor:pointer;overflow:hidden}
-.mini-img img{width:100%;height:100%;display:block;border-radius:8px;background:#fff}
+.mini-img{padding:0;border:2px solid transparent;border-radius:10px;background:#fff;cursor:pointer;overflow:hidden;aspect-ratio:4/5}
+.mini-img img{width:100%;height:100%;object-fit:contain;display:block;border-radius:8px;background:#fff}
 .mini-img.on{border-color:var(--ac)}
 .info{padding-top:4px}
 .cod{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ac);font-weight:900;margin-bottom:6px}
