@@ -73,7 +73,7 @@
 
 
 
-<section class="flut" data-livros="ferias|Férias sem Tela"></section><script src="../livro.js?v=1" defer></script>
+<section class="flut" data-livros="ferias|Férias sem Tela" data-limpas="ferias" data-capa="../img/ferias-av190-1.jpg?v=3"></section><script src="../paginas-limpas.js?v=1" defer></script><script src="../livro.js?v=2" defer></script>
 <style>
 .jan-flut{position:fixed;top:64px;right:12px;width:min(300px,74vw);z-index:80;background:#202020;border:1px solid #3a3a3a;border-radius:10px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45);font-family:"Segoe UI",system-ui,sans-serif}
 .jan-flut.max{width:min(540px,94vw)}
@@ -105,10 +105,29 @@ document.addEventListener("DOMContentLoaded",function(){
     if(b.dataset.a==="min")jan.classList.toggle("min");
     if(b.dataset.a==="max"){jan.classList.toggle("max");jan.classList.remove("min")}
   });
-  var bar=jan.querySelector(".jan-bar"),dx,dy,arr=false;
-  bar.addEventListener("pointerdown",function(e){if(e.target.closest("[data-a]"))return;arr=true;var r=jan.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top;jan.style.left=r.left+"px";jan.style.top=r.top+"px";jan.style.right="auto";jan.style.bottom="auto";bar.setPointerCapture(e.pointerId)});
-  bar.addEventListener("pointermove",function(e){if(!arr)return;jan.style.left=Math.max(0,Math.min(innerWidth-80,e.clientX-dx))+"px";jan.style.top=Math.max(0,Math.min(innerHeight-40,e.clientY-dy))+"px"});
+  /* Arrastar pela pagina toda: sozinho, move na tela; dentro da janela da loja
+     (iframe do link permanente), avisa a pagina mae para mover a janela inteira. */
+  var bar=jan.querySelector(".jan-bar"),dx,dy,arr=false,ultimo=null;
+  var dentroDeIframe=window.parent&&window.parent!==window;
+  bar.addEventListener("pointerdown",function(e){
+    if(e.target.closest("[data-a]"))return;
+    arr=true;ultimo={x:e.clientX,y:e.clientY};
+    var r=jan.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top;
+    if(!dentroDeIframe){jan.style.left=r.left+"px";jan.style.top=r.top+"px";jan.style.right="auto";jan.style.bottom="auto"}
+    bar.setPointerCapture(e.pointerId);
+  });
+  bar.addEventListener("pointermove",function(e){
+    if(!arr)return;
+    if(dentroDeIframe){
+      window.parent.postMessage({tipo:"jan-arrastar",dx:e.clientX-ultimo.x,dy:e.clientY-ultimo.y},"*");
+    }else{
+      jan.style.left=Math.max(0,Math.min(innerWidth-80,e.clientX-dx))+"px";
+      jan.style.top=Math.max(0,Math.min(innerHeight-40,e.clientY-dy))+"px";
+    }
+    ultimo={x:e.clientX,y:e.clientY};
+  });
   bar.addEventListener("pointerup",function(){arr=false});
+  bar.addEventListener("pointercancel",function(){arr=false});
 });
 </script>
 
