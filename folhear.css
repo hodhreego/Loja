@@ -14,4 +14,4 @@
 @media (max-width:600px){.lb .lb-prev,.lb .lb-next{display:none}}
 
 /* Pagina de tras inteira, mesmo tamanho da animacao (cover, sem teto de altura) */
-body:has(.flut) .foto .livro>img,body:has(.flut) .lb .livro>img{object-fit:cover;max-height:none;width:100%;height:100%}
+.foto .livro>img,.lb .livro>img{object-fit:cover;max-height:none;width:100%;height:100%}
