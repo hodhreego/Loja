@@ -13,4 +13,5 @@
 .lb .lb-livro .livro img{max-width:none;max-height:none}
 @media (max-width:600px){.lb .lb-prev,.lb .lb-next{display:none}}
 
-body:has(.flut) .livro>img{object-fit:contain}
+/* Pagina de tras inteira, mesmo tamanho da animacao (cover, sem teto de altura) */
+body:has(.flut) .foto .livro>img,body:has(.flut) .lb .livro>img{object-fit:cover;max-height:none;width:100%;height:100%}
