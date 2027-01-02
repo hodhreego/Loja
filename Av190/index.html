@@ -74,6 +74,43 @@
 
 
 <section class="flut" data-livros="ferias|Férias sem Tela"></section><script src="../livro.js?v=1" defer></script>
+<style>
+.jan-flut{position:fixed;top:64px;right:12px;width:min(300px,74vw);z-index:80;background:#202020;border:1px solid #3a3a3a;border-radius:10px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45);font-family:"Segoe UI",system-ui,sans-serif}
+.jan-flut.max{width:min(540px,94vw)}
+.jan-bar{display:flex;align-items:center;height:34px;padding-left:12px;background:#202020;color:#fff;user-select:none;cursor:move;touch-action:none}
+.jan-bar b{flex:1;font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jan-bar .wbtns{border:0;border-radius:0}
+.jan-bar .wb{cursor:pointer}
+.jan-corpo .flut{max-width:none;margin:0;padding:14px 8px 12px;border-radius:0}
+.jan-corpo .flut h2{font-size:1.05rem}
+.jan-corpo .fpalco{--w:140px;margin-top:6px}
+.jan-flut.max .fpalco{--w:min(46vw,240px)}
+.jan-flut.min .jan-corpo{display:none}
+@media(max-width:640px){.jan-flut{top:auto;bottom:76px;width:min(240px,68vw)}.jan-corpo .fpalco{--w:110px}}
+</style>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  var sec=document.querySelector(".flut");if(!sec)return;
+  var jan=document.createElement("div");jan.className="jan-flut";jan.setAttribute("role","dialog");jan.setAttribute("aria-label","Folheie o caderno");
+  jan.innerHTML='<div class="jan-bar"><b>Folheie o caderno</b><span class="wbtns">'
+   +'<button class="wb" type="button" data-a="min" title="Minimizar" aria-label="Minimizar"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 5.5h10" stroke="currentColor" stroke-width="1"/></svg></button>'
+   +'<button class="wb" type="button" data-a="max" title="Maximizar" aria-label="Maximizar"><svg width="10" height="10" viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>'
+   +'<button class="wb wx" type="button" data-a="x" title="Fechar" aria-label="Fechar"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10" stroke="currentColor" stroke-width="1.1"/></svg></button>'
+   +'</span></div><div class="jan-corpo"></div>';
+  jan.querySelector(".jan-corpo").appendChild(sec);
+  document.body.appendChild(jan);
+  jan.addEventListener("click",function(e){
+    var b=e.target.closest("[data-a]");if(!b)return;
+    if(b.dataset.a==="x")jan.remove();
+    if(b.dataset.a==="min")jan.classList.toggle("min");
+    if(b.dataset.a==="max"){jan.classList.toggle("max");jan.classList.remove("min")}
+  });
+  var bar=jan.querySelector(".jan-bar"),dx,dy,arr=false;
+  bar.addEventListener("pointerdown",function(e){if(e.target.closest("[data-a]"))return;arr=true;var r=jan.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top;jan.style.left=r.left+"px";jan.style.top=r.top+"px";jan.style.right="auto";jan.style.bottom="auto";bar.setPointerCapture(e.pointerId)});
+  bar.addEventListener("pointermove",function(e){if(!arr)return;jan.style.left=Math.max(0,Math.min(innerWidth-80,e.clientX-dx))+"px";jan.style.top=Math.max(0,Math.min(innerHeight-40,e.clientY-dy))+"px"});
+  bar.addEventListener("pointerup",function(){arr=false});
+});
+</script>
 
 <section class="faq">
   <h2>Perguntas frequentes</h2>
